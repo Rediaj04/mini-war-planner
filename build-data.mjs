@@ -9,6 +9,8 @@ const read = async (p) => JSON.parse(await fs.readFile(p, 'utf8'));
 
 const raw = await read('buildings.json');
 const tools = await read('tool-data.json');
+let customSizes = {};
+try { customSizes = JSON.parse(await fs.readFile('custom-sizes.json', 'utf8')); } catch {}
 
 /* ---------- precios base del Market (pagina Market del wiki) ---------- */
 const RES_ALIAS = { uraniumore: 'uranore', uranore: 'uranore' };
@@ -127,8 +129,9 @@ const buildings = raw.buildings.map((b, idx) => {
   const size = sizeOf(get(/^size$/i));
   const type = stripTags(get(/^type$/i));
   const isTile = !size && TILE_TYPES.test(type);
-  const w = size ? size[0] : isTile ? 1 : null;
-  const h = size ? size[1] : isTile ? 1 : null;
+  const custom = Array.isArray(customSizes[b.name]) ? customSizes[b.name] : null;
+  const w = custom ? custom[0] : size ? size[0] : isTile ? 1 : null;
+  const h = custom ? custom[1] : size ? size[1] : isTile ? 1 : null;
   const radius = num(get(/^radius$/i));
   const inf = tools.influence?.[b.name] || null;
 
@@ -146,7 +149,7 @@ const buildings = raw.buildings.map((b, idx) => {
     buildText: stripTags(get(/^build time$/i)) || '—',
     size,
     sizeEstimated: !size,
-    sizeKind: size ? 'documented' : isTile ? 'tile' : 'unknown',
+    sizeKind: custom ? 'community' : size ? 'documented' : isTile ? 'tile' : 'unknown',
     type,
     w,
     h,

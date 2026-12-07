@@ -1149,6 +1149,7 @@ function renderSelCard() {
     </div>
     ${(() => {
       if (S.sizes[p.name]) return `<div class="small" style="margin-bottom:6px">${L('Tamaño definido por ti (puedes cambiarlo con W/H).', 'Size set by you (you can change it with W/H).')}</div>`;
+      if (b.sizeKind === 'community') return `<div class="small" style="margin-bottom:6px">${L(`Tamaño aportado por la comunidad (${b.w}×${b.h}). Puedes cambiarlo con W/H.`, `Community-reported size (${b.w}×${b.h}). You can change it with W/H.`)}</div>`;
       if (b.sizeKind === 'tile') return `<div class="small" style="margin-bottom:6px">${L(`Loseta de decoración 1×1 según su tipo (${b.type || 'Path/Cosmetic'}). Editable con W/H.`, `1×1 decoration tile by its type (${b.type || 'Path/Cosmetic'}). Editable with W/H.`)}</div>`;
       if (b.size === null || b.sizeKind === 'unknown') return `<div class="small" style="margin-bottom:6px;color:#ffc78a">${L('⚠ El wiki no documenta el tamaño de este edificio. Ajusta W/H y se guardará para las próximas copias.', '⚠ The wiki does not document this building size. Set W/H and it will be saved for future copies.')}</div>`;
       return '';

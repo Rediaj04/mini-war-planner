@@ -100,6 +100,19 @@ node sync-dist.mjs
 
 Si el runner no puede bajar alguna imagen nueva, esa imagen usa el URL del wiki y el resto sigue funcionando.
 
+## Tamaños de la comunidad
+
+`custom-sizes.json` es la lista de tamaños medidos por jugadores. Formato:
+
+```json
+{
+  "Soldier Statue": [4, 4],
+  "Player Statue": [2, 2]
+}
+```
+
+`build-data.mjs` lo aplica solo a los edificios que el wiki no documenta, y la app los muestra como “tamaño aportado por la comunidad”. Para enviar uno, usa la plantilla de issue **“Reportar tamaño de edificio”**.
+
 ## Pendiente para que quede perfecta
 
 - [ ] **Tamaños sin documentar**: revisé `Module:BuildingData/Special`, `Module:BuildingData/BlackMarket`, `Module:ItemData/Decorations` y `Module:Planner`; **ninguno publica footprint**. Hay que medirlos en el juego. Usa la plantilla de issue “Reportar tamaño de edificio” para ir reuniéndolos y luego fijarlos en `data.js`.
@@ -126,6 +139,7 @@ mini-war-planner/
 │  ├─ data.js        ← datos del wiki (209 edificios)
 │  └─ img/           ← 209 miniaturas locales (webp)
 ├─ dist/             ← se sube al hosting (incluye img/)
+├─ custom-sizes.json ← tamaños medidos por la comunidad
 ├─ .github/workflows/update-data.yml
 ├─ scrape.mjs
 ├─ build-data.mjs
