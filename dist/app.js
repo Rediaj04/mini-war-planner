@@ -56,6 +56,8 @@ let STORAGE_OK = true;
 try { localStorage.setItem('__mw_t', '1'); if (localStorage.getItem('__mw_t') !== '1') STORAGE_OK = false; localStorage.removeItem('__mw_t'); } catch { STORAGE_OK = false; }
 let welcomeClosed = false;
 try { welcomeClosed = localStorage.getItem('mwpl.welcome') === '1'; } catch {}
+const PANELS_KEY = 'mwpl.panels';
+const panels = Object.assign({ left: false, right: false }, loadJSON(PANELS_KEY) || {});
 
 const def = p => BY.get(p.name) || {};
 const influenceOf = p => INF[p.name] || null;
@@ -67,10 +69,13 @@ const isStatue = p => !!influenceOf(p);
 function plotSize() { return S.settings.research.plot ? D.plot.big : D.plot.base; }
 function sizeOf(name) {
   const o = S.sizes[name];
-  if (o) return [o[0], o[1]];
+  if (o && o[0] && o[1]) return [o[0], o[1]];
   const b = BY.get(name);
-  return b ? [b.w, b.h] : [4, 4];
+  if (b && b.w && b.h) return [b.w, b.h];
+  return null;
 }
+function placeholderSize(name) { return sizeOf(name) || [1, 1]; }
+function sizeKnown(name) { return !!sizeOf(name); }
 function radiusOf(name) {
   const inf = INF[name];
   if (!inf) return 0;
@@ -288,18 +293,19 @@ function renderPalette() {
     for (const b of arr) {
       const statue = !!INF[b.name];
       const size = sizeOf(b.name);
-      html += `<div class="pal-item" data-name="${esc(b.name)}" title="${esc(b.name)} · ${size[0]}×${size[1]}${statue ? ' · radio ' + radiusOf(b.name) : ''}">
+      const sizeTxt = size ? `${size[0]}×${size[1]}` : 'tamaño ?';
+      html += `<div class="pal-item" data-name="${esc(b.name)}" title="${esc(b.name)} · ${sizeTxt}${statue ? ' · radio ' + radiusOf(b.name) : ''}${size ? '' : ' · el wiki no documenta el tamaño'}">
         <div class="pal-thumb">${b.img ? `<img loading="lazy" src="${esc(b.img)}" alt="" onerror="this.remove()">` : `<span class="ph">${esc((b.name[0] || '?') + (b.name.split(' ')[1] || '')[0] || '')}</span>`}</div>
         <div class="pal-info">
           <div class="pal-name">${esc(b.name)}</div>
           <div class="pal-meta">
             <span class="dot" style="background:${col}"></span>
-            <span>${size[0]}×${size[1]}</span>
+            <span>${sizeTxt}</span>
             ${statue ? `<span class="pill range">◯ ${radiusOf(b.name)}</span>` : ''}
             ${b.civ ? `<span class="pill">👥 ${b.civ}</span>` : ''}
             ${b.jobs ? `<span class="pill">👷 ${b.jobs}</span>` : ''}
             ${b.slots ? `<span class="pill">🎖 ${b.slots}</span>` : ''}
-            ${b.sizeEstimated ? `<span class="pill" title="Tamaño estimado, editable">≈</span>` : ''}
+            ${!size ? `<span class="pill" title="El wiki no lo documenta: lo defines al colocarlo">?</span>` : ''}
           </div>
         </div>
       </div>`;
@@ -329,6 +335,8 @@ function loadImg(name) {
 }
 
 function resize() {
+  const topbarEl = $('#topbar');
+  if (topbarEl) document.documentElement.style.setProperty('--hdr', topbarEl.offsetHeight + 'px');
   const r = wrap.getBoundingClientRect();
   dpr = Math.min(window.devicePixelRatio || 1, 2);
   VW = Math.max(1, r.width); VH = Math.max(1, r.height);
@@ -630,6 +638,13 @@ function drawGhost(gh) {
     ctx.restore();
   }
   ctx.globalAlpha = 1;
+  if (!sizeOf(name)) {
+    const side = Math.min(w, h) * CELL;
+    ctx.fillStyle = 'rgba(255,205,140,.95)';
+    ctx.font = `700 ${Math.max(10, side * .45)}px "Segoe UI",sans-serif`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('?', (x + w / 2) * CELL, (y + h / 2) * CELL + 1);
+  }
   if (radiusOf(name)) {
     ctx.beginPath();
     ctx.arc((x + w / 2) * CELL, (y + h / 2) * CELL, radiusOf(name) * CELL, 0, Math.PI * 2);
@@ -772,12 +787,13 @@ board.addEventListener('pointerleave', () => { S.hover = null; hideTip(); if (!d
 
 board.addEventListener('wheel', e => {
   e.preventDefault();
-  if (e.ctrlKey || e.metaKey) {
-    zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * .0016));
-  } else {
-    S.view.x -= e.deltaX; S.view.y -= e.deltaY;
+  if (e.shiftKey) {
+    S.view.x -= e.deltaX;
+    S.view.y -= e.deltaY;
     draw();
+    return;
   }
+  zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * .0018));
 }, { passive: false });
 
 mini.addEventListener('pointerdown', e => { miniJump(e); try { mini.setPointerCapture(e.pointerId); } catch {} });
@@ -837,9 +853,11 @@ function byId(id) { return S.pieces.find(p => p.id === id); }function pieceAt(x,
   }
   return null;
 }
-function addPiece(name, x, y) {
+function addPiece(name, x, y, forced) {
+  const s = forced || sizeOf(name);
+  if (!s) { askSize(name, sz => addPiece(name, x, y, sz)); return null; }
   const [pw, ph] = plotSize();
-  const [w, h] = sizeOf(name);
+  const w = s[0], h = s[1];
   x = clamp(Math.round(x), 0, pw - w); y = clamp(Math.round(y), 0, ph - h);
   pushUndo();
   const p = { id: S.nextId++, name, x, y, w, h, color: '', label: '' };
@@ -849,6 +867,45 @@ function addPiece(name, x, y) {
   loadImg(name);
   refreshAll(); saveCurrent();
   return p;
+}
+function addPieceCentered(name, cx, cy) {
+  const s = sizeOf(name);
+  if (!s) { askSize(name, () => addPieceCentered(name, cx, cy)); return; }
+  addPiece(name, cx - s[0] / 2, cy - s[1] / 2, s);
+}
+function askSize(name, cb) {
+  const b = BY.get(name) || {};
+  const body = `
+    <div class="small">El wiki <b>no documenta</b> cuántas celdas ocupa <b>${esc(name)}</b>.<br>
+    Define su cuadro (ancho × alto). Se recordará para las próximas copias y podrás cambiarlo después.</div>
+    <div class="sel-grid" style="margin-top:14px">
+      <label class="field">Ancho (celdas)<input id="szW" type="number" min="1" step="1" value="1"></label>
+      <label class="field">Alto (celdas)<input id="szH" type="number" min="1" step="1" value="1"></label>
+    </div>
+    <div class="sel-actions" id="szPresets">
+      ${[1, 2, 3, 4, 6, 8, 10].map(n => `<button class="mini-btn" data-preset="${n}">${n}×${n}</button>`).join('')}
+    </div>`;
+  modal({
+    title: 'Tamaño de ' + (b.name || name),
+    body, small: true,
+    foot: `<button class="btn" data-close>Cancelar</button><button class="btn gold" id="szOk">Colocar</button>`
+  });
+  const w = $('#szW'), h = $('#szH');
+  $('#szPresets').addEventListener('click', e => {
+    const p = e.target.closest('[data-preset]'); if (!p) return;
+    w.value = p.dataset.preset; h.value = p.dataset.preset;
+  });
+  const ok = () => {
+    const W = clamp(parseFloat(w.value) || 1, 1, 64);
+    const H = clamp(parseFloat(h.value) || 1, 1, 64);
+    S.sizes[name] = [W, H]; saveSizes();
+    closeModal();
+    renderPalette();
+    cb([W, H]);
+  };
+  $('#szOk').addEventListener('click', ok);
+  for (const inp of [w, h]) inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ok(); } });
+  setTimeout(() => { w.focus(); w.select(); }, 50);
 }
 function deleteSel() {
   if (!S.sel.size) return;
@@ -900,7 +957,7 @@ paletteEl.addEventListener('pointerdown', e => {
   board.classList.add('place');
   loadImg(S.paletteDrag);
   const w = toWorld(e.clientX, e.clientY);
-  const s = sizeOf(S.paletteDrag);
+  const s = placeholderSize(S.paletteDrag);
   S.ghost = { name: S.paletteDrag, x: Math.round(w.x - s[0] / 2), y: Math.round(w.y - s[1] / 2), w: s[0], h: s[1], bad: false };
   draw();
 });
@@ -908,7 +965,7 @@ paletteEl.addEventListener('dblclick', e => {
   const item = e.target.closest('.pal-item');
   if (!item) return;
   const [pw, ph] = plotSize();
-  addPiece(item.dataset.name, pw / 2 - 2, ph / 2 - 2);
+  addPieceCentered(item.dataset.name, pw / 2, ph / 2);
 });
 window.addEventListener('pointermove', e => {
   if (!S.paletteDrag) return;
@@ -917,7 +974,7 @@ window.addEventListener('pointermove', e => {
   if (!inside) { S.ghost = null; draw(); return; }
   const w = toWorld(e.clientX, e.clientY);
   const [pw, ph] = plotSize();
-  const s = sizeOf(S.paletteDrag);
+  const s = placeholderSize(S.paletteDrag);
   const g = { name: S.paletteDrag, x: Math.round(w.x - s[0] / 2), y: Math.round(w.y - s[1] / 2), w: s[0], h: s[1], bad: false };
   g.bad = g.x < 0 || g.y < 0 || g.x + s[0] > pw || g.y + s[1] > ph || overlapsAny(g);
   S.ghost = g;
@@ -932,8 +989,7 @@ window.addEventListener('pointerup', e => {
   board.classList.remove('place');
   if (inside) {
     const w = toWorld(e.clientX, e.clientY);
-    const s = sizeOf(name);
-    addPiece(name, w.x - s[0] / 2, w.y - s[1] / 2);
+    addPieceCentered(name, w.x, w.y);
   } else draw();
 });
 
@@ -960,6 +1016,8 @@ document.addEventListener('keydown', e => {
   if (e.key.toLowerCase() === 'e') { toggle('rings'); return; }
   if (e.key.toLowerCase() === 's') { toggle('snap'); return; }
   if (e.key.toLowerCase() === 'f') { fit(); return; }
+  if (e.key === '[') { togglePanel('left'); return; }
+  if (e.key === ']') { togglePanel('right'); return; }
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
     e.preventDefault();
     const step = e.shiftKey ? 5 : 1;
@@ -1059,7 +1117,12 @@ function renderSelCard() {
         </div>
       </div>
     </div>
-    ${b.sizeEstimated ? `<div class="small" style="margin-bottom:6px">≈ Tamaño estimado (el wiki no lo documenta). Ajusta W/H si lo sabes.</div>` : ''}
+    ${(() => {
+      if (S.sizes[p.name]) return `<div class="small" style="margin-bottom:6px">Tamaño definido por ti (puedes cambiarlo con W/H).</div>`;
+      if (b.sizeKind === 'tile') return `<div class="small" style="margin-bottom:6px">Loseta de decoración 1×1 según su tipo (${esc(b.type || 'Path/Cosmetic')}). Editable con W/H.</div>`;
+      if (b.size === null || b.sizeKind === 'unknown') return `<div class="small" style="margin-bottom:6px;color:#ffc78a">⚠ El wiki no documenta el tamaño de este edificio. Ajusta W/H y se guardará para las próximas copias.</div>`;
+      return '';
+    })()}
     <div class="sel-facts">${facts.map(f => `<span class="fact ${f[2] || ''}">${f[0]}: ${f[1]}</span>`).join('')}</div>
     ${boost.length ? `<div class="sel-facts">${boost.map(t => `<span class="fact good">${esc(t)}</span>`).join('')}</div>` : ''}
     ${inf ? `<div class="sel-facts"><span class="fact">${esc(effectText(p.name))}</span></div>` : ''}
@@ -1273,7 +1336,7 @@ function renderEdificios() {
           ${r.b.img ? `<img src="${esc(r.b.img)}" style="width:26px;height:26px;border-radius:6px;object-fit:cover;flex:0 0 auto" alt="">` : ''}
           <span style="flex:1;min-width:0">
             <b style="font-size:12.5px">${esc(r.name)}</b> <span class="muted">×${r.list.length}</span><br>
-            <span class="small">${r.b.w}×${r.b.h} · ${money(r.cost)}${r.perMin ? ' · ' + money(r.perMin) + '/min' : ''}</span>
+            <span class="small">${r.list[0].w}×${r.list[0].h} · ${money(r.cost)}${r.perMin ? ' · ' + money(r.perMin) + '/min' : ''}</span>
             ${r.badgesTxt.length ? `<br><span class="small" style="color:#9be8a8">${esc(r.badgesTxt.join(' · '))}</span>` : ''}
           </span>
           ${r.g ? `<span class="small num" style="text-align:right">${fmt(r.g.units)}<br>${esc(r.g.res)}/min</span>` : ''}
@@ -1447,10 +1510,38 @@ $('#welcomeOk').addEventListener('click', () => {
 });
 $('#welcomeHelp').addEventListener('click', () => openHelp());
 
+/* ocultar/mostrar paneles para despejar el mapa */
+function applyPanels() {
+  const rootEl = $('#app');
+  rootEl.classList.toggle('hide-left', !!panels.left);
+  rootEl.classList.toggle('hide-right', !!panels.right);
+  const el = $('#edgeLeft'), er = $('#edgeRight');
+  if (el) {
+    el.classList.toggle('on', !!panels.left);
+    el.textContent = panels.left ? '▶' : '◀';
+    el.title = (panels.left ? 'Mostrar' : 'Ocultar') + ' el panel de edificios ( [ )';
+  }
+  if (er) {
+    er.classList.toggle('on', !!panels.right);
+    er.textContent = panels.right ? '◀' : '▶';
+    er.title = (panels.right ? 'Mostrar' : 'Ocultar') + ' el panel derecho ( ] )';
+  }
+  requestAnimationFrame(() => resize());
+}
+function togglePanel(side) {
+  panels[side] = !panels[side];
+  saveJSON(PANELS_KEY, panels);
+  applyPanels();
+}
+$('#edgeLeft').addEventListener('click', e => { e.stopPropagation(); togglePanel('left'); });
+$('#edgeRight').addEventListener('click', e => { e.stopPropagation(); togglePanel('right'); });
+
 /* ============================== TOPBAR ============================== */
 $('#topbar').addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
+  if (a === 'toggleLeft') togglePanel('left');
+  if (a === 'toggleRight') togglePanel('right');
   if (a === 'new') newPlan();
   if (a === 'save') savePlan();
   if (a === 'plans') openPlans();
@@ -1486,10 +1577,11 @@ function openHelp() {
         <div class="row"><span>Doble clic en el panel</span><span class="muted">lo coloca en el centro</span></div>
         <div class="row"><span>Clic / arrastrar en vacío</span><span class="muted">seleccionar / caja</span></div>
         <div class="row"><span>Shift + clic</span><span class="muted">añadir a la selección</span></div>
-        <div class="row"><span>Rueda</span><span class="muted">mover la vista</span></div>
-        <div class="row"><span>Ctrl + rueda</span><span class="muted">zoom</span></div>
+        <div class="row"><span>Rueda</span><span class="muted">zoom (acercar / alejar)</span></div>
+        <div class="row"><span>Shift + rueda</span><span class="muted">mover la vista</span></div>
         <div class="row"><span>Espacio + arrastrar</span><span class="muted">mover la vista</span></div>
         <div class="row"><span><kbd>F</kbd></span><span class="muted">ajustar a la ventana</span></div>
+        <div class="row"><span><kbd>[</kbd> <kbd>]</kbd></span><span class="muted">ocultar paneles</span></div>
       </div>
       <div>
         <h4>Editar</h4>
@@ -1508,7 +1600,7 @@ function openHelp() {
     </div>
     <div class="block">
       <div class="block-title">Datos</div>
-      <div class="small">Edificios, stats, radios y precios salen del wiki de Mini War (Module:Json, Module:ToolData y la página Market). Los tamaños que el wiki no documenta (decoración y estatuas) son estimados y se pueden corregir: selecciona el edificio y cambia W/H, o “Tamaño a todas”.</div>
+      <div class="small">Edificios, stats, radios y precios salen del wiki de Mini War (Module:Json, Module:ToolData y la página Market). Los <b>tamaños documentados</b> son los del juego. Los que el wiki no documenta no se inventan: al colocar el edificio te pide ancho × alto y lo recuerda; puedes cambiarlo luego con W/H o “Tamaño a todas”.</div>
     </div>`,
     foot: `<button class="btn gold" data-close>Entendido</button>`,
     small: false
@@ -1548,7 +1640,7 @@ function openCatalog() {
       <td class="nm">${esc(b.name)} ${INF[b.name] ? '<span class="pill range">◯</span>' : ''}</td>
       <td class="small">${GROUP_ES[b.group] || b.group}</td>
       <td class="small"><span class="dot" style="display:inline-block;background:${(RCOL[b.rarity] || RCOL.Unsorted)[0]}"></span> ${esc(b.rarity)}</td>
-      <td class="small">${b.w}×${b.h}${b.sizeEstimated ? ' ≈' : ''}</td>
+      <td class="small">${b.w ? b.w + '×' + b.h : '?'}${b.sizeEstimated ? ' ≈' : ''}</td>
       <td class="small">${esc(b.costText)}</td>
       <td class="small">${b.civ || ''}</td>
       <td class="small">${b.jobs || ''}</td>
@@ -1563,7 +1655,7 @@ function openCatalog() {
   $('#catBody').onclick = e => {
     const tr = e.target.closest('[data-add]'); if (!tr) return;
     const [pw, ph] = plotSize();
-    addPiece(tr.dataset.add, pw / 2 - 2, ph / 2 - 2);
+    addPieceCentered(tr.dataset.add, pw / 2, ph / 2);
     toast(tr.dataset.add + ' añadido');
   };
   render();
@@ -1755,6 +1847,7 @@ function boot() {
   S.pieces.forEach(p => loadImg(p.name));
   if (fromHash) { S.sel.clear(); }
 
+  applyPanels();
   resize();
   if (fromHash) fit(); else if (!saved?.view) homeView(); else draw();
 

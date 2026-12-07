@@ -23,15 +23,17 @@ Página propia (offline, sin cuentas ni servidores) para diseñar tu base de **M
 - **Ajustes completos**: investigaciones, clan, caja, 3 generales, territorios conquistados, mercado, super workers y precios de recursos editables.
 - **Catálogo** con los 209 edificios y todas sus stats, buscable y ordenable.
 - **Guardar planos** en el navegador, exportar/importar JSON, generar PNG y compartir por enlace.
-- **Tamaños corregibles**: el wiki no documenta el tamaño de decoración y estatuas; vienen estimados (≈) y puedes ajustarlos por edificio o aplicar el tamaño a todas sus copias.
+- **Tamaños reales**: los 121 edificios que el wiki documenta usan su tamaño exacto. Para los que no lo documentan (estatuas, hubs, parte del Mercado Negro) no se inventa nada: al colocarlos te pide **ancho × alto** y lo recuerda para las siguientes copias; se puede cambiar con W/H o “Tamaño a todas”. Las losetas de decoración (camino, agua, pared…) son 1×1 por su tipo.
+- **Paneles que se ocultan**: botones `◧` / `◨` en la barra superior (o `[` y `]`) para despejar el mapa y dejar solo la cuadrícula.
 
 ## Atajos
 
 | Acción | Tecla |
 |---|---|
-| Mover vista | rueda / Espacio + arrastrar |
-| Zoom | Ctrl + rueda, o `+` / `−` |
+| Zoom | rueda del mouse, o `+` / `−` |
+| Mover vista | Shift + rueda, o Espacio + arrastrar |
 | Ajustar a ventana | `F` |
+| Ocultar / mostrar paneles | `[` y `]` |
 | Girar | `R` |
 | Mover 1 / 5 celdas | flechas / Shift + flechas |
 | Copiar / pegar / duplicar | Ctrl+C / Ctrl+V / Ctrl+D |
@@ -108,4 +110,4 @@ mini-war-planner/
 └─ *.csv
 ```
 
-Los tamaños marcados con ≈ son estimados. Si conoces el tamaño real de una estatua o decoración, selecciónala y cambia Ancho/Alto: se guarda y se aplica a las siguientes copias.
+Los tamaños documentados son los del juego. Si un edificio aparece con “?”, el wiki no lo documenta: al colocarlo defines su ancho × alto y se guarda para las siguientes copias.

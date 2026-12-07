@@ -63,14 +63,8 @@ const perSec = (t) => {
   return null;
 };
 
-/* ---------- tamaños estimados para lo que el wiki no documenta ---------- */
-const DECOR = /^(grass|road|striped road|sidewalk|road curve|cross intersection|t-?intersection|roundabout|water|flowers|bench|lamp|street lamp|traffic lights|pine tree|tree|wall|car|empty parking|full parking|flag pole|fireworks barrel|reflector|billboard)$/i;
-function guessSize(name, group, hasRad) {
-  // el wiki no documenta el tamaño de estatuas ni decoración: estimación editable
-  if (hasRad || /statue/i.test(name)) return [4, 4];
-  if (DECOR.test(name)) return [1, 1];
-  return [4, 4];
-}
+/* ---------- tamaños: solo lo documentado; lo demás lo define el usuario ---------- */
+const TILE_TYPES = /^(path|cosmetic|wall|nature|lighting|lights|sitting|liquids|road)$/i;
 
 /* ---------- imagenes ---------- */
 const files = [...new Set(raw.buildings.map((b) => b.image).filter(Boolean))];
@@ -130,6 +124,10 @@ const buildings = raw.buildings.map((b, idx) => {
   const price = resKey ? PRICE_BY_NORM[normRes(resKey)].price : num(get(/^(sell|base price|price|value)$/i));
 
   const size = sizeOf(get(/^size$/i));
+  const type = stripTags(get(/^type$/i));
+  const isTile = !size && TILE_TYPES.test(type);
+  const w = size ? size[0] : isTile ? 1 : null;
+  const h = size ? size[1] : isTile ? 1 : null;
   const radius = num(get(/^radius$/i));
   const inf = tools.influence?.[b.name] || null;
 
@@ -147,8 +145,10 @@ const buildings = raw.buildings.map((b, idx) => {
     buildText: stripTags(get(/^build time$/i)) || '—',
     size,
     sizeEstimated: !size,
-    w: size ? size[0] : guessSize(b.name, group, !!radius)[0],
-    h: size ? size[1] : guessSize(b.name, group, !!radius)[1],
+    sizeKind: size ? 'documented' : isTile ? 'tile' : 'unknown',
+    type,
+    w,
+    h,
     civ: isHouse ? (civSlots || 0) : (num(get(/^(civilians?|housing|population)$/i)) || 0),
     jobs: isHouse ? 0 : (civSlots || num(get(/^(jobs?|worker slots?)$/i)) || 0),
     slots: num(get(/^military slots?$/i)) || 0,
