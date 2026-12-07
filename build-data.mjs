@@ -214,7 +214,8 @@ const EXTRA_INFLUENCE = {
   'Alien Statue': { kind: 'lab', r: 40, mutationPct: 50, alien: true }
 };
 for (const [name, v] of Object.entries(EXTRA_INFLUENCE)) {
-  if (!influence[name]) {
+  // Alien Statue venía como "visual" en ToolData, pero da +50% de mutación ALIEN.
+  if (!influence[name] || name === 'Alien Statue') {
     const b = buildings.find((x) => x.name === name);
     if (b) influence[name] = { ...v, radiusText: b.radius ?? v.r };
   }
