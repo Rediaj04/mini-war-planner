@@ -39,7 +39,7 @@ const money = (s) => {
 };
 const timeSec = (s) => {
   const t = String(s || '').toLowerCase();
-  if (/instant|immediate|n\/a|â€”/.test(t)) return 0;
+  if (/instant|immediate|n\/a|—/.test(t)) return 0;
   const m = t.match(/([\d,.]+)\s*(seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d)\b/);
   if (!m) return null;
   const n = parseFloat(m[1].replace(/,/g, ''));
@@ -47,7 +47,7 @@ const timeSec = (s) => {
   return Math.round(n * ({ s: 1, m: 60, h: 3600, d: 86400 }[u] || 1));
 };
 const sizeOf = (s) => {
-  const m = String(s || '').replace(/,/g, '').match(/(\d+(?:\.\d+)?)\s*[xÃ—*]\s*(\d+(?:\.\d+)?)/i);
+  const m = String(s || '').replace(/,/g, '').match(/(\d+(?:\.\d+)?)\s*[x×*]\s*(\d+(?:\.\d+)?)/i);
   if (!m) return null;
   return [Math.round(parseFloat(m[1])), Math.round(parseFloat(m[2]))];
 };
@@ -64,7 +64,7 @@ const perSec = (t) => {
   return null;
 };
 
-/* ---------- tamaÃ±os: solo lo documentado; lo demÃ¡s lo define el usuario ---------- */
+/* ---------- tamaños: solo lo documentado; lo demás lo define el usuario ---------- */
 const TILE_TYPES = /^(path|cosmetic|wall|nature|lighting|lights|sitting|liquids|road)$/i;
 
 /* ---------- imagenes ---------- */
@@ -141,9 +141,9 @@ const buildings = raw.buildings.map((b, idx) => {
     img: thumb(lookupUrl(b.image)),
     tagline: taglines[b.name] || '',
     cost: money(get(/^cost$/i)),
-    costText: stripTags(get(/^cost$/i)) || 'â€”',
+    costText: stripTags(get(/^cost$/i)) || '—',
     buildSec: timeSec(get(/^build time$/i)),
-    buildText: stripTags(get(/^build time$/i)) || 'â€”',
+    buildText: stripTags(get(/^build time$/i)) || '—',
     size,
     sizeEstimated: !size,
     sizeKind: size ? 'documented' : isTile ? 'tile' : 'unknown',
@@ -227,7 +227,7 @@ const out = {
     buildings: buildings.length,
     statues: buildings.filter((b) => influence[b.name]).length,
     localImages: localCount,
-    note: 'Stats tomadas de Module:Json del wiki. TamaÃ±os sin documentar son estimados y se pueden editar en la app.'
+    note: 'Stats del wiki. Los tamaños no documentados los define el usuario al colocar el edificio.'
   },
   plot: { base: [128, 112], big: [160, 128] },
   rarityColors: {
