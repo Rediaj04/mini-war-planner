@@ -4,6 +4,33 @@
 
 /* ============================== DATOS ============================== */
 const D = window.MW_DATA;
+
+/* ---------- idioma / tema ---------- */
+let LANG = 'es';
+try {
+  const saved = localStorage.getItem('mwpl.lang');
+  LANG = saved === 'en' ? 'en' : saved === 'es' ? 'es' : ((navigator.language || '').toLowerCase().startsWith('en') ? 'en' : 'es');
+} catch {}
+const L = (es, en) => (LANG === 'en' ? en : es);
+const GROUP_LABEL = {
+  Factories: ['Fábricas', 'Factories'],
+  Houses: ['Casas', 'Houses'],
+  Military: ['Militar', 'Military'],
+  Special: ['Especial', 'Special'],
+  BlackMarket: ['Mercado Negro', 'Black Market'],
+  All: ['Todo', 'All']
+};
+const gLabel = (g) => { const v = GROUP_LABEL[g] || [g, g]; return L(v[0], v[1]); };
+
+let THEME = 'dark';
+try { THEME = localStorage.getItem('mwpl.theme') === 'light' ? 'light' : 'dark'; } catch {}
+const isLight = () => THEME === 'light';
+function themeColors() {
+  return isLight()
+    ? { bg1: '#e6eef9', bg2: '#dfe8f5', board: '#f8fbff', boardShadow: 'rgba(30,60,110,.22)', grid1: 'rgba(60,90,140,.10)', grid2: 'rgba(60,90,140,.22)', empty: 'rgba(60,80,115,.55)', empty2: 'rgba(60,80,115,.35)', mini: '#eef4fc', miniLine: 'rgba(60,90,140,.25)', ringText: 'rgba(160,80,10,.95)' }
+    : { bg1: '#131d31', bg2: '#070b12', board: '#0e1522', boardShadow: 'rgba(0,0,0,.6)', grid1: 'rgba(120,150,210,.06)', grid2: 'rgba(120,150,210,.16)', empty: 'rgba(142,160,191,.55)', empty2: 'rgba(142,160,191,.35)', mini: '#0e1522', miniLine: 'rgba(255,209,102,.9)', ringText: 'rgba(255,193,120,.9)' };
+}
+
 const BUILD = D.buildings;
 const BY = new Map(BUILD.map(b => [b.name, b]));
 const INF = D.influence || {};
@@ -32,7 +59,7 @@ const esc2 = esc;
 
 /* ============================== ESTADO ============================== */
 const S = {
-  name: 'Mi base',
+  name: L('Mi base', 'My base'),
   pieces: [],
   nextId: 1,
   sel: new Set(),
@@ -227,13 +254,13 @@ function undo() {
   if (!S.undo.length) return;
   S.redo.push(snapshot());
   restore(S.undo.pop());
-  toast('Deshecho');
+  toast(L('Deshecho', 'Undone'));
 }
 function redo() {
   if (!S.redo.length) return;
   S.undo.push(snapshot());
   restore(S.redo.pop());
-  toast('Rehecho');
+  toast(L('Rehecho', 'Redone'));
 }
 function restore(raw) {
   const o = JSON.parse(raw);
@@ -261,13 +288,12 @@ function saveSettings() { saveJSON(LS_SETTINGS, S.settings); }
 function savePrices() { saveJSON(LS_PRICES, S.prices); }
 
 /* ============================== PALETA ============================== */
-const GROUP_ES = { Factories: 'Fábricas', Houses: 'Casas', Military: 'Militar', Special: 'Especial', BlackMarket: 'Mercado Negro', All: 'Todo' };
 let palCat = 'All';
 let palQuery = '';
 
 function renderChips() {
-  const cats = ['All', ...Object.keys(GROUP_ES).filter(k => k !== 'All')];
-  $('#chips').innerHTML = cats.map(c => `<button class="chip ${palCat === c ? 'on' : ''}" data-cat="${c}">${GROUP_ES[c]}</button>`).join('');
+  const cats = ['All', ...Object.keys(GROUP_LABEL).filter(k => k !== 'All')];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip ${palCat === c ? 'on' : ''}" data-cat="${c}">${gLabel(c)}</button>`).join('');
 }
 
 function palFilter(b) {
@@ -280,7 +306,7 @@ function palFilter(b) {
 
 function renderPalette() {
   const list = BUILD.filter(palFilter);
-  $('#paletteCount').textContent = list.length + ' de ' + BUILD.length + ' edificios';
+  $('#paletteCount').textContent = L(`${list.length} de ${BUILD.length} edificios`, `${list.length} of ${BUILD.length} buildings`);
   const groups = {};
   for (const b of list) (groups[b.rarity] = groups[b.rarity] || []).push(b);
   let html = '';
@@ -289,12 +315,12 @@ function renderPalette() {
     if (!arr || !arr.length) continue;
     arr.sort((a, b) => a.name.localeCompare(b.name));
     const col = (RCOL[r] || RCOL.Unsorted)[0];
-    html += `<div class="pal-group"><span style="color:${col}">${r}</span> <span style="color:#4a5b7a">${arr.length}</span></div>`;
+    html += `<div class="pal-group"><span style="color:${col}">${r}</span> <span class="cnt">${arr.length}</span></div>`;
     for (const b of arr) {
       const statue = !!INF[b.name];
       const size = sizeOf(b.name);
-      const sizeTxt = size ? `${size[0]}×${size[1]}` : 'tamaño ?';
-      html += `<div class="pal-item" data-name="${esc(b.name)}" title="${esc(b.name)} · ${sizeTxt}${statue ? ' · radio ' + radiusOf(b.name) : ''}${size ? '' : ' · el wiki no documenta el tamaño'}">
+      const sizeTxt = size ? `${size[0]}×${size[1]}` : L('tamaño ?', 'size ?');
+      html += `<div class="pal-item" data-name="${esc(b.name)}" title="${esc(b.name)} · ${sizeTxt}${statue ? ' · ' + L('radio', 'radius') + ' ' + radiusOf(b.name) : ''}${size ? '' : ' · ' + L('el wiki no documenta el tamaño', 'the wiki does not document the size')}">
         <div class="pal-thumb">${b.img ? `<img loading="lazy" src="${esc(b.img)}" alt="" onerror="this.remove()">` : `<span class="ph">${esc((b.name[0] || '?') + (b.name.split(' ')[1] || '')[0] || '')}</span>`}</div>
         <div class="pal-info">
           <div class="pal-name">${esc(b.name)}</div>
@@ -305,13 +331,13 @@ function renderPalette() {
             ${b.civ ? `<span class="pill">👥 ${b.civ}</span>` : ''}
             ${b.jobs ? `<span class="pill">👷 ${b.jobs}</span>` : ''}
             ${b.slots ? `<span class="pill">🎖 ${b.slots}</span>` : ''}
-            ${!size ? `<span class="pill" title="El wiki no lo documenta: lo defines al colocarlo">?</span>` : ''}
+            ${!size ? `<span class="pill" title="${L('El wiki no lo documenta: lo defines al colocarlo', 'Not documented by the wiki: you define it when placing')}">?</span>` : ''}
           </div>
         </div>
       </div>`;
     }
   }
-  $('#palette').innerHTML = html || '<div class="empty">Nada coincide con el filtro</div>';
+  $('#palette').innerHTML = html || `<div class="empty">${L('Nada coincide con el filtro', 'Nothing matches the filter')}</div>`;
 }
 
 /* ============================== CANVAS ============================== */
@@ -400,11 +426,12 @@ let now = 0;
 function draw() {
   now = performance.now();
   if (!VW) return;
+  const C = themeColors();
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, VW, VH);
   // fondo
   const bg = ctx.createRadialGradient(VW * .62, VH * .1, 40, VW * .62, VH * .1, Math.max(VW, VH));
-  bg.addColorStop(0, '#131d31'); bg.addColorStop(1, '#070b12');
+  bg.addColorStop(0, C.bg1); bg.addColorStop(1, C.bg2);
   ctx.fillStyle = bg; ctx.fillRect(0, 0, VW, VH);
 
   const [pw, ph] = plotSize();
@@ -414,20 +441,20 @@ function draw() {
 
   const W = pw * CELL, H = ph * CELL;
   // terreno
-  ctx.fillStyle = '#0e1522';
-  ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 28;
+  ctx.fillStyle = C.board;
+  ctx.shadowColor = C.boardShadow; ctx.shadowBlur = 28;
   ctx.fillRect(0, 0, W, H);
   ctx.shadowBlur = 0;
 
   if (!S.pieces.length) {
     ctx.save();
-    ctx.fillStyle = 'rgba(142,160,191,.55)';
+    ctx.fillStyle = C.empty;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.font = `700 ${26 / S.view.zoom}px "Segoe UI",sans-serif`;
-    ctx.fillText('Arrastra un edificio desde el panel', W / 2, H / 2 - 22 / S.view.zoom);
+    ctx.fillText(L('Arrastra un edificio desde el panel', 'Drag a building from the panel'), W / 2, H / 2 - 22 / S.view.zoom);
     ctx.font = `400 ${15 / S.view.zoom}px "Segoe UI",sans-serif`;
-    ctx.fillStyle = 'rgba(142,160,191,.35)';
-    ctx.fillText('o haz doble clic para colocarlo en el centro', W / 2, H / 2 + 18 / S.view.zoom);
+    ctx.fillStyle = C.empty2;
+    ctx.fillText(L('o haz doble clic para colocarlo en el centro', 'or double-click it to place it in the center'), W / 2, H / 2 + 18 / S.view.zoom);
     ctx.restore();
   }
 
@@ -437,11 +464,11 @@ function draw() {
     ctx.beginPath();
     for (let x = 0; x <= pw; x += step) { ctx.moveTo(x * CELL, 0); ctx.lineTo(x * CELL, H); }
     for (let y = 0; y <= ph; y += step) { ctx.moveTo(0, y * CELL); ctx.lineTo(W, y * CELL); }
-    ctx.strokeStyle = 'rgba(120,150,210,.06)'; ctx.lineWidth = 1 / S.view.zoom; ctx.stroke();
+    ctx.strokeStyle = C.grid1; ctx.lineWidth = 1 / S.view.zoom; ctx.stroke();
     ctx.beginPath();
     for (let x = 0; x <= pw; x += 8) { ctx.moveTo(x * CELL, 0); ctx.lineTo(x * CELL, H); }
     for (let y = 0; y <= ph; y += 8) { ctx.moveTo(0, y * CELL); ctx.lineTo(W, y * CELL); }
-    ctx.strokeStyle = 'rgba(120,150,210,.16)'; ctx.lineWidth = 1 / S.view.zoom; ctx.stroke();
+    ctx.strokeStyle = C.grid2; ctx.lineWidth = 1 / S.view.zoom; ctx.stroke();
   }
 
   // rangos
@@ -493,7 +520,7 @@ function drawRing(p, soft) {
   ctx.stroke();
   ctx.setLineDash([]); ctx.lineDashOffset = 0;
   if (!soft) {
-    ctx.fillStyle = 'rgba(255,193,120,.9)';
+    ctx.fillStyle = themeColors().ringText;
     ctx.font = `600 ${10 / S.view.zoom}px "Segoe UI",sans-serif`;
     ctx.textAlign = 'center';
     ctx.fillText('r ' + radiusOf(p.name), cx * CELL, cy * CELL - r - 6 / S.view.zoom);
@@ -659,13 +686,14 @@ function drawMini() {
   if (!S.mini) { mini.style.display = 'none'; return; }
   mini.style.display = '';
   const mw = mini.width / dpr, mh = mini.height / dpr;
+  const C = themeColors();
   mctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   mctx.clearRect(0, 0, mw, mh);
   const [pw, ph] = plotSize();
   const pad = 8;
   const sc = Math.min((mw - pad * 2) / pw, (mh - pad * 2) / ph);
   const ox = (mw - pw * sc) / 2, oy = (mh - ph * sc) / 2;
-  mctx.fillStyle = '#0e1522'; mctx.fillRect(ox, oy, pw * sc, ph * sc);
+  mctx.fillStyle = C.mini; mctx.fillRect(ox, oy, pw * sc, ph * sc);
   for (const p of S.pieces) {
     const rc = RCOL[def(p).rarity] || RCOL.Unsorted;
     mctx.fillStyle = rc[0];
@@ -818,20 +846,20 @@ function showTip(e, p) {
   const b = def(p);
   const inf = INF[p.name];
   const parts = [];
-  if (b.civ) parts.push(`+${b.civ} ciudadanos`);
-  if (b.jobs) parts.push(`${b.jobs} trabajadores`);
-  if (b.slots) parts.push(`${b.slots} slots mil.`);
-  if (inf) parts.push(`radio ${radiusOf(p.name)}`);
+  if (b.civ) parts.push(L(`+${b.civ} ciudadanos`, `+${b.civ} citizens`));
+  if (b.jobs) parts.push(L(`${b.jobs} trabajadores`, `${b.jobs} workers`));
+  if (b.slots) parts.push(`${b.slots} ${L('slots mil.', 'mil. slots')}`);
+  if (inf) parts.push(`${L('radio', 'radius')} ${radiusOf(p.name)}`);
   if (b.cost != null) parts.push(money(b.cost));
   const badges = badgesFor(p);
   const boost = [];
-  if (badges.speed) boost.push(`+${badges.speed}% vel`);
-  if (badges.dmg) boost.push(`+${badges.dmg}% daño`);
-  if (badges.veh) boost.push(`+${badges.veh}% HP veh`);
-  if (badges.air) boost.push(`+${badges.air}% HP aire`);
-  if (badges.mutation) boost.push(`mutación ×${badges.mutation === 2 ? 2 : 1}`);
+  if (badges.speed) boost.push(`+${badges.speed}% ${L('vel', 'spd')}`);
+  if (badges.dmg) boost.push(`+${badges.dmg}% ${L('daño', 'damage')}`);
+  if (badges.veh) boost.push(`+${badges.veh}% ${L('HP veh', 'veh HP')}`);
+  if (badges.air) boost.push(`+${badges.air}% ${L('HP aire', 'air HP')}`);
+  if (badges.mutation) boost.push(`${L('mutación', 'mutation')} ×${badges.mutation === 2 ? 2 : 1}`);
   tip.innerHTML = `<b>${esc(p.name)}</b>
-    <div class="m">${esc(b.rarity)} · ${GROUP_ES[b.group] || b.group} · ${p.w}×${p.h}</div>
+    <div class="m">${esc(b.rarity)} · ${gLabel(b.group)} · ${p.w}×${p.h}</div>
     ${parts.length ? `<div class="m">${esc(parts.join(' · '))}</div>` : ''}
     ${inf ? `<div class="m">${esc(effectText(p.name))}</div>` : ''}
     ${boost.length ? `<div style="color:#9be8a8">${esc(boost.join(' · '))}</div>` : ''}`;
@@ -876,19 +904,18 @@ function addPieceCentered(name, cx, cy) {
 function askSize(name, cb) {
   const b = BY.get(name) || {};
   const body = `
-    <div class="small">El wiki <b>no documenta</b> cuántas celdas ocupa <b>${esc(name)}</b>.<br>
-    Define su cuadro (ancho × alto). Se recordará para las próximas copias y podrás cambiarlo después.</div>
+    <div class="small">${L(`El wiki <b>no documenta</b> cuántas celdas ocupa <b>${esc(name)}</b>.<br>Define su cuadro (ancho × alto). Se recordará para las próximas copias y podrás cambiarlo después.`, `The wiki <b>does not document</b> how many cells <b>${esc(name)}</b> takes.<br>Set its box (width × height). It will be remembered for future copies and you can change it later.`)}</div>
     <div class="sel-grid" style="margin-top:14px">
-      <label class="field">Ancho (celdas)<input id="szW" type="number" min="1" step="1" value="1"></label>
-      <label class="field">Alto (celdas)<input id="szH" type="number" min="1" step="1" value="1"></label>
+      <label class="field">${L('Ancho (celdas)', 'Width (cells)')}<input id="szW" type="number" min="1" step="1" value="1"></label>
+      <label class="field">${L('Alto (celdas)', 'Height (cells)')}<input id="szH" type="number" min="1" step="1" value="1"></label>
     </div>
     <div class="sel-actions" id="szPresets">
       ${[1, 2, 3, 4, 6, 8, 10].map(n => `<button class="mini-btn" data-preset="${n}">${n}×${n}</button>`).join('')}
     </div>`;
   modal({
-    title: 'Tamaño de ' + (b.name || name),
+    title: L('Tamaño de ', 'Size of ') + (b.name || name),
     body, small: true,
-    foot: `<button class="btn" data-close>Cancelar</button><button class="btn gold" id="szOk">Colocar</button>`
+    foot: `<button class="btn" data-close>${L('Cancelar', 'Cancel')}</button><button class="btn gold" id="szOk">${L('Colocar', 'Place')}</button>`
   });
   const w = $('#szW'), h = $('#szH');
   $('#szPresets').addEventListener('click', e => {
@@ -932,7 +959,7 @@ function copySel() {
   const sel = S.pieces.filter(p => S.sel.has(p.id));
   const minx = Math.min(...sel.map(p => p.x)), miny = Math.min(...sel.map(p => p.y));
   clipboard = sel.map(p => ({ name: p.name, x: p.x - minx, y: p.y - miny, w: p.w, h: p.h, color: p.color, label: p.label }));
-  toast(sel.length + ' pieza(s) copiadas');
+  toast(L(`${sel.length} pieza(s) copiadas`, `${sel.length} piece(s) copied`));
 }
 function pasteSel(offset = 1) {
   if (!clipboard.length) return;
@@ -1062,13 +1089,13 @@ function updateStatus() {
   const t = totals(), inc = income();
   const [pw, ph] = plotSize();
   $('#welcome').hidden = welcomeClosed || S.pieces.length > 0;
-  $('#stCount').textContent = `${t.pieces} piezas`;
-  $('#stArea').textContent = `${((t.area / (pw * ph)) * 100).toFixed(1)}% del terreno`;
-  $('#stCiv').innerHTML = `Ciudadanos <b>${fmt(t.citizens)}</b>/${fmt(t.civCap)}`;
-  $('#stTroops').innerHTML = `Tropas <b>${t.troops}</b>/${t.troopCap}`;
-  $('#stIncome').innerHTML = `Ingreso <b>${inc.unknown ? 'fija precios' : inc.perMin ? money(inc.perMin) + '/min' : '—'}</b>`;
+  $('#stCount').textContent = L(`${t.pieces} piezas`, `${t.pieces} pieces`);
+  $('#stArea').textContent = `${((t.area / (pw * ph)) * 100).toFixed(1)}% ${L('del terreno', 'of the plot')}`;
+  $('#stCiv').innerHTML = `${L('Ciudadanos', 'Citizens')} <b>${fmt(t.citizens)}</b>/${fmt(t.civCap)}`;
+  $('#stTroops').innerHTML = `${L('Tropas', 'Troops')} <b>${t.troops}</b>/${t.troopCap}`;
+  $('#stIncome').innerHTML = `${L('Ingreso', 'Income')} <b>${inc.unknown ? L('fija precios', 'set prices') : inc.perMin ? money(inc.perMin) + '/min' : '—'}</b>`;
   const bad = S.pieces.filter(p => overlapsAny(p)).length;
-  const w = $('#stOver'); w.hidden = !bad; w.textContent = bad ? `⚠ ${bad} solapadas` : '';
+  const w = $('#stOver'); w.hidden = !bad; w.textContent = bad ? L(`⚠ ${bad} solapadas`, `⚠ ${bad} overlapping`) : '';
   $('#overlapWarn').hidden = !bad;
   $('#planName').value = S.name;
 }
@@ -1080,11 +1107,11 @@ function renderSelCard() {
   if (!S.sel.size) { el.hidden = true; el.innerHTML = ''; return; }
   el.hidden = false;
   if (S.sel.size > 1) {
-    el.innerHTML = `<div class="sel-head"><div class="sel-title">${S.sel.size} piezas seleccionadas</div></div>
+    el.innerHTML = `<div class="sel-head"><div class="sel-title">${S.sel.size} ${L('piezas seleccionadas', 'pieces selected')}</div></div>
       <div class="sel-actions">
-        <button class="mini-btn" data-sel="rot">Girar</button>
-        <button class="mini-btn" data-sel="dup">Duplicar</button>
-        <button class="mini-btn" data-sel="del">Borrar</button>
+        <button class="mini-btn" data-sel="rot">${L('Girar', 'Rotate')}</button>
+        <button class="mini-btn" data-sel="dup">${L('Duplicar', 'Duplicate')}</button>
+        <button class="mini-btn" data-sel="del">${L('Borrar', 'Delete')}</button>
       </div>`;
     return;
   }
@@ -1093,19 +1120,19 @@ function renderSelCard() {
   const inf = INF[p.name];
   const badges = badgesFor(p);
   const facts = [];
-  if (b.civ) facts.push(['Civilians', '+' + b.civ, 'good']);
-  if (b.jobs) facts.push(['Workers', b.jobs, '']);
-  if (b.slots) facts.push(['Slots', b.slots, '']);
-  if (b.strength) facts.push(['Strength', fmt(b.strength), '']);
-  if (inf) facts.push(['Radio', radiusOf(p.name) + ' celdas', 'good']);
-  if (b.cost != null) facts.push(['Coste', money(b.cost), '']);
-  if (b.buildSec != null) facts.push(['Construcción', b.buildText, '']);
+  if (b.civ) facts.push([L('Civiles', 'Civilians'), '+' + b.civ, 'good']);
+  if (b.jobs) facts.push([L('Trabajadores', 'Workers'), b.jobs, '']);
+  if (b.slots) facts.push([L('Slots', 'Slots'), b.slots, '']);
+  if (b.strength) facts.push([L('Fuerza', 'Strength'), fmt(b.strength), '']);
+  if (inf) facts.push([L('Radio', 'Radius'), radiusOf(p.name) + L(' celdas', ' cells'), 'good']);
+  if (b.cost != null) facts.push([L('Coste', 'Cost'), money(b.cost), '']);
+  if (b.buildSec != null) facts.push([L('Construcción', 'Build time'), b.buildText, '']);
   const boost = [];
-  if (badges.speed) boost.push(`+${badges.speed}% velocidad`);
-  if (badges.dmg) boost.push(`+${badges.dmg}% daño`);
-  if (badges.veh) boost.push(`+${badges.veh}% HP vehículos`);
-  if (badges.air) boost.push(`+${badges.air}% HP aéreo`);
-  if (badges.mutation) boost.push(`mutación ×${badges.mutation === 2 ? '2' : '1'}`);
+  if (badges.speed) boost.push(`+${badges.speed}% ${L('velocidad', 'speed')}`);
+  if (badges.dmg) boost.push(`+${badges.dmg}% ${L('daño', 'damage')}`);
+  if (badges.veh) boost.push(`+${badges.veh}% ${L('HP vehículos', 'vehicle HP')}`);
+  if (badges.air) boost.push(`+${badges.air}% ${L('HP aéreo', 'air HP')}`);
+  if (badges.mutation) boost.push(`${L('mutación', 'mutation')} ×${badges.mutation === 2 ? '2' : '1'}`);
 
   el.innerHTML = `<div class="sel-head">
       ${b.img ? `<img class="sel-img" src="${esc(b.img)}" alt="">` : `<div class="sel-img"></div>`}
@@ -1113,30 +1140,30 @@ function renderSelCard() {
         <div class="sel-title">${esc(p.name)}</div>
         <div class="sel-sub">
           <span class="dot" style="display:inline-block;background:${(RCOL[b.rarity] || RCOL.Unsorted)[0]}"></span>
-          ${esc(b.rarity)} · ${GROUP_ES[b.group] || b.group}
+          ${esc(b.rarity)} · ${gLabel(b.group)}
         </div>
       </div>
     </div>
     ${(() => {
-      if (S.sizes[p.name]) return `<div class="small" style="margin-bottom:6px">Tamaño definido por ti (puedes cambiarlo con W/H).</div>`;
-      if (b.sizeKind === 'tile') return `<div class="small" style="margin-bottom:6px">Loseta de decoración 1×1 según su tipo (${esc(b.type || 'Path/Cosmetic')}). Editable con W/H.</div>`;
-      if (b.size === null || b.sizeKind === 'unknown') return `<div class="small" style="margin-bottom:6px;color:#ffc78a">⚠ El wiki no documenta el tamaño de este edificio. Ajusta W/H y se guardará para las próximas copias.</div>`;
+      if (S.sizes[p.name]) return `<div class="small" style="margin-bottom:6px">${L('Tamaño definido por ti (puedes cambiarlo con W/H).', 'Size set by you (you can change it with W/H).')}</div>`;
+      if (b.sizeKind === 'tile') return `<div class="small" style="margin-bottom:6px">${L(`Loseta de decoración 1×1 según su tipo (${b.type || 'Path/Cosmetic'}). Editable con W/H.`, `1×1 decoration tile by its type (${b.type || 'Path/Cosmetic'}). Editable with W/H.`)}</div>`;
+      if (b.size === null || b.sizeKind === 'unknown') return `<div class="small" style="margin-bottom:6px;color:#ffc78a">${L('⚠ El wiki no documenta el tamaño de este edificio. Ajusta W/H y se guardará para las próximas copias.', '⚠ The wiki does not document this building size. Set W/H and it will be saved for future copies.')}</div>`;
       return '';
     })()}
     <div class="sel-facts">${facts.map(f => `<span class="fact ${f[2] || ''}">${f[0]}: ${f[1]}</span>`).join('')}</div>
     ${boost.length ? `<div class="sel-facts">${boost.map(t => `<span class="fact good">${esc(t)}</span>`).join('')}</div>` : ''}
     ${inf ? `<div class="sel-facts"><span class="fact">${esc(effectText(p.name))}</span></div>` : ''}
     <div class="sel-grid">
-      <label class="field">Ancho<input type="number" min="1" step="1" value="${p.w}" data-size="w"></label>
-      <label class="field">Alto<input type="number" min="1" step="1" value="${p.h}" data-size="h"></label>
-      <label class="field">Nombre<input value="${esc(p.label || '')}" placeholder="${esc(p.name)}" data-label></label>
-      <label class="field">Color<input type="color" value="${p.color || '#ff9a3c'}" data-color></label>
+      <label class="field">${L('Ancho', 'Width')}<input type="number" min="1" step="1" value="${p.w}" data-size="w"></label>
+      <label class="field">${L('Alto', 'Height')}<input type="number" min="1" step="1" value="${p.h}" data-size="h"></label>
+      <label class="field">${L('Nombre', 'Name')}<input value="${esc(p.label || '')}" placeholder="${esc(p.name)}" data-label></label>
+      <label class="field">${L('Color', 'Color')}<input type="color" value="${p.color || '#ff9a3c'}" data-color></label>
     </div>
     <div class="sel-actions">
-      <button class="mini-btn" data-sel="rot">Girar (R)</button>
-      <button class="mini-btn" data-sel="dup">Duplicar</button>
-      <button class="mini-btn" data-sel="sizeall">Tamaño a todas</button>
-      <button class="mini-btn danger" data-sel="del">Borrar</button>
+      <button class="mini-btn" data-sel="rot">${L('Girar (R)', 'Rotate (R)')}</button>
+      <button class="mini-btn" data-sel="dup">${L('Duplicar', 'Duplicate')}</button>
+      <button class="mini-btn" data-sel="sizeall">${L('Tamaño a todas', 'Size to all')}</button>
+      <button class="mini-btn danger" data-sel="del">${L('Borrar', 'Delete')}</button>
     </div>`;
 }
 
@@ -1166,25 +1193,24 @@ $('#selCard').addEventListener('click', e => {
     S.sizes[p.name] = [p.w, p.h]; saveSizes();
     for (const q of S.pieces) if (q.name === p.name) { q.w = p.w; q.h = p.h; }
     refreshAll(); saveCurrent();
-    toast('Tamaño aplicado a todas las ' + p.name);
+    toast(L('Tamaño aplicado a todas las ', 'Size applied to all ') + p.name);
   }
 });
 
 function effectText(name) {
   const inf = INF[name];
-  const b = BY.get(name);
   if (!inf) return '';
-  if (inf.kind === 'speed') return `+${inf.val}% velocidad de trabajadores en radio`;
+  if (inf.kind === 'speed') return L(`+${inf.val}% velocidad de trabajadores en radio`, `+${inf.val}% worker speed in radius`);
   if (inf.kind === 'mil') {
     const parts = [];
-    if (inf.dmg) parts.push(`+${inf.dmg}% daño`);
-    if (inf.veh) parts.push(`+${inf.veh}% HP vehículos`);
-    if (inf.air) parts.push(`+${inf.air}% HP aéreo`);
-    if (inf.inf) parts.push(`+${inf.inf}% infantería`);
-    return (parts.join(' · ') || 'Bonus militar') + ' (no acumulable)';
+    if (inf.dmg) parts.push(`+${inf.dmg}% ${L('daño', 'damage')}`);
+    if (inf.veh) parts.push(`+${inf.veh}% ${L('HP vehículos', 'vehicle HP')}`);
+    if (inf.air) parts.push(`+${inf.air}% ${L('HP aéreo', 'air HP')}`);
+    if (inf.inf) parts.push(`+${inf.inf}% ${L('infantería', 'infantry')}`);
+    return (parts.join(' · ') || L('Bonus militar', 'Military bonus')) + L(' (no acumulable)', ' (not stackable)');
   }
-  if (inf.kind === 'lab') return `+${inf.mutationPct || 25}% mutación de granjas en radio`;
-  return 'Decorativo / sin bonus';
+  if (inf.kind === 'lab') return L(`+${inf.mutationPct || 25}% mutación de granjas en radio`, `+${inf.mutationPct || 25}% farm mutation chance in radius`);
+  return L('Decorativo / sin bonus', 'Decorative / no bonus');
 }
 
 /* ---------- resumen ---------- */
@@ -1196,65 +1222,65 @@ function renderResumen() {
   const pane = $('[data-pane="resumen"]');
   pane.innerHTML = `
     <div class="block">
-      <div class="block-title">Base</div>
+      <div class="block-title">${L('Base', 'Base')}</div>
       <div class="stat-grid">
-        ${stat('Ciudadanos', fmt(t.citizens), '/' + fmt(t.civCap), over(t.civ, t.civCap))}
-        ${stat('Trabajadores', fmt(t.jobs), t.citizens ? Math.round(inc.staff * 100) + '% cubierto' : '', inc.staff < 1 ? 'over' : '')}
-        ${stat('Casas', t.houses, '')}
-        ${stat('Edificios', t.pieces, '')}
-        ${stat('Tropas', t.troops, '/' + t.troopCap, over(t.troops, t.troopCap))}
-        ${stat('Poder', fmt(t.power), 'fuerza')}
-        ${stat('Constructores', t.builders, '/' + t.builderCap, over(t.builders, t.builderCap))}
-        ${stat('Cohetes', t.rockets, '/' + t.rocketCap, over(t.rockets, t.rocketCap))}
-        ${stat('Super workers', fmt(S.settings.sw), t.swMax ? '/ ' + t.swMax : '/ —')}
-        ${stat('Celdas usadas', fmt(t.area), 'de ' + (plotSize()[0] * plotSize()[1]))}
-        ${stat('Coste total', money(t.cost), '', 'wide')}
+        ${stat(L('Ciudadanos', 'Citizens'), fmt(t.citizens), '/' + fmt(t.civCap), over(t.civ, t.civCap))}
+        ${stat(L('Trabajadores', 'Workers'), fmt(t.jobs), t.citizens ? Math.round(inc.staff * 100) + '% ' + L('cubierto', 'covered') : '', inc.staff < 1 ? 'over' : '')}
+        ${stat(L('Casas', 'Houses'), t.houses, '')}
+        ${stat(L('Edificios', 'Buildings'), t.pieces, '')}
+        ${stat(L('Tropas', 'Troops'), t.troops, '/' + t.troopCap, over(t.troops, t.troopCap))}
+        ${stat(L('Poder', 'Power'), fmt(t.power), L('fuerza', 'strength'))}
+        ${stat(L('Constructores', 'Builders'), t.builders, '/' + t.builderCap, over(t.builders, t.builderCap))}
+        ${stat(L('Cohetes', 'Rockets'), t.rockets, '/' + t.rocketCap, over(t.rockets, t.rocketCap))}
+        ${stat(L('Super workers', 'Super workers'), fmt(S.settings.sw), t.swMax ? '/ ' + t.swMax : '/ —')}
+        ${stat(L('Celdas usadas', 'Cells used'), fmt(t.area), L('de ', 'of ') + (plotSize()[0] * plotSize()[1]))}
+        ${stat(L('Coste total', 'Total cost'), money(t.cost), '', 'wide')}
       </div>
     </div>
     <div class="block">
-      <div class="block-title">Ingreso estimado</div>
+      <div class="block-title">${L('Ingreso estimado', 'Estimated income')}</div>
       <div class="stat-grid">
-        ${stat('Por minuto', inc.unknown ? 'fija precios' : money(inc.perMin), '', 'wide')}
-        ${stat('Por hora', inc.unknown ? '—' : money(inc.perMin * 60), '')}
-        ${stat('Gemas', inc.gemsHr ? fmt(inc.gemsHr) + '/h' : '—', '')}
-        ${stat('Multiplicador', '×' + (inc.mult || 1).toFixed(2), 'bonus + mercado')}
-        ${stat('Personal', Math.round(inc.staff * 100) + '%', 'mano de obra')}
+        ${stat(L('Por minuto', 'Per minute'), inc.unknown ? L('fija precios', 'set prices') : money(inc.perMin), '', 'wide')}
+        ${stat(L('Por hora', 'Per hour'), inc.unknown ? '—' : money(inc.perMin * 60), '')}
+        ${stat(L('Gemas', 'Gems'), inc.gemsHr ? fmt(inc.gemsHr) + '/h' : '—', '')}
+        ${stat(L('Multiplicador', 'Multiplier'), '×' + (inc.mult || 1).toFixed(2), L('bonus + mercado', 'bonus + market'))}
+        ${stat(L('Personal', 'Staff'), Math.round(inc.staff * 100) + '%', L('mano de obra', 'workforce'))}
       </div>
       <div class="rows" style="margin-top:6px">
-        <div class="row"><span class="muted">Base (recursos)</span><span class="num">${money(inc.base)}/min</span></div>
-        <div class="row"><span class="muted">Conquistados + generales + caja</span><span class="num">×${inc.bonus.toFixed(2)}</span></div>
-        <div class="row"><span class="muted">Mercado</span><span class="num">×${inc.market.toFixed(2)}</span></div>
-        <div class="row"><span class="muted">Pase x2 dinero</span><span class="num">×${inc.pass}</span></div>
+        <div class="row"><span class="muted">${L('Base (recursos)', 'Base (resources)')}</span><span class="num">${money(inc.base)}/min</span></div>
+        <div class="row"><span class="muted">${L('Conquistados + generales + caja', 'Conquests + generals + cash')}</span><span class="num">×${inc.bonus.toFixed(2)}</span></div>
+        <div class="row"><span class="muted">${L('Mercado', 'Market')}</span><span class="num">×${inc.market.toFixed(2)}</span></div>
+        <div class="row"><span class="muted">${L('Pase x2 dinero', 'x2 Money pass')}</span><span class="num">×${inc.pass}</span></div>
       </div>
     </div>
     <div class="block">
-      <div class="block-title">Recursos por minuto</div>
+      <div class="block-title">${L('Recursos por minuto', 'Resources per minute')}</div>
       ${used.length ? `<div class="rows">${used.map(r => `
-        <div class="row"><span>${esc(r.name)} <span class="muted">×${fmt(r.units)} ${r.price != null ? '@ $' + fmt(r.price) : 'sin precio'}</span></span>
+        <div class="row"><span>${esc(r.name)} <span class="muted">×${fmt(r.units)} ${r.price != null ? '@ $' + fmt(r.price) : L('sin precio', 'no price')}</span></span>
         <span class="money">${money(r.income || 0)}</span></div>`).join('')}</div>`
-      : `<div class="empty">Coloca fábricas o granjas para ver el ingreso</div>`}
+      : `<div class="empty">${L('Coloca fábricas o granjas para ver el ingreso', 'Place factories or farms to see income')}</div>`}
     </div>
     <div class="block">
-      <div class="block-title">Avisos</div>
-      ${warnings(t, inc).map(w => `<div class="row"><span class="muted">${w}</span></div>`).join('') || '<div class="empty">Todo en orden 🎉</div>'}
+      <div class="block-title">${L('Avisos', 'Warnings')}</div>
+      ${warnings(t, inc).map(w => `<div class="row"><span class="muted">${w}</span></div>`).join('') || `<div class="empty">${L('Todo en orden 🎉', 'All good 🎉')}</div>`}
     </div>`;
 }
 function warnings(t, inc) {
   const out = [];
   const bad = S.pieces.filter(p => overlapsAny(p));
-  if (bad.length) out.push(`⚠ ${bad.length} edificio(s) se solapan`);
-  if (t.civ > t.civCap) out.push(`⚠ Te pasas de ciudadanos (${t.citizens}/${t.civCap})`);
-  if (t.jobs > t.citizens) out.push(`⚠ Faltan trabajadores: ${t.jobs} puestos, ${t.citizens} ciudadanos`);
-  if (t.builders > t.builderCap) out.push(`⚠ Constructores ${t.builders}/${t.builderCap}`);
-  if (t.troops > t.troopCap) out.push(`⚠ Tropas ${t.troops}/${t.troopCap}`);
-  if (!S.pieces.length) out.push('Añade edificios desde el panel izquierdo');
+  if (bad.length) out.push(L(`⚠ ${bad.length} edificio(s) se solapan`, `⚠ ${bad.length} building(s) overlap`));
+  if (t.civ > t.civCap) out.push(L(`⚠ Te pasas de ciudadanos (${t.citizens}/${t.civCap})`, `⚠ Over the citizen cap (${t.citizens}/${t.civCap})`));
+  if (t.jobs > t.citizens) out.push(L(`⚠ Faltan trabajadores: ${t.jobs} puestos, ${t.citizens} ciudadanos`, `⚠ Not enough workers: ${t.jobs} jobs, ${t.citizens} citizens`));
+  if (t.builders > t.builderCap) out.push(L(`⚠ Constructores ${t.builders}/${t.builderCap}`, `⚠ Builders ${t.builders}/${t.builderCap}`));
+  if (t.troops > t.troopCap) out.push(L(`⚠ Tropas ${t.troops}/${t.troopCap}`, `⚠ Troops ${t.troops}/${t.troopCap}`));
+  if (!S.pieces.length) out.push(L('Añade edificios desde el panel izquierdo', 'Add buildings from the left panel'));
   const st = S.pieces.filter(isStatue);
   if (st.length) {
     let useless = 0;
     for (const s of st) if (!(COV.get(s.id)?.size)) useless++;
-    if (useless) out.push(`◯ ${useless} estatua(s) no cubren nada`);
+    if (useless) out.push(L(`◯ ${useless} estatua(s) no cubren nada`, `◯ ${useless} statue(s) cover nothing`));
   }
-  if (inc.unknown) out.push('💲 Hay recursos sin precio: edítalos en Ajustes → Precios');
+  if (inc.unknown) out.push(L('💲 Hay recursos sin precio: edítalos en Ajustes → Precios', '💲 Some resources have no price: edit them in Settings → Prices'));
   return out;
 }
 
@@ -1263,7 +1289,7 @@ function renderEstatuas() {
   const pane = $('[data-pane="estatuas"]');
   const statues = S.pieces.filter(isStatue);
   if (!statues.length) {
-    pane.innerHTML = `<div class="empty">No hay estatuas ni edificios con radio.<br><br>Busca “Statue” en el panel izquierdo o activa <b>Solo con radio</b>.</div>`;
+    pane.innerHTML = `<div class="empty">${L('No hay estatuas ni edificios con radio.<br><br>Busca “Statue” en el panel izquierdo o activa <b>Solo con radio</b>.', 'No statues or radius buildings yet.<br><br>Search “Statue” in the left panel or enable <b>Only with radius</b>.')}</div>`;
     return;
   }
   const rows = statues.map(s => {
@@ -1282,14 +1308,14 @@ function renderEstatuas() {
         <span class="tag">r ${r}</span>
       </div>
       <div class="statue-meta">${esc(effectText(s.name))}</div>
-      <div class="statue-meta">Cubre <b>${cov.size}</b> edificios · ${prod} producción · ${mil} militar</div>
+      <div class="statue-meta">${L(`Cubre <b>${cov.size}</b> edificios · ${prod} producción · ${mil} militar`, `Covers <b>${cov.size}</b> buildings · ${prod} production · ${mil} military`)}</div>
       <div class="bar"><i style="width:${pct}%"></i></div>
     </div>`;
   }).join('');
   pane.innerHTML = `<div class="block">
-      <div class="block-title">Estatuas colocadas (${statues.length})</div>
+      <div class="block-title">${L(`Estatuas colocadas (${statues.length})`, `Placed statues (${statues.length})`)}</div>
       ${rows}
-      <div class="small">Haz clic en una estatua para ver su radio en el plano. Los bonus no se acumulan: gana el más fuerte.</div>
+      <div class="small">${L('Haz clic en una estatua para ver su radio en el plano. Los bonus no se acumulan: gana el más fuerte.', 'Click a statue to see its radius on the map. Bonuses do not stack: the strongest one wins.')}</div>
     </div>`;
 }
 $('[data-pane="estatuas"]').addEventListener('click', e => {
@@ -1305,7 +1331,7 @@ $('[data-pane="estatuas"]').addEventListener('click', e => {
 function renderEdificios() {
   const pane = $('[data-pane="edificios"]');
   if (!S.pieces.length) {
-    pane.innerHTML = `<div class="empty">Aún no hay edificios.<br>Arrastra alguno desde el panel izquierdo.</div>`;
+    pane.innerHTML = `<div class="empty">${L('Aún no hay edificios.<br>Arrastra alguno desde el panel izquierdo.', 'No buildings yet.<br>Drag one from the left panel.')}</div>`;
     return;
   }
   const inc = income();
@@ -1319,17 +1345,17 @@ function renderEdificios() {
     const badges = badgesFor(list[0]);
     const cost = (b.cost || 0) * list.length;
     const badgesTxt = [
-      badges.speed ? `+${badges.speed}% vel` : '',
-      badges.dmg ? `+${badges.dmg}% daño` : '',
-      badges.veh ? `+${badges.veh}% HP veh` : '',
-      badges.air ? `+${badges.air}% HP aire` : '',
-      badges.mutation ? `mut ×${badges.mutation === 2 ? 2 : 1}` : ''
+      badges.speed ? `+${badges.speed}% ${L('vel', 'spd')}` : '',
+      badges.dmg ? `+${badges.dmg}% ${L('daño', 'damage')}` : '',
+      badges.veh ? `+${badges.veh}% ${L('HP veh', 'veh HP')}` : '',
+      badges.air ? `+${badges.air}% ${L('HP aire', 'air HP')}` : '',
+      badges.mutation ? `${L('mut', 'mut')} ×${badges.mutation === 2 ? 2 : 1}` : ''
     ].filter(Boolean);
     return { name, list, b, g, perMin, cost, badgesTxt };
   }).sort((a, b) => b.perMin - a.perMin || b.list.length - a.list.length || a.name.localeCompare(b.name));
 
   pane.innerHTML = `<div class="block">
-    <div class="block-title">${S.pieces.length} piezas · ${rows.length} tipos</div>
+    <div class="block-title">${L(`${S.pieces.length} piezas · ${rows.length} tipos`, `${S.pieces.length} pieces · ${rows.length} types`)}</div>
     <div class="rows">
       ${rows.map(r => `
         <div class="row" data-group="${esc(r.name)}" style="align-items:center;cursor:pointer;gap:8px">
@@ -1342,7 +1368,7 @@ function renderEdificios() {
           ${r.g ? `<span class="small num" style="text-align:right">${fmt(r.g.units)}<br>${esc(r.g.res)}/min</span>` : ''}
         </div>`).join('')}
     </div>
-    <div class="small" style="margin-top:8px">Haz clic en un tipo para seleccionar todas sus piezas. Los ingresos incluyen bonus, mercado y estatua.</div>
+    <div class="small" style="margin-top:8px">${L('Haz clic en un tipo para seleccionar todas sus piezas. Los ingresos incluyen bonus, mercado y estatua.', 'Click a type to select all its pieces. Income includes bonuses, market and statues.')}</div>
   </div>`;
 }
 $('[data-pane="edificios"]').addEventListener('click', e => {
@@ -1368,48 +1394,48 @@ function renderAjustes() {
   const st = S.settings;
   const chk = (list, group) => list.map(r => {
     const locked = r.needs && !st[group][r.needs];
-    const extra = (group === 'research' && /^auto/.test(r.id)) ? ' · no modelado en el ingreso' : '';
+    const extra = (group === 'research' && /^auto/.test(r.id)) ? L(' · no modelado en el ingreso', ' · not modeled in income') : '';
     return `<label class="check ${locked ? 'locked' : ''}">
       <input type="checkbox" data-group="${group}" data-id="${r.id}" ${st[group][r.id] ? 'checked' : ''} ${locked ? 'disabled' : ''}>
-      <span><span class="ct">${esc(r.name)}</span><span class="cn">${esc(r.note || '')}${extra}${locked ? ' · requiere ' + esc((list.find(x => x.id === r.needs) || {}).name || r.needs) : ''}</span></span>
+      <span><span class="ct">${esc(r.name)}</span><span class="cn">${esc(r.note || '')}${extra}${locked ? L(' · requiere ', ' · requires ') + esc((list.find(x => x.id === r.needs) || {}).name || r.needs) : ''}</span></span>
     </label>`;
   }).join('');
 
-  const genSel = (i) => `<select data-gen="${i}">${D.generals.map((g, gi) => `<option value="${gi}" ${st.generals[i] === gi ? 'selected' : ''}>${esc(g[0])}${gi ? ` (+${g[1]}% dinero, +${g[2]}% vel, +${g[3]} civ)` : ''}</option>`).join('')}</select>`;
+  const genSel = (i) => `<select data-gen="${i}">${D.generals.map((g, gi) => `<option value="${gi}" ${st.generals[i] === gi ? 'selected' : ''}>${esc(g[0])}${gi ? L(` (+${g[1]}% dinero, +${g[2]}% vel, +${g[3]} civ)`, ` (+${g[1]}% cash, +${g[2]}% spd, +${g[3]} civ)`) : ''}</option>`).join('')}</select>`;
   const cashSel = D.cash.map((c, i) => `<option value="${i}" ${st.cash === i ? 'selected' : ''}>${esc(c[0])}</option>`).join('');
-  const conq = D.conquered.map(c => `<label class="field">${esc(c[1])} (máx ${c[2]})<input type="number" min="0" max="${c[2]}" step="1" data-conq="${c[0]}" value="${st.conquered[c[0]] || 0}"></label>`).join('');
+  const conq = D.conquered.map(c => `<label class="field">${esc(c[1])} ${L(`(máx ${c[2]})`, `(max ${c[2]})`)}<input type="number" min="0" max="${c[2]}" step="1" data-conq="${c[0]}" value="${st.conquered[c[0]] || 0}"></label>`).join('');
   const usedRes = [...new Set(S.pieces.filter(isProducer).map(p => def(p).prod.resKey).filter(Boolean))];
   const prices = usedRes.length ? usedRes.map(k => {
     const defP = D.resources.find(r => r.name === k)?.price;
     const v = S.prices[k] != null ? S.prices[k] : defP;
-    return `<label class="field">${esc(k)} ($/u)<input type="number" min="0" step="0.01" data-price="${esc(k)}" value="${v != null ? v : ''}"></label>`;
-  }).join('') : '<div class="small">Coloca productores para editar precios.</div>';
+    return `<label class="field">${esc(k)} ${L('($/u)', '($/ea)')}<input type="number" min="0" step="0.01" data-price="${esc(k)}" value="${v != null ? v : ''}"></label>`;
+  }).join('') : `<div class="small">${L('Coloca productores para editar precios.', 'Place producers to edit prices.')}</div>`;
 
   pane.innerHTML = `
-    <div class="block"><div class="block-title">Investigación</div>${chk(D.research, 'research')}</div>
-    <div class="block"><div class="block-title">Clan</div>${chk(D.clan, 'clan')}</div>
-    <div class="block"><div class="block-title">Caja / pase</div>
-      <label class="field">Nivel de caja<select data-cash>${cashSel}</select></label>
+    <div class="block"><div class="block-title">${L('Investigación', 'Research')}</div>${chk(D.research, 'research')}</div>
+    <div class="block"><div class="block-title">${L('Clan', 'Clan')}</div>${chk(D.clan, 'clan')}</div>
+    <div class="block"><div class="block-title">${L('Caja / pase', 'Cash / pass')}</div>
+      <label class="field">${L('Nivel de caja', 'Cash tier')}<select data-cash>${cashSel}</select></label>
     </div>
-    <div class="block"><div class="block-title">Generales</div>
-      <div class="sel-grid">${[0, 1, 2].map(i => `<label class="field">General ${i + 1}${genSel(i)}</label>`).join('')}</div>
+    <div class="block"><div class="block-title">${L('Generales', 'Generals')}</div>
+      <div class="sel-grid">${[0, 1, 2].map(i => `<label class="field">${L('General', 'General')} ${i + 1}${genSel(i)}</label>`).join('')}</div>
     </div>
-    <div class="block"><div class="block-title">Territorios conquistados</div>
+    <div class="block"><div class="block-title">${L('Territorios conquistados', 'Conquered territories')}</div>
       <div class="sel-grid">${conq}</div>
     </div>
-    <div class="block"><div class="block-title">Mercado y trabajadores</div>
+    <div class="block"><div class="block-title">${L('Mercado y trabajadores', 'Market & workers')}</div>
       <div class="sel-grid">
-        <label class="field">Mercado %<input type="number" min="-50" max="200" step="1" data-market value="${st.market || 0}"></label>
-        <label class="field">Super workers<input type="number" min="0" step="1" data-sw value="${st.sw || 0}"></label>
+        <label class="field">${L('Mercado %', 'Market %')}<input type="number" min="-50" max="200" step="1" data-market value="${st.market || 0}"></label>
+        <label class="field">${L('Super workers', 'Super workers')}<input type="number" min="0" step="1" data-sw value="${st.sw || 0}"></label>
       </div>
     </div>
-    <div class="block"><div class="block-title">Precios de recursos</div>
+    <div class="block"><div class="block-title">${L('Precios de recursos', 'Resource prices')}</div>
       <div class="sel-grid">${prices}</div>
-      <div class="sel-actions"><button class="mini-btn" data-reset-prices>Precios del wiki</button></div>
+      <div class="sel-actions"><button class="mini-btn" data-reset-prices>${L('Precios del wiki', 'Wiki prices')}</button></div>
     </div>
-    <div class="block"><div class="block-title">Tamaños</div>
-      <div class="small">Los tamaños sin documentar se estiman. Puedes corregirlos desde la tarjeta de cada edificio.</div>
-      <div class="sel-actions"><button class="mini-btn" data-reset-sizes>Restablecer tamaños</button></div>
+    <div class="block"><div class="block-title">${L('Tamaños', 'Sizes')}</div>
+      <div class="small">${L('Los tamaños documentados son los del juego. Los que no, los defines al colocar el edificio y puedes cambiarlos en su tarjeta.', 'Documented sizes come from the game. For the rest, you set them when placing the building and can change them in its card.')}</div>
+      <div class="sel-actions"><button class="mini-btn" data-reset-sizes>${L('Restablecer tamaños', 'Reset sizes')}</button></div>
     </div>`;
 }
 
@@ -1437,8 +1463,8 @@ $('[data-pane="ajustes"]').addEventListener('change', e => {
   }
 });
 $('[data-pane="ajustes"]').addEventListener('click', e => {
-  if (e.target.matches('[data-reset-prices]')) { S.prices = {}; savePrices(); refreshAll(); toast('Precios del wiki restaurados'); }
-  if (e.target.matches('[data-reset-sizes]')) { S.sizes = {}; saveSizes(); refreshAll(); toast('Tamaños estimados restaurados'); }
+  if (e.target.matches('[data-reset-prices]')) { S.prices = {}; savePrices(); refreshAll(); toast(L('Precios del wiki restaurados', 'Wiki prices restored')); }
+  if (e.target.matches('[data-reset-sizes]')) { S.sizes = {}; saveSizes(); refreshAll(); toast(L('Tamaños restablecidos', 'Sizes reset')); }
 });
 
 /* ============================== TABS / TOOLBAR ============================== */
@@ -1519,12 +1545,12 @@ function applyPanels() {
   if (el) {
     el.classList.toggle('on', !!panels.left);
     el.textContent = panels.left ? '▶' : '◀';
-    el.title = (panels.left ? 'Mostrar' : 'Ocultar') + ' el panel de edificios ( [ )';
+    el.title = L((panels.left ? 'Mostrar' : 'Ocultar') + ' el panel de edificios ( [ )', (panels.left ? 'Show' : 'Hide') + ' the buildings panel ( [ )');
   }
   if (er) {
     er.classList.toggle('on', !!panels.right);
     er.textContent = panels.right ? '◀' : '▶';
-    er.title = (panels.right ? 'Mostrar' : 'Ocultar') + ' el panel derecho ( ] )';
+    er.title = L((panels.right ? 'Mostrar' : 'Ocultar') + ' el panel derecho ( ] )', (panels.right ? 'Show' : 'Hide') + ' the right panel ( ] )');
   }
   requestAnimationFrame(() => resize());
 }
@@ -1535,6 +1561,52 @@ function togglePanel(side) {
 }
 $('#edgeLeft').addEventListener('click', e => { e.stopPropagation(); togglePanel('left'); });
 $('#edgeRight').addEventListener('click', e => { e.stopPropagation(); togglePanel('right'); });
+
+/* tema e idioma */
+function applyTheme() {
+  document.documentElement.dataset.theme = THEME;
+  const b = $('#themeBtn');
+  if (b) {
+    b.textContent = THEME === 'light' ? '☀' : '☾';
+    b.title = L('Modo día / noche', 'Light / dark mode');
+  }
+  draw();
+}
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.title = L('MiniWar · Planificador de base', 'MiniWar · Base planner');
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.content = L('Planificador de base para Mini War (Roblox): 209 edificios, estatuas con su radio real, rangos en la cuadrícula y calculadora de ingresos.', 'Base planner for Mini War (Roblox): 209 buildings, statues with their real radius, grid ranges and income calculator.');
+  $$('[data-es]').forEach(el => { el.textContent = el.dataset[LANG]; });
+  $$('[data-es-ph]').forEach(el => { el.placeholder = el.dataset[LANG + 'Ph']; });
+  $$('[data-es-t]').forEach(el => { el.title = el.dataset[LANG + 'T']; });
+  const es = $('#langEs'), en = $('#langEn');
+  if (es) es.classList.toggle('on', LANG === 'es');
+  if (en) en.classList.toggle('on', LANG === 'en');
+  renderChips();
+  renderPalette();
+  renderSelCard();
+  renderResumen();
+  renderEstatuas();
+  renderEdificios();
+  renderAjustes();
+  updateStatus();
+  applyPanels();
+  applyTheme();
+}
+function setLang(l) {
+  if (l !== 'es' && l !== 'en') return;
+  LANG = l;
+  try { localStorage.setItem('mwpl.lang', l); } catch {}
+  applyLang();
+}
+$('#themeBtn').addEventListener('click', () => {
+  THEME = THEME === 'light' ? 'dark' : 'light';
+  try { localStorage.setItem('mwpl.theme', THEME); } catch {}
+  applyTheme();
+});
+$('#langEs').addEventListener('click', () => setLang('es'));
+$('#langEn').addEventListener('click', () => setLang('en'));
 
 /* ============================== TOPBAR ============================== */
 $('#topbar').addEventListener('click', e => {
@@ -1569,60 +1641,61 @@ function closeModal() { modalRoot.classList.remove('open'); modalRoot.innerHTML 
 
 function openHelp() {
   modal({
-    title: 'Cómo usar el planificador',
+    title: L('Cómo usar el planificador', 'How to use the planner'),
     body: `<div class="help-grid">
       <div>
-        <h4>Colocar y mover</h4>
-        <div class="row"><span>Arrastrar desde el panel</span><span class="muted">coloca el edificio</span></div>
-        <div class="row"><span>Doble clic en el panel</span><span class="muted">lo coloca en el centro</span></div>
-        <div class="row"><span>Clic / arrastrar en vacío</span><span class="muted">seleccionar / caja</span></div>
-        <div class="row"><span>Shift + clic</span><span class="muted">añadir a la selección</span></div>
-        <div class="row"><span>Rueda</span><span class="muted">zoom (acercar / alejar)</span></div>
-        <div class="row"><span>Shift + rueda</span><span class="muted">mover la vista</span></div>
-        <div class="row"><span>Espacio + arrastrar</span><span class="muted">mover la vista</span></div>
-        <div class="row"><span><kbd>F</kbd></span><span class="muted">ajustar a la ventana</span></div>
-        <div class="row"><span><kbd>[</kbd> <kbd>]</kbd></span><span class="muted">ocultar paneles</span></div>
+        <h4>${L('Colocar y mover', 'Place & move')}</h4>
+        <div class="row"><span>${L('Arrastrar desde el panel', 'Drag from the panel')}</span><span class="muted">${L('coloca el edificio', 'places the building')}</span></div>
+        <div class="row"><span>${L('Doble clic en el panel', 'Double-click in the panel')}</span><span class="muted">${L('lo coloca en el centro', 'places it in the center')}</span></div>
+        <div class="row"><span>${L('Clic / arrastrar en vacío', 'Click / drag on empty space')}</span><span class="muted">${L('seleccionar / caja', 'select / box select')}</span></div>
+        <div class="row"><span>Shift + ${L('clic', 'click')}</span><span class="muted">${L('añadir a la selección', 'add to selection')}</span></div>
+        <div class="row"><span>${L('Rueda', 'Wheel')}</span><span class="muted">${L('zoom (acercar / alejar)', 'zoom in / out')}</span></div>
+        <div class="row"><span>Shift + ${L('rueda', 'wheel')}</span><span class="muted">${L('mover la vista', 'pan the view')}</span></div>
+        <div class="row"><span>${L('Espacio + arrastrar', 'Space + drag')}</span><span class="muted">${L('mover la vista', 'pan the view')}</span></div>
+        <div class="row"><span><kbd>F</kbd></span><span class="muted">${L('ajustar a la ventana', 'fit to window')}</span></div>
+        <div class="row"><span><kbd>[</kbd> <kbd>]</kbd></span><span class="muted">${L('ocultar paneles', 'hide panels')}</span></div>
       </div>
       <div>
-        <h4>Editar</h4>
-        <div class="row"><span><kbd>R</kbd></span><span class="muted">girar</span></div>
-        <div class="row"><span>Flechas</span><span class="muted">mover 1 celda (Shift = 5)</span></div>
-        <div class="row"><span><kbd>Supr</kbd></span><span class="muted">borrar</span></div>
-        <div class="row"><span><kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd>/<kbd>D</kbd></span><span class="muted">copiar / pegar / duplicar</span></div>
-        <div class="row"><span><kbd>Ctrl</kbd>+<kbd>Z</kbd>/<kbd>Y</kbd></span><span class="muted">deshacer / rehacer</span></div>
-        <div class="row"><span><kbd>G</kbd> <kbd>E</kbd> <kbd>S</kbd></span><span class="muted">cuadrícula / rangos / snap</span></div>
-        <div class="row"><span><kbd>Ctrl</kbd>+<kbd>S</kbd></span><span class="muted">guardar</span></div>
+        <h4>${L('Editar', 'Edit')}</h4>
+        <div class="row"><span><kbd>R</kbd></span><span class="muted">${L('girar', 'rotate')}</span></div>
+        <div class="row"><span>${L('Flechas', 'Arrows')}</span><span class="muted">${L('mover 1 celda (Shift = 5)', 'move 1 cell (Shift = 5)')}</span></div>
+        <div class="row"><span><kbd>${L('Supr', 'Del')}</kbd></span><span class="muted">${L('borrar', 'delete')}</span></div>
+        <div class="row"><span><kbd>Ctrl</kbd>+<kbd>C</kbd>/<kbd>V</kbd>/<kbd>D</kbd></span><span class="muted">${L('copiar / pegar / duplicar', 'copy / paste / duplicate')}</span></div>
+        <div class="row"><span><kbd>Ctrl</kbd>+<kbd>Z</kbd>/<kbd>Y</kbd></span><span class="muted">${L('deshacer / rehacer', 'undo / redo')}</span></div>
+        <div class="row"><span><kbd>G</kbd> <kbd>E</kbd> <kbd>S</kbd></span><span class="muted">${L('cuadrícula / rangos / snap', 'grid / ranges / snap')}</span></div>
+        <div class="row"><span><kbd>Ctrl</kbd>+<kbd>S</kbd></span><span class="muted">${L('guardar', 'save')}</span></div>
+        <div class="row"><span><kbd>Esc</kbd></span><span class="muted">${L('deseleccionar / cerrar', 'deselect / close')}</span></div>
       </div>
     </div>
     <div class="block" style="margin-top:14px">
-      <div class="block-title">Estatuas y rangos</div>
-      <div class="small">Cada estatua dibuja su radio real (el del wiki, ampliado por las investigaciones “Statue Radius”). Al seleccionarla se resaltan los edificios que cubre y la tarjeta muestra los bonus. Los bonus no se acumulan: se aplica el más fuerte de cada tipo.</div>
+      <div class="block-title">${L('Estatuas y rangos', 'Statues & ranges')}</div>
+      <div class="small">${L('Cada estatua dibuja su radio real (el del wiki, ampliado por las investigaciones “Statue Radius”). Al seleccionarla se resaltan los edificios que cubre y la tarjeta muestra los bonus. Los bonus no se acumulan: se aplica el más fuerte de cada tipo.', 'Each statue draws its real radius (from the wiki, increased by the “Statue Radius” research). Selecting it highlights the buildings it covers and the card shows the bonuses. Bonuses do not stack: the strongest of each type applies.')}</div>
     </div>
     <div class="block">
-      <div class="block-title">Datos</div>
-      <div class="small">Edificios, stats, radios y precios salen del wiki de Mini War (Module:Json, Module:ToolData y la página Market). Los <b>tamaños documentados</b> son los del juego. Los que el wiki no documenta no se inventan: al colocar el edificio te pide ancho × alto y lo recuerda; puedes cambiarlo luego con W/H o “Tamaño a todas”.</div>
+      <div class="block-title">${L('Datos', 'Data')}</div>
+      <div class="small">${L('Edificios, stats, radios y precios salen del wiki de Mini War (Module:Json, Module:ToolData y la página Market). Los tamaños documentados son los del juego. Los que el wiki no documenta no se inventan: al colocar el edificio te pide ancho × alto y lo recuerda; puedes cambiarlo luego con W/H o “Tamaño a todas”.', 'Buildings, stats, radii and prices come from the Mini War wiki (Module:Json, Module:ToolData and the Market page). Documented sizes match the game. Sizes the wiki does not document are never invented: when placing the building it asks for width × height and remembers it; you can change it later with W/H or “Size to all”.')}</div>
     </div>`,
-    foot: `<button class="btn gold" data-close>Entendido</button>`,
+    foot: `<button class="btn gold" data-close>${L('Entendido', 'Got it')}</button>`,
     small: false
   });
 }
 
 function openCatalog() {
-  const groups = ['All', ...Object.keys(GROUP_ES).filter(k => k !== 'All')];
+  const groups = ['All', ...Object.keys(GROUP_LABEL).filter(k => k !== 'All')];
   const body = `
     <div class="form-row" style="grid-template-columns:1fr 220px 180px">
-      <label class="field">Buscar<input id="catSearch" placeholder="Nombre del edificio…"></label>
-      <label class="field">Grupo<select id="catGroup">${groups.map(g => `<option value="${g}">${GROUP_ES[g]}</option>`).join('')}</select></label>
-      <label class="field">Ordenar<select id="catSort">
-        <option value="name">Nombre</option><option value="cost">Coste</option>
-        <option value="size">Tamaño</option><option value="rarity">Rareza</option>
+      <label class="field">${L('Buscar', 'Search')}<input id="catSearch" placeholder="${L('Nombre del edificio…', 'Building name…')}"></label>
+      <label class="field">${L('Grupo', 'Group')}<select id="catGroup">${groups.map(g => `<option value="${g}">${gLabel(g)}</option>`).join('')}</select></label>
+      <label class="field">${L('Ordenar', 'Sort')}<select id="catSort">
+        <option value="name">${L('Nombre', 'Name')}</option><option value="cost">${L('Coste', 'Cost')}</option>
+        <option value="size">${L('Tamaño', 'Size')}</option><option value="rarity">${L('Rareza', 'Rarity')}</option>
       </select></label>
     </div>
-    <div class="small" style="margin-bottom:6px">Haz clic en una fila para añadirla al plano. <span id="catCount"></span></div>
+    <div class="small" style="margin-bottom:6px">${L('Haz clic en una fila para añadirla al plano.', 'Click a row to add it to the layout.')} <span id="catCount"></span></div>
     <div style="max-height:58vh;overflow:auto"><table class="table"><thead><tr>
-      <th></th><th>Edificio</th><th>Grupo</th><th>Rareza</th><th>Tamaño</th><th>Coste</th><th>Civ</th><th>Trab.</th><th>Slots</th><th>Radio</th><th>Efecto / notas</th>
+      <th></th><th>${L('Edificio', 'Building')}</th><th>${L('Grupo', 'Group')}</th><th>${L('Rareza', 'Rarity')}</th><th>${L('Tamaño', 'Size')}</th><th>${L('Coste', 'Cost')}</th><th>${L('Civ', 'Civ')}</th><th>${L('Trab.', 'Jobs')}</th><th>Slots</th><th>${L('Radio', 'Radius')}</th><th>${L('Efecto / notas', 'Effect / notes')}</th>
     </tr></thead><tbody id="catBody"></tbody></table></div>`;
-  modal({ title: 'Catálogo completo · ' + BUILD.length + ' edificios', body, foot: `<button class="btn" data-close>Cerrar</button>` });
+  modal({ title: L(`Catálogo completo · ${BUILD.length} edificios`, `Full catalog · ${BUILD.length} buildings`), body, foot: `<button class="btn" data-close>${L('Cerrar', 'Close')}</button>` });
   const render = () => {
     const q = ($('#catSearch').value || '').toLowerCase();
     const g = $('#catGroup').value;
@@ -1634,11 +1707,11 @@ function openCatalog() {
       if (sort === 'rarity') return RORDER.indexOf(a.rarity) - RORDER.indexOf(b.rarity) || a.name.localeCompare(b.name);
       return a.name.localeCompare(b.name);
     });
-    $('#catCount').textContent = list.length + ' resultados';
+    $('#catCount').textContent = L(`${list.length} resultados`, `${list.length} results`);
     $('#catBody').innerHTML = list.map(b => `<tr data-add="${esc(b.name)}" style="cursor:pointer">
       <td>${b.img ? `<img loading="lazy" decoding="async" src="${esc(b.img)}" alt="" onerror="this.remove()">` : ''}</td>
       <td class="nm">${esc(b.name)} ${INF[b.name] ? '<span class="pill range">◯</span>' : ''}</td>
-      <td class="small">${GROUP_ES[b.group] || b.group}</td>
+      <td class="small">${gLabel(b.group)}</td>
       <td class="small"><span class="dot" style="display:inline-block;background:${(RCOL[b.rarity] || RCOL.Unsorted)[0]}"></span> ${esc(b.rarity)}</td>
       <td class="small">${b.w ? b.w + '×' + b.h : '?'}${b.sizeEstimated ? ' ≈' : ''}</td>
       <td class="small">${esc(b.costText)}</td>
@@ -1646,7 +1719,7 @@ function openCatalog() {
       <td class="small">${b.jobs || ''}</td>
       <td class="small">${b.slots || ''}</td>
       <td class="small">${INF[b.name] ? radiusOf(b.name) : ''}</td>
-      <td class="small">${esc(b.tagline || (b.obtainable ? b.obtainable + (b.maxText && b.maxText !== '—' ? ' · máx ' + b.maxText : '') : ''))}</td>
+      <td class="small">${esc(b.tagline || (b.obtainable ? b.obtainable + (b.maxText && b.maxText !== '—' ? ' · ' + L('máx ', 'max ') + b.maxText : '') : ''))}</td>
     </tr>`).join('');
   };
   $('#catSearch').oninput = render;
@@ -1656,20 +1729,20 @@ function openCatalog() {
     const tr = e.target.closest('[data-add]'); if (!tr) return;
     const [pw, ph] = plotSize();
     addPieceCentered(tr.dataset.add, pw / 2, ph / 2);
-    toast(tr.dataset.add + ' añadido');
+    toast(L(tr.dataset.add + ' añadido', tr.dataset.add + ' added'));
   };
   render();
 }
 
 function newPlan() {
-  if (S.pieces.length && !confirm('¿Empezar un plano nuevo? Se guardará el actual si le das a Guardar.')) return;
-  S.pieces = []; S.sel.clear(); S.name = 'Mi base'; S.nextId = 1;
+  if (S.pieces.length && !confirm(L('¿Empezar un plano nuevo? Se guardará el actual si le das a Guardar.', 'Start a new layout? The current one is saved if you press Save.'))) return;
+  S.pieces = []; S.sel.clear(); S.name = L('Mi base', 'My base'); S.nextId = 1;
   S.undo = []; S.redo = [];
   refreshAll(); saveCurrent(); fit();
 }
 function savePlan() {
   if (!STORAGE_OK) {
-    toast('Este navegador bloquea el guardado local: descargando JSON');
+    toast(L('Este navegador bloquea el guardado local: descargando JSON', 'This browser blocks local storage: downloading JSON'));
     exportJSON();
     return;
   }
@@ -1677,21 +1750,21 @@ function savePlan() {
   all[S.name] = { name: S.name, pieces: S.pieces, settings: S.settings, sizes: S.sizes, prices: S.prices, saved: Date.now() };
   saveJSON(LS_PLANS, all);
   saveCurrent();
-  toast('Plano “' + S.name + '” guardado');
+  toast(L('Plano “' + S.name + '” guardado', 'Layout “' + S.name + '” saved'));
 }
 function openPlans() {
   const all = loadJSON(LS_PLANS) || {};
   const names = Object.keys(all).sort((a, b) => (all[b].saved || 0) - (all[a].saved || 0));
   const body = names.length ? `<div class="rows">${names.map(n => `
     <div class="row" style="align-items:center">
-      <span><b>${esc(n)}</b><br><span class="small">${all[n].pieces.length} piezas · ${new Date(all[n].saved || 0).toLocaleString('es-MX')}</span></span>
+      <span><b>${esc(n)}</b><br><span class="small">${L(`${all[n].pieces.length} piezas`, `${all[n].pieces.length} pieces`)} · ${new Date(all[n].saved || 0).toLocaleString(LANG === 'en' ? 'en-US' : 'es-MX')}</span></span>
       <span style="display:flex;gap:6px">
-        <button class="mini-btn" data-open="${esc(n)}">Abrir</button>
-        <button class="mini-btn" data-dup="${esc(n)}">Duplicar</button>
-        <button class="mini-btn danger" data-del="${esc(n)}">Borrar</button>
+        <button class="mini-btn" data-open="${esc(n)}">${L('Abrir', 'Open')}</button>
+        <button class="mini-btn" data-dup="${esc(n)}">${L('Duplicar', 'Duplicate')}</button>
+        <button class="mini-btn danger" data-del="${esc(n)}">${L('Borrar', 'Delete')}</button>
       </span>
-    </div>`).join('')}</div>` : `<div class="empty">Todavía no has guardado ningún plano.<br>Usa “Guardar” arriba.</div>`;
-  modal({ title: 'Mis planos', body, foot: `<button class="btn" data-close>Cerrar</button>`, small: true });
+    </div>`).join('')}</div>` : `<div class="empty">${L('Todavía no has guardado ningún plano.<br>Usa “Guardar” arriba.', 'No saved layouts yet.<br>Use “Save” above.')}</div>`;
+  modal({ title: L('Mis planos', 'My layouts'), body, foot: `<button class="btn" data-close>${L('Cerrar', 'Close')}</button>`, small: true });
   modalRoot.onclick = e => {
     if (e.target.closest('[data-close]') || e.target === modalRoot) return closeModal();
     const o = e.target.closest('[data-open]'), d = e.target.closest('[data-dup]'), x = e.target.closest('[data-del]');
@@ -1700,16 +1773,16 @@ function openPlans() {
       S.name = p.name; S.pieces = p.pieces || []; S.settings = Object.assign(S.settings, p.settings); S.sizes = p.sizes || {}; S.prices = p.prices || {};
       S.nextId = S.pieces.reduce((m, q) => Math.max(m, q.id), 0) + 1;
       S.sel.clear(); S.undo = []; S.redo = [];
-      closeModal(); refreshAll(); saveCurrent(); fit(); toast('Abierto “' + S.name + '”');
+      closeModal(); refreshAll(); saveCurrent(); fit(); toast(L('Abierto “' + S.name + '”', 'Opened “' + S.name + '”'));
     }
     if (d) {
       const p = all[d.dataset.dup];
-      const nm = p.name + ' (copia)';
+      const nm = p.name + L(' (copia)', ' (copy)');
       all[nm] = { ...p, name: nm, saved: Date.now() };
       saveJSON(LS_PLANS, all); openPlans();
     }
     if (x) {
-      if (!confirm('¿Borrar el plano “' + x.dataset.del + '”?')) return;
+      if (!confirm(L('¿Borrar el plano “' + x.dataset.del + '”?', 'Delete the layout “' + x.dataset.del + '”?'))) return;
       delete all[x.dataset.del]; saveJSON(LS_PLANS, all); openPlans();
     }
   };
@@ -1731,8 +1804,8 @@ function download(filename, blob) {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 function exportJSON() {
-  download((S.name || 'plano').replace(/[^\w\-]+/g, '_') + '.json', new Blob([JSON.stringify(planData(), null, 2)], { type: 'application/json' }));
-  toast('Plano exportado');
+  download((S.name || L('plano', 'layout')).replace(/[^\w\-]+/g, '_') + '.json', new Blob([JSON.stringify(planData(), null, 2)], { type: 'application/json' }));
+  toast(L('Plano exportado', 'Layout exported'));
 }
 function importJSON() {
   const inp = document.createElement('input');
@@ -1741,16 +1814,16 @@ function importJSON() {
     const f = inp.files[0]; if (!f) return;
     try {
       const o = JSON.parse(await f.text());
-      if (!o.pieces) throw new Error('sin piezas');
-      S.name = o.name || 'Importado';
+      if (!o.pieces) throw new Error(L('sin piezas', 'no pieces'));
+      S.name = o.name || L('Importado', 'Imported');
       S.pieces = o.pieces.map(p => ({ ...p, id: p.id || 0 }));
       S.nextId = S.pieces.reduce((m, p) => Math.max(m, p.id), 0) + 1;
       S.settings = Object.assign(S.settings, o.settings || {});
       S.sizes = o.sizes || {}; S.prices = o.prices || {};
       S.sel.clear(); S.undo = []; S.redo = [];
       refreshAll(); saveCurrent(); fit();
-      toast('Plano importado');
-    } catch (err) { alert('No se pudo leer el archivo: ' + err.message); }
+      toast(L('Plano importado', 'Layout imported'));
+    } catch (err) { alert(L('No se pudo leer el archivo: ', 'Could not read the file: ') + err.message); }
   };
   inp.click();
 }
@@ -1758,14 +1831,14 @@ function importJSON() {
 function exportPNG() {
   const [pw, ph] = plotSize();
   const scale = 22;
+  const C = themeColors();
   const c = document.createElement('canvas');
   c.width = pw * scale + 80; c.height = ph * scale + 80;
   const g = c.getContext('2d');
-  g.fillStyle = '#0b111c'; g.fillRect(0, 0, c.width, c.height);
+  g.fillStyle = isLight() ? '#eef3fa' : '#0b111c'; g.fillRect(0, 0, c.width, c.height);
   g.translate(40, 40);
-  g.fillStyle = '#0e1522'; g.fillRect(0, 0, pw * scale, ph * scale);
-  g.strokeStyle = '#2d3d5c'; g.lineWidth = 2; g.strokeRect(0, 0, pw * scale, ph * scale);
-  g.strokeStyle = 'rgba(120,150,210,.10)'; g.lineWidth = 1;
+  g.fillStyle = C.board; g.fillRect(0, 0, pw * scale, ph * scale);
+  g.strokeStyle = C.grid2; g.lineWidth = 1;
   for (let x = 0; x <= pw; x += 4) { g.beginPath(); g.moveTo(x * scale, 0); g.lineTo(x * scale, ph * scale); g.stroke(); }
   for (let y = 0; y <= ph; y += 4) { g.beginPath(); g.moveTo(0, y * scale); g.lineTo(pw * scale, y * scale); g.stroke(); }
   const sorted = [...S.pieces].sort((a, b) => (a.y + a.h) - (b.y + b.h));
@@ -1779,21 +1852,20 @@ function exportPNG() {
     g.fillRect(x + 1, y + 1, w - 2, h - 2);
     const im = imgs.get(p.name);
     if (im) { try { g.globalAlpha = .8; g.drawImage(im, x + w / 2 - Math.min(w, h) * .4, y + h / 2 - Math.min(w, h) * .4, Math.min(w, h) * .8, Math.min(w, h) * .8); g.globalAlpha = 1; } catch {} }
-    g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 1; g.strokeRect(x + 1, y + 1, w - 2, h - 2);
     if (w > 40 && h > 20) {
       g.fillStyle = '#fff'; g.font = '700 12px "Segoe UI",sans-serif'; g.textAlign = 'center';
       g.fillText((p.label || p.name).slice(0, Math.floor(w / 7)), x + w / 2, y + h - 6);
     }
   }
-  g.fillStyle = '#e7edf9'; g.font = '700 20px "Segoe UI",sans-serif'; g.textAlign = 'left';
+  g.fillStyle = isLight() ? '#16233a' : '#e7edf9'; g.font = '700 20px "Segoe UI",sans-serif'; g.textAlign = 'left';
   g.fillText(S.name, 40, 26);
-  g.fillStyle = '#8ea0bf'; g.font = '12px "Segoe UI",sans-serif';
-  g.fillText('MiniWar · planificador · ' + new Date().toLocaleDateString('es-MX'), 40, c.height - 14);
+  g.fillStyle = isLight() ? '#5b6b85' : '#8ea0bf'; g.font = '12px "Segoe UI",sans-serif';
+  g.fillText('MiniWar · ' + L('planificador', 'planner') + ' · ' + new Date().toLocaleDateString(LANG === 'en' ? 'en-US' : 'es-MX'), 40, c.height - 14);
   try {
-    c.toBlob(b => download((S.name || 'plano').replace(/[^\w\-]+/g, '_') + '.png', b), 'image/png');
-    toast('PNG generado');
+    c.toBlob(b => download((S.name || L('plano', 'layout')).replace(/[^\w\-]+/g, '_') + '.png', b), 'image/png');
+    toast(L('PNG generado', 'PNG generated'));
   } catch (e) {
-    alert('No se pudo generar el PNG (las imágenes del wiki bloquean el canvas). Prueba a desactivar las imágenes.');
+    alert(L('No se pudo generar el PNG (las imágenes del wiki bloquean el canvas).', 'Could not generate the PNG (wiki images block the canvas).'));
   }
 }
 
@@ -1801,14 +1873,17 @@ function shareLink() {
   const compact = { n: S.name, p: S.pieces.map(p => [p.name, p.x, p.y, p.w, p.h, p.color || '', p.label || '']), s: S.settings, z: S.sizes, r: S.prices };
   const raw = btoa(unescape(encodeURIComponent(JSON.stringify(compact))));
   const url = location.href.split('#')[0] + '#plan=' + raw;
-  navigator.clipboard?.writeText(url).then(() => toast('Enlace copiado (' + url.length + ' caracteres)'), () => prompt('Copia el enlace:', url));
+  navigator.clipboard?.writeText(url).then(
+    () => toast(L(`Enlace copiado (${url.length} caracteres)`, `Link copied (${url.length} characters)`)),
+    () => prompt(L('Copia el enlace:', 'Copy the link:'), url)
+  );
 }
 function applyHash() {
   const m = location.hash.match(/#plan=(.+)$/);
   if (!m) return false;
   try {
     const o = JSON.parse(decodeURIComponent(escape(atob(m[1]))));
-    S.name = o.n || 'Plano compartido';
+    S.name = o.n || L('Plano compartido', 'Shared layout');
     S.pieces = (o.p || []).map((a, i) => ({ id: i + 1, name: a[0], x: a[1], y: a[2], w: a[3], h: a[4], color: a[5], label: a[6] }));
     S.nextId = S.pieces.length + 1;
     S.settings = Object.assign(S.settings, o.s || {});
@@ -1829,12 +1904,14 @@ function toast(msg) {
 
 /* ============================== INICIO ============================== */
 function boot() {
+  document.documentElement.dataset.theme = THEME;
+  document.documentElement.lang = LANG;
   renderChips();
 
   const saved = loadJSON(LS_CUR);
   let restored = false;
   if (saved && saved.pieces) {
-    S.name = saved.name || 'Mi base';
+    S.name = saved.name || L('Mi base', 'My base');
     S.pieces = saved.pieces.map(p => ({ ...p }));
     S.settings = Object.assign(S.settings, saved.settings || {});
     S.sizes = saved.sizes || S.sizes;
@@ -1853,9 +1930,10 @@ function boot() {
 
   renderPalette();
   refreshAll();
+  applyLang();
   $('#zoomLabel').textContent = Math.round(S.view.zoom * 100) + '%';
   setTool('select');
-  if (fromHash) toast('Plano compartido cargado');
+  if (fromHash) toast(L('Plano compartido cargado', 'Shared layout loaded'));
 }
 
 boot();
