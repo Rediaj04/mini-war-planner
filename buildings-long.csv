@@ -1,0 +1,1436 @@
+﻿Name,Group,Rarity,Stat,Value
+Wheat Farm,Factories,Common,Cost,$150
+Wheat Farm,Factories,Common,Build Time,8s
+Wheat Farm,Factories,Common,Civilian Slots,2
+Wheat Farm,Factories,Common,Production,+6/10s (0.6/s)
+Wheat Farm,Factories,Common,Grow Time,10s
+Wheat Farm,Factories,Common,Resources Per Grow,3
+Wheat Farm,Factories,Common,Capacity,540
+Wheat Farm,Factories,Common,Size,4×4
+Corn Farm,Factories,Common,Cost,$250
+Corn Farm,Factories,Common,Build Time,10s
+Corn Farm,Factories,Common,Civilian Slots,2
+Corn Farm,Factories,Common,Production,+6/10s (0.6/s)
+Corn Farm,Factories,Common,Grow Time,10s
+Corn Farm,Factories,Common,Resources Per Grow,3
+Corn Farm,Factories,Common,Capacity,540
+Corn Farm,Factories,Common,Size,4×4
+Coal Cave,Factories,Common,Cost,$500
+Coal Cave,Factories,Common,Build Time,14s
+Coal Cave,Factories,Common,Civilian Slots,2
+Coal Cave,Factories,Common,Production,+6/10s (0.6/s)
+Coal Cave,Factories,Common,Grow Time,10s
+Coal Cave,Factories,Common,Resources Per Grow,3
+Coal Cave,Factories,Common,Capacity,540
+Coal Cave,Factories,Common,Size,8×8
+Tree Farm,Factories,Common,Cost,"$1,000"
+Tree Farm,Factories,Common,Build Time,17s
+Tree Farm,Factories,Common,Civilian Slots,2
+Tree Farm,Factories,Common,Production,+6/10s (0.6/s)
+Tree Farm,Factories,Common,Grow Time,10s
+Tree Farm,Factories,Common,Resources Per Grow,3
+Tree Farm,Factories,Common,Capacity,540
+Tree Farm,Factories,Common,Size,8×8
+Windmill,Factories,Common,Cost,"$1,800"
+Windmill,Factories,Common,Build Time,20s
+Windmill,Factories,Common,Civilian Slots,2
+Windmill,Factories,Common,Production,+6/10s (0.6/s)
+Windmill,Factories,Common,Grow Time,10s
+Windmill,Factories,Common,Resources Per Grow,3
+Windmill,Factories,Common,Capacity,540
+Windmill,Factories,Common,Size,6×6
+Carrot Farm,Factories,Uncommon,Cost,"$6,500"
+Carrot Farm,Factories,Uncommon,Build Time,22s
+Carrot Farm,Factories,Uncommon,Civilian Slots,2
+Carrot Farm,Factories,Uncommon,Production,+6/10s (0.6/s)
+Carrot Farm,Factories,Uncommon,Grow Time,10s
+Carrot Farm,Factories,Uncommon,Resources Per Grow,3
+Carrot Farm,Factories,Uncommon,Capacity,540
+Carrot Farm,Factories,Uncommon,Size,4×4
+Library,Factories,Uncommon,Cost,"$9,000"
+Library,Factories,Uncommon,Build Time,28s
+Library,Factories,Uncommon,Civilian Slots,2
+Library,Factories,Uncommon,Production,+6/10s (0.6/s)
+Library,Factories,Uncommon,Grow Time,10s
+Library,Factories,Uncommon,Resources Per Grow,3
+Library,Factories,Uncommon,Capacity,540
+Library,Factories,Uncommon,Size,8×8
+Oil Rig,Factories,Uncommon,Cost,"$13,000"
+Oil Rig,Factories,Uncommon,Build Time,5m
+Oil Rig,Factories,Uncommon,Civilian Slots,2
+Oil Rig,Factories,Uncommon,Production,+6/10s (0.6/s)
+Oil Rig,Factories,Uncommon,Grow Time,10s
+Oil Rig,Factories,Uncommon,Resources Per Grow,3
+Oil Rig,Factories,Uncommon,Capacity,540
+Oil Rig,Factories,Uncommon,Size,6×6
+Wood Plant,Factories,Uncommon,Cost,"$15,000"
+Wood Plant,Factories,Uncommon,Build Time,5m
+Wood Plant,Factories,Uncommon,Civilian Slots,2
+Wood Plant,Factories,Uncommon,Production,+20/10s (2.0/s)
+Wood Plant,Factories,Uncommon,Grow Time,10s
+Wood Plant,Factories,Uncommon,Resources Per Grow,10
+Wood Plant,Factories,Uncommon,Capacity,"1,800"
+Wood Plant,Factories,Uncommon,Size,12×8
+Iron Cave,Factories,Rare,Cost,"$80,000"
+Iron Cave,Factories,Rare,Build Time,20m
+Iron Cave,Factories,Rare,Civilian Slots,2
+Iron Cave,Factories,Rare,Production,+6/10s (0.6/s)
+Iron Cave,Factories,Rare,Grow Time,10s
+Iron Cave,Factories,Rare,Resources Per Grow,3
+Iron Cave,Factories,Rare,Capacity,540
+Iron Cave,Factories,Rare,Size,8×8
+Cement Plant,Factories,Rare,Cost,"$180,000"
+Cement Plant,Factories,Rare,Build Time,30m
+Cement Plant,Factories,Rare,Civilian Slots,2
+Cement Plant,Factories,Rare,Production,+6/10s (0.6/s)
+Cement Plant,Factories,Rare,Grow Time,10s
+Cement Plant,Factories,Rare,Resources Per Grow,3
+Cement Plant,Factories,Rare,Capacity,540
+Cement Plant,Factories,Rare,Size,9×9
+Gold Cave,Factories,Epic,Cost,"$450,000"
+Gold Cave,Factories,Epic,Build Time,45m
+Gold Cave,Factories,Epic,Civilian Slots,2
+Gold Cave,Factories,Epic,Production,+6/10s (0.6/s)
+Gold Cave,Factories,Epic,Grow Time,10s
+Gold Cave,Factories,Epic,Resources Per Grow,3
+Gold Cave,Factories,Epic,Capacity,540
+Gold Cave,Factories,Epic,Size,8×8
+Bank,Factories,Epic,Cost,"$1,000,000"
+Bank,Factories,Epic,Build Time,1h
+Bank,Factories,Epic,Civilian Slots,3
+Bank,Factories,Epic,Production,+9/10s (0.9/s)
+Bank,Factories,Epic,Grow Time,10s
+Bank,Factories,Epic,Resources Per Grow,3
+Bank,Factories,Epic,Capacity,810
+Bank,Factories,Epic,Size,12×12
+Research Lab,Factories,Legendary,Cost,"$5,000,000"
+Research Lab,Factories,Legendary,Build Time,1h 15m
+Research Lab,Factories,Legendary,Civilian Slots,2
+Research Lab,Factories,Legendary,Production,+6/10s (0.6/s)
+Research Lab,Factories,Legendary,Grow Time,10s
+Research Lab,Factories,Legendary,Resources Per Grow,3
+Research Lab,Factories,Legendary,Capacity,540
+Research Lab,Factories,Legendary,Size,9×9
+Diamond Cave,Factories,Legendary,Cost,"$7,500,000"
+Diamond Cave,Factories,Legendary,Build Time,1h 30m
+Diamond Cave,Factories,Legendary,Civilian Slots,2
+Diamond Cave,Factories,Legendary,Production,+6/10s (0.6/s)
+Diamond Cave,Factories,Legendary,Grow Time,10s
+Diamond Cave,Factories,Legendary,Resources Per Grow,3
+Diamond Cave,Factories,Legendary,Capacity,540
+Diamond Cave,Factories,Legendary,Size,8×8
+Uranium Cave,Factories,Mythic,Cost,"$10,000,000"
+Uranium Cave,Factories,Mythic,Build Time,2h
+Uranium Cave,Factories,Mythic,Civilian Slots,5
+Uranium Cave,Factories,Mythic,Production,+15/10s (1.5/s)
+Uranium Cave,Factories,Mythic,Grow Time,10s
+Uranium Cave,Factories,Mythic,Resources Per Grow,3
+Uranium Cave,Factories,Mythic,Capacity,"1,350"
+Uranium Cave,Factories,Mythic,Size,8×8
+Nuclear Reactor,Factories,Mythic,Cost,"$20,000,000"
+Nuclear Reactor,Factories,Mythic,Build Time,3h
+Nuclear Reactor,Factories,Mythic,Civilian Slots,4
+Nuclear Reactor,Factories,Mythic,Production,+12/10s (1.2/s)
+Nuclear Reactor,Factories,Mythic,Grow Time,10s
+Nuclear Reactor,Factories,Mythic,Resources Per Grow,3
+Nuclear Reactor,Factories,Mythic,Capacity,"1,080"
+Nuclear Reactor,Factories,Mythic,Size,13×13
+Data Center,Factories,Mythic,Cost,"$50,000,000"
+Data Center,Factories,Mythic,Build Time,3h
+Data Center,Factories,Mythic,Civilian Slots,4
+Data Center,Factories,Mythic,Production,+16/10s (1.6/s)
+Data Center,Factories,Mythic,Grow Time,10s
+Data Center,Factories,Mythic,Resources Per Grow,4
+Data Center,Factories,Mythic,Capacity,"1,440"
+Data Center,Factories,Mythic,Size,12×12
+Clone Facility,Factories,Mythic,Cost,950 Gems
+Clone Facility,Factories,Mythic,Build Time,6h
+Clone Facility,Factories,Mythic,Civilian Slots,4
+Clone Facility,Factories,Mythic,Clone Rate,+27.5% per civilian
+Clone Facility,Factories,Mythic,Grow Time,10s
+Clone Facility,Factories,Mythic,Capacity,"5,000"
+Clone Facility,Factories,Mythic,Size,10×10
+Robo Lab,Factories,Secret,Cost,Prototype Case Only
+Robo Lab,Factories,Secret,Build Time,6h
+Robo Lab,Factories,Secret,Civilian Slots,3
+Robo Lab,Factories,Secret,Production,+9/10s (0.9/s)
+Robo Lab,Factories,Secret,Grow Time,10s
+Robo Lab,Factories,Secret,Resources Per Grow,3
+Robo Lab,Factories,Secret,Capacity,810
+Robo Lab,Factories,Secret,Size,12×10
+Blackhole Generator,Factories,Secret,Cost,"$1,000,000,000"
+Blackhole Generator,Factories,Secret,Build Time,24h
+Blackhole Generator,Factories,Secret,Civilian Slots,6
+Blackhole Generator,Factories,Secret,Production,+48/10s (4.8/s)
+Blackhole Generator,Factories,Secret,Grow Time,10s
+Blackhole Generator,Factories,Secret,Resources Per Grow,8
+Blackhole Generator,Factories,Secret,Capacity,"4,320"
+Blackhole Generator,Factories,Secret,Size,12×12
+Mega Drill,Factories,Secret,Cost,Veteran Case Only
+Mega Drill,Factories,Secret,Build Time,3h
+Mega Drill,Factories,Secret,Civilian Slots,8
+Mega Drill,Factories,Secret,Production,+256/10s (25.6/s)
+Mega Drill,Factories,Secret,Grow Time,10s
+Mega Drill,Factories,Secret,Resources Per Grow,32
+Mega Drill,Factories,Secret,Capacity,"23,040"
+Mega Drill,Factories,Secret,Size,9×9
+Area 51 Lab,Factories,Secret,Cost,"$7,500,000,000"
+Area 51 Lab,Factories,Secret,Build Time,48h
+Area 51 Lab,Factories,Secret,Civilian Slots,6
+Area 51 Lab,Factories,Secret,Production,+24/10s (2.4/s)
+Area 51 Lab,Factories,Secret,Grow Time,10s
+Area 51 Lab,Factories,Secret,Resources Per Grow,4
+Area 51 Lab,Factories,Secret,Capacity,"2,160"
+Area 51 Lab,Factories,Secret,Size,16×16
+Antimatter Reactor,Factories,Secret,Cost,"$50,000,000,000"
+Antimatter Reactor,Factories,Secret,Build Time,48h
+Antimatter Reactor,Factories,Secret,Civilian Slots,4
+Antimatter Reactor,Factories,Secret,Production,+16/10s (1.6/s)
+Antimatter Reactor,Factories,Secret,Grow Time,10s
+Antimatter Reactor,Factories,Secret,Resources Per Grow,4
+Antimatter Reactor,Factories,Secret,Capacity,"1,440"
+Antimatter Reactor,Factories,Secret,Size,10×10
+Clone Facility V2,Factories,Secret,Cost,"1,200 Gems"
+Clone Facility V2,Factories,Secret,Build Time,6h
+Clone Facility V2,Factories,Secret,Requires,1 Clone Facility
+Clone Facility V2,Factories,Secret,Civilian Slots,4
+Clone Facility V2,Factories,Secret,Clone Rate,+35% per civilian
+Clone Facility V2,Factories,Secret,Grow Time,10s
+Clone Facility V2,Factories,Secret,Capacity,"5,000"
+Clone Facility V2,Factories,Secret,Size,10×10
+Quantum Core Generator,Factories,Divine,Cost,"$250,000,000,000"
+Quantum Core Generator,Factories,Divine,Build Time,72h
+Quantum Core Generator,Factories,Divine,Civilian Slots,6
+Quantum Core Generator,Factories,Divine,Production,+24/10s (2.4/s)
+Quantum Core Generator,Factories,Divine,Grow Time,10s
+Quantum Core Generator,Factories,Divine,Resources Per Grow,4
+Quantum Core Generator,Factories,Divine,Capacity,"2,160"
+Quantum Core Generator,Factories,Divine,Size,10×10
+Supernova Accelerator,Factories,Divine,Cost,"$1,000,000,000,000"
+Supernova Accelerator,Factories,Divine,Build Time,96h
+Supernova Accelerator,Factories,Divine,Civilian Slots,4
+Supernova Accelerator,Factories,Divine,Production,+16/10s (1.6/s)
+Supernova Accelerator,Factories,Divine,Grow Time,10s
+Supernova Accelerator,Factories,Divine,Resources Per Grow,4
+Supernova Accelerator,Factories,Divine,Capacity,"1,440"
+Supernova Accelerator,Factories,Divine,Size,18×18
+Gamma Ray Generator,Factories,Divine,Cost,"$50,000,000,000,000"
+Gamma Ray Generator,Factories,Divine,Build Time,120h
+Gamma Ray Generator,Factories,Divine,Civilian Slots,4
+Gamma Ray Generator,Factories,Divine,Production,+16/10s (1.6/s)
+Gamma Ray Generator,Factories,Divine,Grow Time,10s
+Gamma Ray Generator,Factories,Divine,Resources Per Grow,4
+Gamma Ray Generator,Factories,Divine,Capacity,"1,440"
+Gamma Ray Generator,Factories,Divine,Size,16×16
+Prototype Facility,Factories,Divine,Cost,"2,500 Gems"
+Prototype Facility,Factories,Divine,Build Time,24h
+Prototype Facility,Factories,Divine,Requires,1 Clone Facility V2
+Prototype Facility,Factories,Divine,Civilian Slots,4
+Prototype Facility,Factories,Divine,Clone Rate,+50% per civilian
+Prototype Facility,Factories,Divine,Grow Time,10s
+Prototype Facility,Factories,Divine,Capacity,"10,000"
+Prototype Facility,Factories,Divine,Size,10×10
+Anomaly Facility,Factories,Titan,Cost,"$100,000,000,000,000"
+Anomaly Facility,Factories,Titan,Build Time,120h
+Anomaly Facility,Factories,Titan,Civilian Slots,4
+Anomaly Facility,Factories,Titan,Production,+32/10s (3.2/s)
+Anomaly Facility,Factories,Titan,Grow Time,10s
+Anomaly Facility,Factories,Titan,Resources Per Grow,8
+Anomaly Facility,Factories,Titan,Capacity,"2,880"
+Anomaly Facility,Factories,Titan,Size,14×14
+Fusion Generator,Factories,Titan,Cost,"$1,000,000,000,000,000"
+Fusion Generator,Factories,Titan,Build Time,"518,400s (6 days)"
+Fusion Generator,Factories,Titan,Civilian Slots,4
+Fusion Generator,Factories,Titan,Production,"Fusion Core ($843,750 each)"
+Fusion Generator,Factories,Titan,Grow Time,10s
+Fusion Generator,Factories,Titan,Resources Per Grow,8
+Fusion Generator,Factories,Titan,Capacity,N/A
+Fusion Generator,Factories,Titan,Size,TBD
+Farm House,Houses,Common,Cost,$150
+Farm House,Houses,Common,Build Time,5s
+Farm House,Houses,Common,Civilian Slots,+2
+Farm House,Houses,Common,Size,4x4
+Small House,Houses,Common,Cost,$300
+Small House,Houses,Common,Build Time,10s
+Small House,Houses,Common,Civilian Slots,+3
+Small House,Houses,Common,Size,4×4
+House,Houses,Common,Cost,$700
+House,Houses,Common,Build Time,16s
+House,Houses,Common,Civilian Slots,+4
+House,Houses,Common,Size,6×4
+Villa,Houses,Uncommon,Cost,"$3,000"
+Villa,Houses,Uncommon,Build Time,22s
+Villa,Houses,Uncommon,Civilian Slots,+5
+Villa,Houses,Uncommon,Size,8×8
+Apartment Building,Houses,Uncommon,Cost,"$7,500"
+Apartment Building,Houses,Uncommon,Build Time,28s
+Apartment Building,Houses,Uncommon,Civilian Slots,+6
+Apartment Building,Houses,Uncommon,Size,8×6
+Modern Block,Houses,Rare,Cost,"$40,000"
+Modern Block,Houses,Rare,Build Time,10m
+Modern Block,Houses,Rare,Civilian Slots,+8
+Modern Block,Houses,Rare,Size,8×6
+Skyscraper,Houses,Epic,Cost,"$400,000"
+Skyscraper,Houses,Epic,Build Time,20m
+Skyscraper,Houses,Epic,Civilian Slots,+10
+Skyscraper,Houses,Epic,Size,8×8
+Helix Tower,Houses,Legendary,Cost,"$2,500,000"
+Helix Tower,Houses,Legendary,Build Time,45m
+Helix Tower,Houses,Legendary,Civilian Slots,+12
+Helix Tower,Houses,Legendary,Size,8×8
+The Manor,Houses,Mythic,Cost,"$10,000,000"
+The Manor,Houses,Mythic,Build Time,1h
+The Manor,Houses,Mythic,Civilian Slots,+14
+The Manor,Houses,Mythic,Size,8×8
+Hotel,Houses,Mythic,Cost,"$50,000,000"
+Hotel,Houses,Mythic,Build Time,6h
+Hotel,Houses,Mythic,Civilian Slots,+20
+Hotel,Houses,Mythic,Size,14×14
+Giant Skyscraper,Houses,Secret,Cost,"$1,000,000,000"
+Giant Skyscraper,Houses,Secret,Build Time,24h
+Giant Skyscraper,Houses,Secret,Civilian Slots,+30
+Giant Skyscraper,Houses,Secret,Size,14×14
+Double Turbo Tower,Houses,Secret,Cost,"$25,000,000,000"
+Double Turbo Tower,Houses,Secret,Build Time,48h
+Double Turbo Tower,Houses,Secret,Civilian Slots,+55
+Double Turbo Tower,Houses,Secret,Size,17×12
+Grand Hotel,Houses,Divine,Cost,"$125,000,000,000"
+Grand Hotel,Houses,Divine,Build Time,72h
+Grand Hotel,Houses,Divine,Civilian Slots,+75
+Grand Hotel,Houses,Divine,Size,20×15
+Anomaly Skyscraper,Houses,Titan,Cost,"12,500 Anomaly Essence"
+Anomaly Skyscraper,Houses,Titan,Build Time,6h
+Anomaly Skyscraper,Houses,Titan,Civilian Slots,+55
+Anomaly Skyscraper,Houses,Titan,Spawn Rate,50%
+Anomaly Skyscraper,Houses,Titan,Size,10×10
+Alien Skyscraper,Houses,Cosmic,Cost,Alien Case Chest Only
+Alien Skyscraper,Houses,Cosmic,Build Time,60h
+Alien Skyscraper,Houses,Cosmic,Civilian Slots,+60
+Alien Skyscraper,Houses,Cosmic,Size,12x12
+Border Tower,Military,Common,Cost,$150
+Border Tower,Military,Common,Build Time,10s
+Border Tower,Military,Common,Military Slots,1
+Border Tower,Military,Common,Units Per Spawn,2
+Border Tower,Military,Common,Spawn Time,10s
+Border Tower,Military,Common,Size,6x6
+Border Tower,Military,Common,Strength,5
+Barracks,Military,Common,Cost,$750
+Barracks,Military,Common,Build Time,18s
+Barracks,Military,Common,Military Slots,2
+Barracks,Military,Common,Units Per Spawn,2
+Barracks,Military,Common,Spawn Time,10s
+Barracks,Military,Common,Size,8x8
+Barracks,Military,Common,Strength,10
+Sniper Tower,Military,Uncommon,Cost,"$4,000"
+Sniper Tower,Military,Uncommon,Build Time,22s
+Sniper Tower,Military,Uncommon,Military Slots,2
+Sniper Tower,Military,Uncommon,Units Per Spawn,2
+Sniper Tower,Military,Uncommon,Spawn Time,10s
+Sniper Tower,Military,Uncommon,Size,6x6
+Sniper Tower,Military,Uncommon,Strength,25
+Vehicle Base,Military,Uncommon,Cost,"$8,000"
+Vehicle Base,Military,Uncommon,Build Time,28s
+Vehicle Base,Military,Uncommon,Military Slots,2
+Vehicle Base,Military,Uncommon,Units Per Spawn,2
+Vehicle Base,Military,Uncommon,Spawn Time,10s
+Vehicle Base,Military,Uncommon,Size,8x8
+Vehicle Base,Military,Uncommon,Strength,35
+Tank Base,Military,Rare,Cost,"$25,000"
+Tank Base,Military,Rare,Build Time,5m
+Tank Base,Military,Rare,Military Slots,2
+Tank Base,Military,Rare,Units Per Spawn,2
+Tank Base,Military,Rare,Spawn Time,10s
+Tank Base,Military,Rare,Size,9x9
+Tank Base,Military,Rare,Strength,50
+Helipad,Military,Rare,Cost,"$140,000"
+Helipad,Military,Rare,Build Time,15m
+Helipad,Military,Rare,Military Slots,3
+Helipad,Military,Rare,Units Per Spawn,2
+Helipad,Military,Rare,Spawn Time,10s
+Helipad,Military,Rare,Size,9x9
+Helipad,Military,Rare,Strength,75
+Elite Base,Military,Rare,Cost,50 Gems
+Elite Base,Military,Rare,Build Time,1h
+Elite Base,Military,Rare,Military Slots,3
+Elite Base,Military,Rare,Units Per Spawn,1
+Elite Base,Military,Rare,Spawn Time,10s
+Elite Base,Military,Rare,Size,10x10
+Elite Base,Military,Rare,Strength,—
+Special Forces,Military,Epic,Cost,"$300,000"
+Special Forces,Military,Epic,Build Time,20m
+Special Forces,Military,Epic,Military Slots,3
+Special Forces,Military,Epic,Units Per Spawn,2
+Special Forces,Military,Epic,Spawn Time,10s
+Special Forces,Military,Epic,Size,9x9
+Special Forces,Military,Epic,Strength,125
+Missile Hangar,Military,Epic,Cost,"$600,000"
+Missile Hangar,Military,Epic,Build Time,30m
+Missile Hangar,Military,Epic,Military Slots,3
+Missile Hangar,Military,Epic,Units Per Spawn,2
+Missile Hangar,Military,Epic,Spawn Time,10s
+Missile Hangar,Military,Epic,Size,9x9
+Missile Hangar,Military,Epic,Strength,200
+Hangar,Military,Epic,Cost,"$1,200,000"
+Hangar,Military,Epic,Build Time,40m
+Hangar,Military,Epic,Military Slots,3
+Hangar,Military,Epic,Units Per Spawn,2
+Hangar,Military,Epic,Spawn Time,10s
+Hangar,Military,Epic,Size,12x12
+Hangar,Military,Epic,Strength,300
+Drone Facility,Military,Epic,Cost,"$1,500,000"
+Drone Facility,Military,Epic,Build Time,1h
+Drone Facility,Military,Epic,Military Slots,2
+Drone Facility,Military,Epic,Units Per Spawn,1
+Drone Facility,Military,Epic,Spawn Time,12s
+Drone Facility,Military,Epic,Size,14x14
+Drone Facility,Military,Epic,Strength,400
+Special Forces Hangar,Military,Epic,Cost,150 Gems
+Special Forces Hangar,Military,Epic,Build Time,4h
+Special Forces Hangar,Military,Epic,Military Slots,2
+Special Forces Hangar,Military,Epic,Max Amount,2
+Special Forces Hangar,Military,Epic,Units Per Spawn,1
+Special Forces Hangar,Military,Epic,Spawn Time,10s
+Special Forces Hangar,Military,Epic,Size,18x12
+Special Forces Hangar,Military,Epic,Strength,"1,000"
+Communication Center,Military,Epic,Cost,Crafting Only
+Communication Center,Military,Epic,Build Time,48h
+Communication Center,Military,Epic,Cooldown,600s
+Communication Center,Military,Epic,Skip Cooldown,50 Gems
+Communication Center,Military,Epic,Size,12x12
+Communication Center,Military,Epic,Strength,"5,000"
+Big Tank Base,Military,Legendary,Cost,"$2,400,000"
+Big Tank Base,Military,Legendary,Build Time,50m
+Big Tank Base,Military,Legendary,Military Slots,4
+Big Tank Base,Military,Legendary,Units Per Spawn,2
+Big Tank Base,Military,Legendary,Spawn Time,10s
+Big Tank Base,Military,Legendary,Size,9x9
+Big Tank Base,Military,Legendary,Strength,750
+Big Hangar,Military,Legendary,Cost,"$3,000,000"
+Big Hangar,Military,Legendary,Build Time,1h
+Big Hangar,Military,Legendary,Military Slots,4
+Big Hangar,Military,Legendary,Units Per Spawn,2
+Big Hangar,Military,Legendary,Spawn Time,10s
+Big Hangar,Military,Legendary,Size,12x12
+Big Hangar,Military,Legendary,Strength,500
+Missile Launcher,Military,Legendary,Cost,"$4,500,000"
+Missile Launcher,Military,Legendary,Build Time,1h
+Missile Launcher,Military,Legendary,Damage,250
+Missile Launcher,Military,Legendary,Explosion Radius,100
+Missile Launcher,Military,Legendary,Flight Time,10s
+Missile Launcher,Military,Legendary,Cooldown,90s
+Missile Launcher,Military,Legendary,Size,9x9
+Missile Launcher,Military,Legendary,Strength,"1,250"
+Military Hospital,Military,Legendary,Cost,"$7,500,000"
+Military Hospital,Military,Legendary,Build Time,18m
+Military Hospital,Military,Legendary,Military Slots,1
+Military Hospital,Military,Legendary,Units Per Spawn,1
+Military Hospital,Military,Legendary,Spawn Time,10s
+Military Hospital,Military,Legendary,Size,10x10
+Military Hospital,Military,Legendary,Strength,"1,750"
+Prototype Barracks,Military,Legendary,Cost,Invasion Case Only
+Prototype Barracks,Military,Legendary,Build Time,6h
+Prototype Barracks,Military,Legendary,Military Slots,3
+Prototype Barracks,Military,Legendary,Units Per Spawn,2
+Prototype Barracks,Military,Legendary,Spawn Time,10s
+Prototype Barracks,Military,Legendary,Size,11x10.5
+Prototype Barracks,Military,Legendary,Strength,"2,000"
+Advanced Heli Pad,Military,Legendary,Cost,600 Gems
+Advanced Heli Pad,Military,Legendary,Build Time,6h
+Advanced Heli Pad,Military,Legendary,Military Slots,2
+Advanced Heli Pad,Military,Legendary,Units Per Spawn,1
+Advanced Heli Pad,Military,Legendary,Spawn Time,10s
+Advanced Heli Pad,Military,Legendary,Size,18x18
+Advanced Heli Pad,Military,Legendary,Strength,—
+Camo Tank Base,Military,Legendary,Cost,750 Gems
+Camo Tank Base,Military,Legendary,Build Time,2h
+Camo Tank Base,Military,Legendary,Military Slots,2
+Camo Tank Base,Military,Legendary,Units Per Spawn,1
+Camo Tank Base,Military,Legendary,Spawn Time,10s
+Camo Tank Base,Military,Legendary,Size,14x14
+Camo Tank Base,Military,Legendary,Strength,—
+Commander Headquarters,Military,Legendary,Cost,"1,000 Gems"
+Commander Headquarters,Military,Legendary,Build Time,12h
+Commander Headquarters,Military,Legendary,Military Slots,1
+Commander Headquarters,Military,Legendary,Max Amount,3
+Commander Headquarters,Military,Legendary,Units Per Spawn,1
+Commander Headquarters,Military,Legendary,Spawn Time,10s
+Commander Headquarters,Military,Legendary,Size,18x13
+Commander Headquarters,Military,Legendary,Strength,"8,000"
+Rocket Pad,Military,Legendary,Cost,400 Gems
+Rocket Pad,Military,Legendary,Build Time,1h
+Rocket Pad,Military,Legendary,Missiles,9
+Rocket Pad,Military,Legendary,Damage,90–120
+Rocket Pad,Military,Legendary,Explosion Radius,9
+Rocket Pad,Military,Legendary,Impact Spread,1–7
+Rocket Pad,Military,Legendary,Flight Time,10s
+Rocket Pad,Military,Legendary,Cooldown,90s
+Rocket Pad,Military,Legendary,Size,10x10
+Rocket Pad,Military,Legendary,Strength,—
+Shield Generator,Military,Legendary,Cost,Crafting Only
+Shield Generator,Military,Legendary,Build Time,24h
+Shield Generator,Military,Legendary,Max Amount,4
+Shield Generator,Military,Legendary,Shield Duration,3m
+Shield Generator,Military,Legendary,Shield Radius,30
+Shield Generator,Military,Legendary,Cooldown,300s
+Shield Generator,Military,Legendary,Skip Cooldown,50 Gems
+Shield Generator,Military,Legendary,Size,8x8
+Shield Generator,Military,Legendary,Strength,—
+Bio Rocket,Military,Mythic,Cost,"$8,000,000"
+Bio Rocket,Military,Mythic,Build Time,1.5h
+Bio Rocket,Military,Mythic,Explosion Damage,50
+Bio Rocket,Military,Mythic,Explosion Radius,120
+Bio Rocket,Military,Mythic,Flight Time,12s
+Bio Rocket,Military,Mythic,Cooldown,120s
+Bio Rocket,Military,Mythic,Size,12x12
+Bio Rocket,Military,Mythic,Strength,—
+General's Base,Military,Mythic,Cost,"$10,000,000"
+General's Base,Military,Mythic,Build Time,1.5h
+General's Base,Military,Mythic,Military Slots,5
+General's Base,Military,Mythic,Units Per Spawn,2
+General's Base,Military,Mythic,Spawn Time,10s
+General's Base,Military,Mythic,Size,9x9
+General's Base,Military,Mythic,Strength,"2,500"
+Air Base,Military,Mythic,Cost,"$50,000,000"
+Air Base,Military,Mythic,Build Time,1.5h
+Air Base,Military,Mythic,Military Slots,2
+Air Base,Military,Mythic,Units Per Spawn,1
+Air Base,Military,Mythic,Spawn Time,10s
+Air Base,Military,Mythic,Size,10x10
+Air Base,Military,Mythic,Strength,"3,500"
+Artillery Depot,Military,Mythic,Cost,"$250,000,000"
+Artillery Depot,Military,Mythic,Build Time,2h 3m 20s
+Artillery Depot,Military,Mythic,Military Slots,2
+Artillery Depot,Military,Mythic,Units Per Spawn,1
+Artillery Depot,Military,Mythic,Spawn Time,10s
+Artillery Depot,Military,Mythic,Size,10x10
+Artillery Depot,Military,Mythic,Strength,"5,000"
+Laser Drone Hive,Military,Mythic,Cost,"$1,000,000,000"
+Laser Drone Hive,Military,Mythic,Build Time,6h
+Laser Drone Hive,Military,Mythic,Military Slots,2
+Laser Drone Hive,Military,Mythic,Units Per Spawn,1
+Laser Drone Hive,Military,Mythic,Spawn Time,14s
+Laser Drone Hive,Military,Mythic,Size,14x10
+Laser Drone Hive,Military,Mythic,Strength,"5,000"
+Prototype Helipad,Military,Mythic,Cost,Invasion Case Only
+Prototype Helipad,Military,Mythic,Build Time,12h
+Prototype Helipad,Military,Mythic,Military Slots,2
+Prototype Helipad,Military,Mythic,Units Per Spawn,1
+Prototype Helipad,Military,Mythic,Spawn Time,12s
+Prototype Helipad,Military,Mythic,Size,11.5x10
+Prototype Helipad,Military,Mythic,Strength,"4,000"
+Pentagon,Military,Secret,Cost,Veteran Case Only
+Pentagon,Military,Secret,Build Time,1.5h
+Pentagon,Military,Secret,Military Slots,3
+Pentagon,Military,Secret,Units Per Spawn,1
+Pentagon,Military,Secret,Spawn Time,10s
+Pentagon,Military,Secret,Size,15x15
+Pentagon,Military,Secret,Strength,"15,000"
+Rocket Bunker,Military,Secret,Cost,"$5,000,000,000"
+Rocket Bunker,Military,Secret,Build Time,24h
+Rocket Bunker,Military,Secret,Military Slots,2
+Rocket Bunker,Military,Secret,Units Per Spawn,1
+Rocket Bunker,Military,Secret,Spawn Time,10s
+Rocket Bunker,Military,Secret,Size,12x12
+Rocket Bunker,Military,Secret,Strength,"7,500"
+Mech Station,Military,Secret,Cost,"$25,000,000,000"
+Mech Station,Military,Secret,Build Time,48h
+Mech Station,Military,Secret,Military Slots,2
+Mech Station,Military,Secret,Units Per Spawn,1
+Mech Station,Military,Secret,Spawn Time,10s
+Mech Station,Military,Secret,Size,12x12
+Mech Station,Military,Secret,Strength,"12,500"
+Spider Base,Military,Secret,Cost,"$75,000,000,000"
+Spider Base,Military,Secret,Build Time,72h
+Spider Base,Military,Secret,Military Slots,2
+Spider Base,Military,Secret,Units Per Spawn,1
+Spider Base,Military,Secret,Spawn Time,10s
+Spider Base,Military,Secret,Size,18x12
+Spider Base,Military,Secret,Strength,"20,000"
+Sci-Fi Tank Hangar,Military,Secret,Cost,Prototype Case Only
+Sci-Fi Tank Hangar,Military,Secret,Build Time,48h
+Sci-Fi Tank Hangar,Military,Secret,Military Slots,2
+Sci-Fi Tank Hangar,Military,Secret,Units Per Spawn,1
+Sci-Fi Tank Hangar,Military,Secret,Spawn Time,10s
+Sci-Fi Tank Hangar,Military,Secret,Size,10x10
+Sci-Fi Tank Hangar,Military,Secret,Strength,—
+Prototype Citadel,Military,Secret,Cost,Invasion Case Only
+Prototype Citadel,Military,Secret,Build Time,24h
+Prototype Citadel,Military,Secret,Military Slots,2
+Prototype Citadel,Military,Secret,Units Per Spawn,1
+Prototype Citadel,Military,Secret,Spawn Time,12s
+Prototype Citadel,Military,Secret,Size,11.5x11.5
+Prototype Citadel,Military,Secret,Strength,"10,000"
+Military Cloner,Military,Secret,Cost,Classified Case Only
+Military Cloner,Military,Secret,Build Time,12h
+Military Cloner,Military,Secret,Military Slots,5
+Military Cloner,Military,Secret,Units Per Spawn,5
+Military Cloner,Military,Secret,Spawn Time,10s
+Military Cloner,Military,Secret,Size,22x15
+Military Cloner,Military,Secret,Strength,"1,000"
+Air Fortress,Military,Divine,Cost,"$150,000,000,000"
+Air Fortress,Military,Divine,Build Time,72h
+Air Fortress,Military,Divine,Military Slots,2
+Air Fortress,Military,Divine,Units Per Spawn,1
+Air Fortress,Military,Divine,Spawn Time,10s
+Air Fortress,Military,Divine,Size,20x13
+Air Fortress,Military,Divine,Strength,"25,000"
+Nuclear Warhead,Military,Divine,Cost,Nuclear Case Only
+Nuclear Warhead,Military,Divine,Build Time,1h
+Nuclear Warhead,Military,Divine,Damage,"1,000"
+Nuclear Warhead,Military,Divine,Explosion Radius,100
+Nuclear Warhead,Military,Divine,Flight Time,10s
+Nuclear Warhead,Military,Divine,Cooldown,120s
+Nuclear Warhead,Military,Divine,Size,16x16
+Nuclear Warhead,Military,Divine,Strength,"2,000"
+Plasma Rocket,Military,Divine,Cost,"$250,000,000,000"
+Plasma Rocket,Military,Divine,Build Time,72h
+Plasma Rocket,Military,Divine,Damage,"1,750"
+Plasma Rocket,Military,Divine,Explosion Radius,100
+Plasma Rocket,Military,Divine,Flight Time,10s
+Plasma Rocket,Military,Divine,Cooldown,90s
+Plasma Rocket,Military,Divine,Size,12x12
+Plasma Rocket,Military,Divine,Strength,—
+Plasma Hangar,Military,Divine,Cost,"$500,000,000,000"
+Plasma Hangar,Military,Divine,Build Time,96h
+Plasma Hangar,Military,Divine,Military Slots,2
+Plasma Hangar,Military,Divine,Units Per Spawn,1
+Plasma Hangar,Military,Divine,Spawn Time,10s
+Plasma Hangar,Military,Divine,Size,16x16
+Plasma Hangar,Military,Divine,Strength,30K
+Titan Assembly,Military,Divine,Cost,Titan Case Only
+Titan Assembly,Military,Divine,Build Time,30h
+Titan Assembly,Military,Divine,Max Amount,3
+Titan Assembly,Military,Divine,Titan Cooldown,600s
+Titan Assembly,Military,Divine,Kills Per Titan,200
+Titan Assembly,Military,Divine,Skip Cooldown,100 Gems
+Titan Assembly,Military,Divine,Size,15x15
+Titan Assembly,Military,Divine,Strength,"20,000"
+Siege Artillery,Military,Divine,Cost,Titan Case Only
+Siege Artillery,Military,Divine,Build Time,30h
+Siege Artillery,Military,Divine,Max Amount,3
+Siege Artillery,Military,Divine,Barrage Count,9
+Siege Artillery,Military,Divine,Damage,600
+Siege Artillery,Military,Divine,Explosion Radius,60
+Siege Artillery,Military,Divine,Flight Time,3s
+Siege Artillery,Military,Divine,Scatter Radius,40
+Siege Artillery,Military,Divine,Cooldown,270s
+Siege Artillery,Military,Divine,Skip Cooldown,50 Gems
+Siege Artillery,Military,Divine,Size,16x18
+Siege Artillery,Military,Divine,Strength,"3,000"
+Nuke Cannon,Military,Divine,Cost,Doomsday Chest Only
+Nuke Cannon,Military,Divine,Build Time,36h
+Nuke Cannon,Military,Divine,Max Amount,3
+Nuke Cannon,Military,Divine,Damage,"4,000"
+Nuke Cannon,Military,Divine,Explosion Radius,120
+Nuke Cannon,Military,Divine,Flight Time,4s
+Nuke Cannon,Military,Divine,Cooldown,180s
+Nuke Cannon,Military,Divine,Skip Cooldown,50 Gems
+Nuke Cannon,Military,Divine,Size,16x16
+Nuke Cannon,Military,Divine,Strength,"2,000"
+Tank Carrier Hangar,Military,Divine,Cost,Doomsday Chest Only
+Tank Carrier Hangar,Military,Divine,Build Time,48h
+Tank Carrier Hangar,Military,Divine,Military Slots,2
+Tank Carrier Hangar,Military,Divine,Max Amount,3
+Tank Carrier Hangar,Military,Divine,Units Per Spawn,1
+Tank Carrier Hangar,Military,Divine,Ground Spawn Time,15s
+Tank Carrier Hangar,Military,Divine,Carrier Spawn Time,300s
+Tank Carrier Hangar,Military,Divine,Skip Cooldown,100 Gems
+Tank Carrier Hangar,Military,Divine,Size,21x21
+Tank Carrier Hangar,Military,Divine,Strength,"25,000"
+Titan Replicator,Military,Divine,Cost,Chaos Chest Only
+Titan Replicator,Military,Divine,Build Time,48h
+Titan Replicator,Military,Divine,Military Slots,3
+Titan Replicator,Military,Divine,Units Per Spawn,3
+Titan Replicator,Military,Divine,Spawn Time,10s
+Titan Replicator,Military,Divine,Scale Multiplier,1.25x
+Titan Replicator,Military,Divine,Health Multiplier,+25%
+Titan Replicator,Military,Divine,Size,14x10
+Titan Replicator,Military,Divine,Strength,"25,000"
+Drone Carrier Hangar,Military,Divine,Cost,Chaos Chest Only
+Drone Carrier Hangar,Military,Divine,Build Time,48h
+Drone Carrier Hangar,Military,Divine,Max Amount,3
+Drone Carrier Hangar,Military,Divine,Carrier Spawn Time,300s
+Drone Carrier Hangar,Military,Divine,Skip Cooldown,100 Gems
+Drone Carrier Hangar,Military,Divine,Size,22x15
+Drone Carrier Hangar,Military,Divine,Strength,"30,000"
+Drone Control Center,Military,Divine,Cost,Chaos Chest Only
+Drone Control Center,Military,Divine,Build Time,30h
+Drone Control Center,Military,Divine,Swarm Count,12
+Drone Control Center,Military,Divine,Damage Per Drone,500
+Drone Control Center,Military,Divine,Total Damage,"6,000"
+Drone Control Center,Military,Divine,Explosion Radius,35
+Drone Control Center,Military,Divine,Scatter Radius,45
+Drone Control Center,Military,Divine,Flight Time,3.2s
+Drone Control Center,Military,Divine,Cooldown,240s
+Drone Control Center,Military,Divine,Skip Cooldown,60 Gems
+Drone Control Center,Military,Divine,Max Amount,3
+Drone Control Center,Military,Divine,Size,14x14
+Drone Control Center,Military,Divine,Strength,"2,500"
+Drone Communication Center,Military,Divine,Cost,Battlepass Only
+Drone Communication Center,Military,Divine,Build Time,48h
+Drone Communication Center,Military,Divine,Reinforcements,8 Drones
+Drone Communication Center,Military,Divine,Cooldown,600s
+Drone Communication Center,Military,Divine,Skip Cooldown,100 Gems
+Drone Communication Center,Military,Divine,Max Amount,2
+Drone Communication Center,Military,Divine,Size,14x10
+Drone Communication Center,Military,Divine,Strength,"25,000"
+Aircraft Communication Center,Military,Divine,Cost,Battlepass Only
+Aircraft Communication Center,Military,Divine,Build Time,48h
+Aircraft Communication Center,Military,Divine,Targets,4 Highest HP Enemies
+Aircraft Communication Center,Military,Divine,Damage Per Strike,"10,000"
+Aircraft Communication Center,Military,Divine,Pass Damage,"5,000"
+Aircraft Communication Center,Military,Divine,Explosion Radius,45
+Aircraft Communication Center,Military,Divine,Cooldown,600s
+Aircraft Communication Center,Military,Divine,Skip Cooldown,200 Gems
+Aircraft Communication Center,Military,Divine,Max Amount,2
+Aircraft Communication Center,Military,Divine,Size,14x14
+Aircraft Communication Center,Military,Divine,Strength,"25,000"
+Military Cloner V2,Military,Divine,Cost,Elite Robot Boss Case Only
+Military Cloner V2,Military,Divine,Build Time,48h
+Military Cloner V2,Military,Divine,Military Slots,3
+Military Cloner V2,Military,Divine,Units Per Spawn,3
+Military Cloner V2,Military,Divine,Spawn Time,10s
+Military Cloner V2,Military,Divine,Size,14x10
+Military Cloner V2,Military,Divine,Strength,"1,000"
+EMP Cannon,Military,Divine,Cost,"1,500 Gems"
+EMP Cannon,Military,Divine,Build Time,30m
+EMP Cannon,Military,Divine,Max Amount,3
+EMP Cannon,Military,Divine,Damage,800
+EMP Cannon,Military,Divine,Debuff Duration,60–300s
+EMP Cannon,Military,Divine,Cooldown,180s
+EMP Cannon,Military,Divine,Skip Cooldown,50 Gems
+EMP Cannon,Military,Divine,Size,9x9
+EMP Cannon,Military,Divine,Strength,"1,200"
+Orbital Strike,Military,Divine,Cost,Classified Case Only
+Orbital Strike,Military,Divine,Build Time,24h
+Orbital Strike,Military,Divine,Max Amount,3
+Orbital Strike,Military,Divine,Damage,"2,500"
+Orbital Strike,Military,Divine,Cooldown,210s
+Orbital Strike,Military,Divine,Skip Cooldown,50 Gems
+Orbital Strike,Military,Divine,Size,22x16
+Orbital Strike,Military,Divine,Strength,"1,000"
+Titan Construction Yard,Military,Divine,Cost,"1,000 Gems"
+Titan Construction Yard,Military,Divine,Build Time,24h
+Titan Construction Yard,Military,Divine,Max Amount,3
+Titan Construction Yard,Military,Divine,Turret Build Time,180s
+Titan Construction Yard,Military,Divine,Max Active Turrets,1
+Titan Construction Yard,Military,Divine,Deploy Cooldown,300s
+Titan Construction Yard,Military,Divine,Deploy Skip,50 Gems
+Titan Construction Yard,Military,Divine,Turret Skip,75 Gems
+Titan Construction Yard,Military,Divine,Size,12x12
+Titan Construction Yard,Military,Divine,Strength,—
+War Machine Facility,Military,Titan,Cost,"$5,000,000,000,000"
+War Machine Facility,Military,Titan,Build Time,96h
+War Machine Facility,Military,Titan,Military Slots,2
+War Machine Facility,Military,Titan,Units Per Spawn,1
+War Machine Facility,Military,Titan,Spawn Time,10s
+War Machine Facility,Military,Titan,Size,18x11
+War Machine Facility,Military,Titan,Strength,"50,000"
+Anomaly Communication Center,Military,Titan,Cost,"$2,500,000,000"
+Anomaly Communication Center,Military,Titan,Build Time,48h
+Anomaly Communication Center,Military,Titan,Cooldown,600s
+Anomaly Communication Center,Military,Titan,Skip Cooldown,250 Gems
+Anomaly Communication Center,Military,Titan,Size,10x8
+Anomaly Communication Center,Military,Titan,Strength,"25,000"
+Teleport Center,Military,Titan,Cost,"1,500 Gems"
+Teleport Center,Military,Titan,Build Time,30m
+Teleport Center,Military,Titan,Max Amount,3
+Teleport Center,Military,Titan,Teleport Cooldown,180s
+Teleport Center,Military,Titan,Skip Cooldown,50 Gems
+Teleport Center,Military,Titan,Size,16x7.3
+Teleport Center,Military,Titan,Strength,—
+Armaggedon Mortar,Military,Titan,Cost,"$50,000,000,000"
+Armaggedon Mortar,Military,Titan,Build Time,48h
+Armaggedon Mortar,Military,Titan,Max Amount,3
+Armaggedon Mortar,Military,Titan,Fire Cooldown,135s
+Armaggedon Mortar,Military,Titan,Explosion Damage,"3,500"
+Armaggedon Mortar,Military,Titan,Explosion Radius,130
+Armaggedon Mortar,Military,Titan,Flight Time,4s
+Armaggedon Mortar,Military,Titan,Size,16x16
+Armaggedon Mortar,Military,Titan,Strength,"3,500"
+Armaggedon Mortar,Military,Titan,RAP,"800,000"
+Anomaly Titan Carrier Hangar,Military,Titan,Cost,"$50,000,000,000"
+Anomaly Titan Carrier Hangar,Military,Titan,Build Time,48h
+Anomaly Titan Carrier Hangar,Military,Titan,Military Slots,2
+Anomaly Titan Carrier Hangar,Military,Titan,Max Amount,3
+Anomaly Titan Carrier Hangar,Military,Titan,Units Per Spawn,1
+Anomaly Titan Carrier Hangar,Military,Titan,Ground Spawn Time,15s
+Anomaly Titan Carrier Hangar,Military,Titan,Carrier Spawn Time,300s
+Anomaly Titan Carrier Hangar,Military,Titan,Skip Cooldown,100 Gems
+Anomaly Titan Carrier Hangar,Military,Titan,Size,12x12
+Anomaly Titan Carrier Hangar,Military,Titan,Strength,"25,000"
+Anomaly Reinforcements Hub,Military,Titan,Cost,"$2,500,000,000"
+Anomaly Reinforcements Hub,Military,Titan,Build Time,48h
+Anomaly Reinforcements Hub,Military,Titan,Cooldown,600s
+Anomaly Reinforcements Hub,Military,Titan,Skip Cooldown,250 Gems
+Anomaly Reinforcements Hub,Military,Titan,Size,6x6
+Anomaly Reinforcements Hub,Military,Titan,Strength,"30,000"
+Plane Carrier Hangar,Military,Titan,Cost,"$3,000,000,000"
+Plane Carrier Hangar,Military,Titan,Build Time,48h
+Plane Carrier Hangar,Military,Titan,Max Amount,3
+Plane Carrier Hangar,Military,Titan,Spawn Time,300s
+Plane Carrier Hangar,Military,Titan,Skip Cooldown,100 R$
+Plane Carrier Hangar,Military,Titan,Shop Type,Military
+Plane Carrier Hangar,Military,Titan,Size,16x16
+Plane Carrier Hangar,Military,Titan,Strength,"35,000"
+Plane Carrier Hangar,Military,Titan,RAP,"800,000"
+Void Colossus Facility,Military,Titan,Cost,"$5,000,000"
+Void Colossus Facility,Military,Titan,Build Time,30h
+Void Colossus Facility,Military,Titan,Max Amount,3
+Void Colossus Facility,Military,Titan,Kills Per Titan,200
+Void Colossus Facility,Military,Titan,Titan Cooldown,600s
+Void Colossus Facility,Military,Titan,Skip Cooldown,100 Gems
+Void Colossus Facility,Military,Titan,Size,12x12
+Void Colossus Facility,Military,Titan,Strength,"25,000"
+Pumpkin Boss Facility,Military,Titan,Cost,Null Chest Only
+Pumpkin Boss Facility,Military,Titan,Build Time,48h
+Pumpkin Boss Facility,Military,Titan,Max Amount,3
+Pumpkin Boss Facility,Military,Titan,Titan Cooldown,600s
+Pumpkin Boss Facility,Military,Titan,Skip Cooldown,100 Gems
+Pumpkin Boss Facility,Military,Titan,Strength,"30,000"
+Fusion Tank Hangar,Military,Titan,Cost,"$100,000,000,000,000"
+Fusion Tank Hangar,Military,Titan,Build Time,"432,000s (5 days)"
+Fusion Tank Hangar,Military,Titan,Military Slots,2
+Fusion Tank Hangar,Military,Titan,Spawn Time,10s
+Fusion Tank Hangar,Military,Titan,Size,16 x 12 studs
+Fusion Tank Hangar,Military,Titan,Strength,"75,000"
+Apocalypse Mega Cannon Hangar,Military,Titan,Cost,"$10,000,000,000"
+Apocalypse Mega Cannon Hangar,Military,Titan,Build Time,"172,800s (2 days)"
+Apocalypse Mega Cannon Hangar,Military,Titan,Military Slots,TBD
+Apocalypse Mega Cannon Hangar,Military,Titan,Spawn Time,600s (10 min)
+Apocalypse Mega Cannon Hangar,Military,Titan,Max Amount,3
+Apocalypse Mega Cannon Hangar,Military,Titan,Size,TBD
+Apocalypse Mega Cannon Hangar,Military,Titan,Strength,"40,000"
+Apocalypse Reinforcements Center,Military,Titan,Cost,"$5,000,000,000"
+Apocalypse Reinforcements Center,Military,Titan,Build Time,"172,800s (2 days)"
+Apocalypse Reinforcements Center,Military,Titan,Fire Cooldown,600s (10 min)
+Apocalypse Reinforcements Center,Military,Titan,Max Amount,TBD
+Apocalypse Reinforcements Center,Military,Titan,Size,TBD
+Apocalypse Reinforcements Center,Military,Titan,Strength,"40,000"
+Apocalypse Construction Yard,Military,Titan,Cost,"$100,000,000"
+Apocalypse Construction Yard,Military,Titan,Build Time,"43,200s (12 hours)"
+Apocalypse Construction Yard,Military,Titan,Max Amount,3
+Apocalypse Construction Yard,Military,Titan,Wagon Spawn Interval,90s
+Apocalypse Construction Yard,Military,Titan,Size,TBD
+Apocalypse Construction Yard,Military,Titan,Strength,TBD
+Anomaly Garrison,Military,Titan,Cost,250 Anomaly Essence
+Anomaly Garrison,Military,Titan,Build Time,30m
+Anomaly Garrison,Military,Titan,Military Slots,2
+Anomaly Garrison,Military,Titan,Units Per Spawn,1
+Anomaly Garrison,Military,Titan,Spawn Time,10s
+Anomaly Garrison,Military,Titan,Size,8x8
+Anomaly Garrison,Military,Titan,Strength,"15,000"
+Anomaly Tank Hangar,Military,Titan,Cost,"1,500 Anomaly Essence"
+Anomaly Tank Hangar,Military,Titan,Build Time,1h
+Anomaly Tank Hangar,Military,Titan,Military Slots,2
+Anomaly Tank Hangar,Military,Titan,Units Per Spawn,1
+Anomaly Tank Hangar,Military,Titan,Spawn Time,10s
+Anomaly Tank Hangar,Military,Titan,Size,10x10
+Anomaly Tank Hangar,Military,Titan,Strength,"8,000"
+Anomaly Rocket Launcher,Military,Titan,Cost,"7,500 Anomaly Essence"
+Anomaly Rocket Launcher,Military,Titan,Build Time,3h
+Anomaly Rocket Launcher,Military,Titan,Military Slots,0
+Anomaly Rocket Launcher,Military,Titan,Explosion Damage,450–650
+Anomaly Rocket Launcher,Military,Titan,Explosion Radius,11
+Anomaly Rocket Launcher,Military,Titan,Impact Spread,1–22
+Anomaly Rocket Launcher,Military,Titan,Flight Time,10s
+Anomaly Rocket Launcher,Military,Titan,Fire Cooldown,90s
+Anomaly Rocket Launcher,Military,Titan,Rockets Fired,8
+Anomaly Rocket Launcher,Military,Titan,Size,12x12
+Anomaly Rocket Launcher,Military,Titan,Strength,"7,500"
+Elite Anomaly Hangar,Military,Titan,Cost,"20,000 Anomaly Essence"
+Elite Anomaly Hangar,Military,Titan,Build Time,12h
+Elite Anomaly Hangar,Military,Titan,Military Slots,2
+Elite Anomaly Hangar,Military,Titan,Units Per Spawn,1
+Elite Anomaly Hangar,Military,Titan,Spawn Time,10s
+Elite Anomaly Hangar,Military,Titan,Size,10x8
+Elite Anomaly Hangar,Military,Titan,Strength,"28,000"
+Anomaly Helipad,Military,Titan,Cost,"25,000 Anomaly Essence"
+Anomaly Helipad,Military,Titan,Build Time,24h
+Anomaly Helipad,Military,Titan,Military Slots,2
+Anomaly Helipad,Military,Titan,Units Per Spawn,1
+Anomaly Helipad,Military,Titan,Spawn Time,10s
+Anomaly Helipad,Military,Titan,Size,10x10
+Anomaly Helipad,Military,Titan,Strength,"32,000"
+Anomaly Orbital Cannon,Military,Titan,Cost,"175,000 Anomaly Essence"
+Anomaly Orbital Cannon,Military,Titan,Build Time,36h
+Anomaly Orbital Cannon,Military,Titan,Military Slots,0
+Anomaly Orbital Cannon,Military,Titan,Explosion Damage,"1,250"
+Anomaly Orbital Cannon,Military,Titan,Explosion Radius,50
+Anomaly Orbital Cannon,Military,Titan,Fire Cooldown,135s
+Anomaly Orbital Cannon,Military,Titan,Max Placed,3
+Anomaly Orbital Cannon,Military,Titan,Size,10x10
+Anomaly Orbital Cannon,Military,Titan,Strength,"3,500"
+Anomaly Mech Titan Factory,Military,Titan,Cost,"750,000 Anomaly Essence"
+Anomaly Mech Titan Factory,Military,Titan,Build Time,48h
+Anomaly Mech Titan Factory,Military,Titan,Military Slots,0
+Anomaly Mech Titan Factory,Military,Titan,Max Placed,3
+Anomaly Mech Titan Factory,Military,Titan,Spawn Cooldown,10m
+Anomaly Mech Titan Factory,Military,Titan,Skip Cooldown,100 Gems
+Anomaly Mech Titan Factory,Military,Titan,Size,14x10
+Anomaly Mech Titan Factory,Military,Titan,Strength,"18,000"
+Anomaly Rocket Hangar,Military,Titan,Cost,"250,000 Anomaly Essence"
+Anomaly Rocket Hangar,Military,Titan,Build Time,36h
+Anomaly Rocket Hangar,Military,Titan,Max Amount,5
+Anomaly Rocket Hangar,Military,Titan,Spawn Time,10s
+Anomaly Rocket Hangar,Military,Titan,Military Slots,2
+Anomaly Rocket Hangar,Military,Titan,Strength,"30,000"
+Super Tank Hangar,Military,Titan,Cost,"90,000 Anomaly Essence"
+Super Tank Hangar,Military,Titan,Build Time,24h
+Super Tank Hangar,Military,Titan,Max Amount,1
+Super Tank Hangar,Military,Titan,Spawn Time,10s
+Super Tank Hangar,Military,Titan,Military Slots,2
+Super Tank Hangar,Military,Titan,Strength,"26,000"
+Halloween Spider Base,Military,Titan,Cost,"2,500,000 Anomaly Essence"
+Halloween Spider Base,Military,Titan,Build Time,48h
+Halloween Spider Base,Military,Titan,Max Amount,3
+Halloween Spider Base,Military,Titan,Titan Cooldown,600s
+Halloween Spider Base,Military,Titan,Skip Cooldown,100 Gems
+Halloween Spider Base,Military,Titan,Strength,"20,000"
+Alien Communication Center,Military,Cosmic,Cost,Alien Case Chest Only
+Alien Communication Center,Military,Cosmic,Build Time,24h
+Alien Communication Center,Military,Cosmic,Max Amount,2
+Alien Communication Center,Military,Cosmic,Cooldown,600s
+Alien Communication Center,Military,Cosmic,Skip Cooldown,50 Gems
+Alien Communication Center,Military,Cosmic,Size,8.8x8.8
+Alien Communication Center,Military,Cosmic,Strength,"8,000"
+Alien Garrison,Military,Cosmic,Cost,100 Alien Cores
+Alien Garrison,Military,Cosmic,Build Time,3h
+Alien Garrison,Military,Cosmic,Military Slots,3
+Alien Garrison,Military,Cosmic,Units Per Spawn,1
+Alien Garrison,Military,Cosmic,Spawn Time,10s
+Alien Garrison,Military,Cosmic,Size,8x8
+Alien Garrison,Military,Cosmic,Strength,"1,500"
+Alien Hangar,Military,Cosmic,Cost,"1,000 Alien Cores"
+Alien Hangar,Military,Cosmic,Build Time,6h
+Alien Hangar,Military,Cosmic,Military Slots,2
+Alien Hangar,Military,Cosmic,Units Per Spawn,1
+Alien Hangar,Military,Cosmic,Spawn Time,10s
+Alien Hangar,Military,Cosmic,Size,12x14
+Alien Hangar,Military,Cosmic,Strength,"3,500"
+Alien Starport,Military,Cosmic,Cost,"4,000 Alien Cores"
+Alien Starport,Military,Cosmic,Build Time,12h
+Alien Starport,Military,Cosmic,Military Slots,2
+Alien Starport,Military,Cosmic,Units Per Spawn,1
+Alien Starport,Military,Cosmic,Spawn Time,10s
+Alien Starport,Military,Cosmic,Size,8x8
+Alien Starport,Military,Cosmic,Strength,"4,000"
+Alien Hive,Military,Cosmic,Cost,"75,000 Alien Cores"
+Alien Hive,Military,Cosmic,Build Time,30h
+Alien Hive,Military,Cosmic,Military Slots,1
+Alien Hive,Military,Cosmic,Units Per Spawn,1
+Alien Hive,Military,Cosmic,Spawn Time,600s
+Alien Hive,Military,Cosmic,Max Amount,2
+Alien Hive,Military,Cosmic,Skip Cooldown,100 Gems
+Alien Hive,Military,Cosmic,Size,18x18
+Alien Hive,Military,Cosmic,Strength,"10,000"
+Planet Destroyer,Military,Cosmic,Cost,"40,000 Alien Cores"
+Planet Destroyer,Military,Cosmic,Build Time,24h
+Planet Destroyer,Military,Cosmic,Damage,"1,750"
+Planet Destroyer,Military,Cosmic,Cooldown,180s
+Planet Destroyer,Military,Cosmic,Skip Cooldown,50 Gems
+Planet Destroyer,Military,Cosmic,Max Amount,3
+Planet Destroyer,Military,Cosmic,Size,24.8x19.8
+Planet Destroyer,Military,Cosmic,Strength,"1,400"
+Alien Construction Yard,Military,Cosmic,Cost,Alien Case Chest Only
+Alien Construction Yard,Military,Cosmic,Build Time,12h
+Alien Construction Yard,Military,Cosmic,Max Amount,3
+Alien Construction Yard,Military,Cosmic,Wagon Spawn Interval,90s
+Alien Construction Yard,Military,Cosmic,Launcher Build Time,120s
+Alien Construction Yard,Military,Cosmic,Max Active Launchers,1
+Alien Construction Yard,Military,Cosmic,Rockets Fired,9
+Alien Construction Yard,Military,Cosmic,Rocket Damage,600
+Alien Construction Yard,Military,Cosmic,Explosion Radius,18
+Alien Construction Yard,Military,Cosmic,Flight Time,6s
+Alien Construction Yard,Military,Cosmic,Rocket Fire Interval,30s
+Alien Construction Yard,Military,Cosmic,Deploy Cooldown,300s
+Alien Construction Yard,Military,Cosmic,Deploy Skip,75 Gems
+Alien Construction Yard,Military,Cosmic,Launcher Skip,75 Gems
+Alien Construction Yard,Military,Cosmic,Size,12x12
+Alien Construction Yard,Military,Cosmic,Strength,—
+Christmas Tank,Military,Winter,Snowflake Cost,750
+Christmas Tank,Military,Winter,Build Time,Instant
+Winter Garrison,Military,Winter,Snowflake Cost,250
+Winter Garrison,Military,Winter,Cost,"250,000"
+Winter Garrison,Military,Winter,Build Time,5m
+Winter Garrison,Military,Winter,Produces,Winter Soldier
+Winter Garrison,Military,Winter,Spawn Interval,10s
+Winter Garrison,Military,Winter,Military Slots,2
+Winter Scooter Hangar,Military,Winter,Snowflake Cost,750
+Winter Scooter Hangar,Military,Winter,Cost,"500,000"
+Winter Scooter Hangar,Military,Winter,Build Time,15m
+Winter Scooter Hangar,Military,Winter,Produces,Snowscooter Quad
+Winter Scooter Hangar,Military,Winter,Spawn Interval,10s
+Winter Scooter Hangar,Military,Winter,Military Slots,2
+Winter Artillery Depot,Military,Winter,Snowflake Cost,"1,500"
+Winter Artillery Depot,Military,Winter,Cost,"750,000"
+Winter Artillery Depot,Military,Winter,Build Time,30m
+Winter Artillery Depot,Military,Winter,Produces,Artillery Cannon
+Winter Artillery Depot,Military,Winter,Spawn Interval,10s
+Winter Artillery Depot,Military,Winter,Military Slots,2
+Winter Small Hangar,Military,Winter,Snowflake Cost,"2,500"
+Winter Small Hangar,Military,Winter,Cost,"500,000"
+Winter Small Hangar,Military,Winter,Build Time,1h
+Winter Small Hangar,Military,Winter,Produces,Winter Light Tank
+Winter Small Hangar,Military,Winter,Spawn Interval,10s
+Winter Small Hangar,Military,Winter,Military Slots,2
+Winter Jet Hangar,Military,Winter,Snowflake Cost,"7,500"
+Winter Jet Hangar,Military,Winter,Cost,"1,000,000"
+Winter Jet Hangar,Military,Winter,Build Time,3h
+Winter Jet Hangar,Military,Winter,Produces,Winter Jet
+Winter Jet Hangar,Military,Winter,Spawn Interval,10s
+Winter Jet Hangar,Military,Winter,Military Slots,2
+Winter Jet Hangar,Military,Winter,Max Per Base,5
+Winter Heavy Hangar,Military,Winter,Snowflake Cost,"12,500"
+Winter Heavy Hangar,Military,Winter,Cost,"1,000,000"
+Winter Heavy Hangar,Military,Winter,Build Time,6h
+Winter Heavy Hangar,Military,Winter,Produces,Winter Tank
+Winter Heavy Hangar,Military,Winter,Spawn Interval,10s
+Winter Heavy Hangar,Military,Winter,Military Slots,2
+Winter Heavy Airfield,Military,Winter,Snowflake Cost,"25,000"
+Winter Heavy Airfield,Military,Winter,Cost,"350,000"
+Winter Heavy Airfield,Military,Winter,Build Time,9h
+Winter Heavy Airfield,Military,Winter,Produces,Winter B2
+Winter Heavy Airfield,Military,Winter,Spawn Interval,10s
+Winter Heavy Airfield,Military,Winter,Military Slots,2
+Winter Heavy Helipad,Military,Winter,Snowflake Cost,"35,000"
+Winter Heavy Helipad,Military,Winter,Cost,"1,000,000"
+Winter Heavy Helipad,Military,Winter,Build Time,12h
+Winter Heavy Helipad,Military,Winter,Produces,Osprey
+Winter Heavy Helipad,Military,Winter,Spawn Interval,10s
+Winter Heavy Helipad,Military,Winter,Military Slots,2
+Winter Heavy Helipad,Military,Winter,Max Per Base,3
+Arctic Rocket Base,Military,Winter,Snowflake Cost,"75,000"
+Arctic Rocket Base,Military,Winter,Cost,"1,000,000"
+Arctic Rocket Base,Military,Winter,Build Time,1d
+Arctic Rocket Base,Military,Winter,Produces,Winter Rocket Car
+Arctic Rocket Base,Military,Winter,Spawn Interval,10s
+Arctic Rocket Base,Military,Winter,Military Slots,2
+Arctic Rocket Base,Military,Winter,Max Per Base,3
+Arctic Mech Factory,Military,Winter,Snowflake Cost,"350,000"
+Arctic Mech Factory,Military,Winter,Cost,"1,000,000"
+Arctic Mech Factory,Military,Winter,Build Time,1d 12h
+Arctic Mech Factory,Military,Winter,Produces,Arctic Sentinel Mech
+Arctic Mech Factory,Military,Winter,Spawn Interval,10s
+Arctic Mech Factory,Military,Winter,Military Slots,2
+Arctic Mech Factory,Military,Winter,Max Per Base,5
+Arctic Carrier Hangar,Military,Winter,Snowflake Cost,"1,500,000"
+Arctic Carrier Hangar,Military,Winter,Cost,"1,000,000"
+Arctic Carrier Hangar,Military,Winter,Build Time,2d
+Arctic Carrier Hangar,Military,Winter,Produces,Arctic Carrier
+Arctic Carrier Hangar,Military,Winter,Spawn Interval,5m
+Arctic Carrier Hangar,Military,Winter,Military Slots,2
+Arctic Carrier Hangar,Military,Winter,Max Per Base,3
+Polar Spider Base,Military,Winter,Snowflake Cost,"5,000,000"
+Polar Spider Base,Military,Winter,Cost,"5,000,000"
+Polar Spider Base,Military,Winter,Build Time,3d
+Polar Spider Base,Military,Winter,Produces,Polar Spider Mech
+Polar Spider Base,Military,Winter,Spawn Interval,10m
+Polar Spider Base,Military,Winter,Military Slots,2
+Polar Spider Base,Military,Winter,Max Per Base,3
+Polar Spider Base,Military,Winter,Skip Cooldown,100 Gems
+Siege Titan Cannon,Military,Winter,Cost,"1,000,000"
+Siege Titan Cannon,Military,Winter,Build Time,2d
+Siege Titan Cannon,Military,Winter,Produces,Winter Mega Cannon
+Siege Titan Cannon,Military,Winter,Spawn Interval,10m
+Siege Titan Cannon,Military,Winter,Military Slots,2
+Siege Titan Cannon,Military,Winter,Max Per Base,3
+Siege Titan Cannon,Military,Winter,Skip Cooldown,200 Gems
+Nuclear Mech Yard,Military,Winter,Cost,"5,000,000"
+Nuclear Mech Yard,Military,Winter,Build Time,2d
+Nuclear Mech Yard,Military,Winter,Produces,Nuclear Fallout Mech
+Nuclear Mech Yard,Military,Winter,Spawn Interval,10m
+Nuclear Mech Yard,Military,Winter,Military Slots,2
+Nuclear Mech Yard,Military,Winter,Max Per Base,3
+Nuclear Mech Yard,Military,Winter,Skip Cooldown,100 Gems
+Grass,Special,Common,Cost,$200
+Grass,Special,Common,Build Time,Instant
+Grass,Special,Common,Obtainable,🛒 Shop
+Grass,Special,Common,Chance,100%
+Grass,Special,Common,Max,20
+Grass,Special,Common,Resell,$20
+Grass,Special,Common,Type,Cosmetic
+Road,Special,Common,Cost,$300
+Road,Special,Common,Build Time,Instant
+Road,Special,Common,Obtainable,🛒 Shop
+Road,Special,Common,Chance,100%
+Road,Special,Common,Max,20
+Road,Special,Common,Resell,$30
+Road,Special,Common,Type,Path
+Rocks,Special,Common,Cost,$400
+Rocks,Special,Common,Build Time,Instant
+Rocks,Special,Common,Obtainable,🛒 Shop
+Rocks,Special,Common,Chance,100%
+Rocks,Special,Common,Max,20
+Rocks,Special,Common,Resell,$40
+Rocks,Special,Common,Type,Cosmetic
+Striped Road,Special,Common,Cost,$500
+Striped Road,Special,Common,Build Time,Instant
+Striped Road,Special,Common,Obtainable,🛒 Shop
+Striped Road,Special,Common,Chance,100%
+Striped Road,Special,Common,Max,20
+Striped Road,Special,Common,Resell,$50
+Striped Road,Special,Common,Type,Path
+Sidewalk,Special,Common,Cost,$600
+Sidewalk,Special,Common,Build Time,Instant
+Sidewalk,Special,Common,Obtainable,🛒 Shop
+Sidewalk,Special,Common,Chance,100%
+Sidewalk,Special,Common,Max,20
+Sidewalk,Special,Common,Resell,$60
+Sidewalk,Special,Common,Type,Path
+Road Curve,Special,Common,Cost,$750
+Road Curve,Special,Common,Build Time,Instant
+Road Curve,Special,Common,Obtainable,🛒 Shop
+Road Curve,Special,Common,Chance,100%
+Road Curve,Special,Common,Max,20
+Road Curve,Special,Common,Resell,$75
+Road Curve,Special,Common,Type,Path
+Water,Special,Common,Cost,$900
+Water,Special,Common,Build Time,Instant
+Water,Special,Common,Obtainable,🛒 Shop
+Water,Special,Common,Chance,100%
+Water,Special,Common,Max,20
+Water,Special,Common,Resell,$90
+Water,Special,Common,Type,Cosmetic
+Street Lamp,Special,Uncommon,Cost,"$1,000"
+Street Lamp,Special,Uncommon,Build Time,Instant
+Street Lamp,Special,Uncommon,Obtainable,🛒 Shop
+Street Lamp,Special,Uncommon,Chance,75%
+Street Lamp,Special,Uncommon,Max,4
+Street Lamp,Special,Uncommon,Resell,$100
+Street Lamp,Special,Uncommon,Type,Lighting
+Pine Tree,Special,Uncommon,Cost,"$1,300"
+Pine Tree,Special,Uncommon,Build Time,Instant
+Pine Tree,Special,Uncommon,Obtainable,🛒 Shop
+Pine Tree,Special,Uncommon,Chance,100%
+Pine Tree,Special,Uncommon,Max,15
+Pine Tree,Special,Uncommon,Resell,$130
+Pine Tree,Special,Uncommon,Type,Nature
+Lamp,Special,Uncommon,Cost,"$1,700"
+Lamp,Special,Uncommon,Build Time,Instant
+Lamp,Special,Uncommon,Obtainable,🛒 Shop
+Lamp,Special,Uncommon,Chance,75%
+Lamp,Special,Uncommon,Max,4
+Lamp,Special,Uncommon,Resell,$170
+Lamp,Special,Uncommon,Type,Lighting
+Wall,Special,Uncommon,Cost,"$2,000"
+Wall,Special,Uncommon,Build Time,Instant
+Wall,Special,Uncommon,Obtainable,🛒 Shop
+Wall,Special,Uncommon,Chance,100%
+Wall,Special,Uncommon,Max,10
+Wall,Special,Uncommon,Resell,$200
+Wall,Special,Uncommon,Type,Wall
+Tree,Special,Uncommon,Cost,"$2,500"
+Tree,Special,Uncommon,Build Time,Instant
+Tree,Special,Uncommon,Obtainable,🛒 Shop
+Tree,Special,Uncommon,Chance,100%
+Tree,Special,Uncommon,Max,15
+Tree,Special,Uncommon,Resell,$250
+Tree,Special,Uncommon,Type,Nature
+Workshop,Special,Rare,Cost,"$10,000"
+Workshop,Special,Rare,Build Time,15s
+Workshop,Special,Rare,Obtainable,🛒 Shop
+Workshop,Special,Rare,Chance,50%
+Workshop,Special,Rare,Max,1
+Workshop,Special,Rare,Resell,"$1,000"
+Workshop,Special,Rare,Civilian Slots,1
+Workshop,Special,Rare,Effect,+1 Builder
+Storage Center,Special,Rare,Cost,"$50,000"
+Storage Center,Special,Rare,Build Time,3m
+Storage Center,Special,Rare,Obtainable,🛒 Shop
+Storage Center,Special,Rare,Chance,50%
+Storage Center,Special,Rare,Max,1
+Storage Center,Special,Rare,Resell,"$5,000"
+Storage Center,Special,Rare,Radius,10
+Storage Center,Special,Rare,Storage Limit,"5,000"
+Storage Center,Special,Rare,Effect,Auto-collects nearby production
+Car,Special,Rare,Cost,"$3,000"
+Car,Special,Rare,Build Time,Instant
+Car,Special,Rare,Obtainable,🛒 Shop
+Car,Special,Rare,Chance,100%
+Car,Special,Rare,Max,No limit
+Car,Special,Rare,Resell,$300
+Car,Special,Rare,Type,Road
+Flowers,Special,Rare,Cost,"$4,000"
+Flowers,Special,Rare,Build Time,Instant
+Flowers,Special,Rare,Obtainable,🛒 Shop
+Flowers,Special,Rare,Chance,50%
+Flowers,Special,Rare,Max,No limit
+Flowers,Special,Rare,Resell,$400
+Flowers,Special,Rare,Type,Nature
+Empty Parking,Special,Rare,Cost,"$5,000"
+Empty Parking,Special,Rare,Build Time,Instant
+Empty Parking,Special,Rare,Obtainable,🛒 Shop
+Empty Parking,Special,Rare,Chance,100%
+Empty Parking,Special,Rare,Max,No limit
+Empty Parking,Special,Rare,Resell,$500
+Empty Parking,Special,Rare,Type,Road
+Full Parking,Special,Rare,Cost,"$5,000"
+Full Parking,Special,Rare,Build Time,Instant
+Full Parking,Special,Rare,Obtainable,🛒 Shop
+Full Parking,Special,Rare,Chance,100%
+Full Parking,Special,Rare,Max,No limit
+Full Parking,Special,Rare,Resell,$500
+Full Parking,Special,Rare,Type,Road
+Bench,Special,Rare,Cost,"$6,000"
+Bench,Special,Rare,Build Time,Instant
+Bench,Special,Rare,Obtainable,🛒 Shop
+Bench,Special,Rare,Chance,50%
+Bench,Special,Rare,Max,No limit
+Bench,Special,Rare,Resell,$600
+Bench,Special,Rare,Type,Sitting
+Traffic Lights,Special,Rare,Cost,"$7,500"
+Traffic Lights,Special,Rare,Build Time,Instant
+Traffic Lights,Special,Rare,Obtainable,🛒 Shop
+Traffic Lights,Special,Rare,Chance,100%
+Traffic Lights,Special,Rare,Max,No limit
+Traffic Lights,Special,Rare,Resell,$750
+Traffic Lights,Special,Rare,Type,Lights
+Soldier Statue,Special,Epic,Cost,"$100,000"
+Soldier Statue,Special,Epic,Build Time,8m
+Soldier Statue,Special,Epic,Obtainable,🛒 Shop
+Soldier Statue,Special,Epic,Chance,50%
+Soldier Statue,Special,Epic,Max,1
+Soldier Statue,Special,Epic,Resell,"$10,000"
+Soldier Statue,Special,Epic,Radius,15
+Soldier Statue,Special,Epic,Effect,+20% Military Unit Damage
+Worker Statue,Special,Epic,Cost,"$100,000"
+Worker Statue,Special,Epic,Build Time,8m
+Worker Statue,Special,Epic,Obtainable,🛒 Shop
+Worker Statue,Special,Epic,Chance,50%
+Worker Statue,Special,Epic,Max,1
+Worker Statue,Special,Epic,Resell,"$10,000"
+Worker Statue,Special,Epic,Radius,10
+Worker Statue,Special,Epic,Effect,+10% Worker Speed
+Worker Statue V2,Special,Epic,Cost,KOTH Rewards Only
+Worker Statue V2,Special,Epic,Build Time,8m
+Worker Statue V2,Special,Epic,Obtainable,📦 KOTH Rewards
+Worker Statue V2,Special,Epic,Chance,5%
+Worker Statue V2,Special,Epic,Max,—
+Worker Statue V2,Special,Epic,Resell,"$10,000"
+Worker Statue V2,Special,Epic,Radius,20
+Worker Statue V2,Special,Epic,Effect,+20% Worker Speed
+Tank Statue,Special,Epic,Cost,"$50,000,000"
+Tank Statue,Special,Epic,Build Time,"1,800s (30m)"
+Tank Statue,Special,Epic,Radius,15
+Tank Statue,Special,Epic,Vehicle HP Boost,+10%
+Helicopter Statue,Special,Epic,Cost,"$50,000,000"
+Helicopter Statue,Special,Epic,Build Time,"1,800s (30m)"
+Helicopter Statue,Special,Epic,Radius,15
+Helicopter Statue,Special,Epic,Helicopter HP Boost,+10%
+Fountain,Special,Epic,Cost,"$10,000"
+Fountain,Special,Epic,Build Time,Instant
+Fountain,Special,Epic,Obtainable,🛒 Shop
+Fountain,Special,Epic,Chance,25%
+Fountain,Special,Epic,Max,No limit
+Fountain,Special,Epic,Resell,"$1,000"
+Fountain,Special,Epic,Type,Liquids
+Cross Intersection,Special,Epic,Cost,"$15,000"
+Cross Intersection,Special,Epic,Build Time,Instant
+Cross Intersection,Special,Epic,Obtainable,🛒 Shop
+Cross Intersection,Special,Epic,Chance,70%
+Cross Intersection,Special,Epic,Max,No limit
+Cross Intersection,Special,Epic,Resell,"$1,500"
+Cross Intersection,Special,Epic,Type,Road
+T-Intersection,Special,Epic,Cost,"$17,500"
+T-Intersection,Special,Epic,Build Time,Instant
+T-Intersection,Special,Epic,Obtainable,🛒 Shop
+T-Intersection,Special,Epic,Chance,70%
+T-Intersection,Special,Epic,Max,No limit
+T-Intersection,Special,Epic,Resell,"$1,750"
+T-Intersection,Special,Epic,Type,Road
+Statue,Special,Legendary,Cost,"$20,000"
+Statue,Special,Legendary,Build Time,Instant
+Statue,Special,Legendary,Worker Speed Boost,+30%
+Statue,Special,Legendary,Attack Boost,+20%
+Clans Hub,Special,Legendary,Cost,"$250,000"
+Clans Hub,Special,Legendary,Build Time,1h
+Clans Hub,Special,Legendary,Obtainable,🛒 Shop
+Clans Hub,Special,Legendary,Chance,100%
+Clans Hub,Special,Legendary,Max,1
+Clans Hub,Special,Legendary,Resell,"$25,000"
+General Residence,Special,Legendary,Cost,"$1,000,000"
+General Residence,Special,Legendary,Build Time,30m
+General Residence,Special,Legendary,Obtainable,🛒 Shop
+General Residence,Special,Legendary,Chance,100%
+General Residence,Special,Legendary,Max,1
+General Residence,Special,Legendary,Resell,"$100,000"
+Shopping Center,Special,Legendary,Cost,"$5,000,000"
+Shopping Center,Special,Legendary,Build Time,30m
+Shopping Center,Special,Legendary,Obtainable,🛒 Shop
+Shopping Center,Special,Legendary,Chance,100%
+Shopping Center,Special,Legendary,Max,1
+Shopping Center,Special,Legendary,Resell,"$500,000"
+Manager Statue,Special,Legendary,Cost,"$25,000,000"
+Manager Statue,Special,Legendary,Build Time,"3,600s (1h)"
+Manager Statue,Special,Legendary,Radius,15
+Manager Statue,Special,Legendary,Worker Speed Boost,+25%
+Minigun Statue,Special,Legendary,Cost,"$250,000"
+Minigun Statue,Special,Legendary,Build Time,480s (8m)
+Minigun Statue,Special,Legendary,Radius,15
+Minigun Statue,Special,Legendary,Damage & HP Boost,+35% / +35%
+Roundabout,Special,Legendary,Cost,"$25,000"
+Roundabout,Special,Legendary,Build Time,Instant
+Roundabout,Special,Legendary,Obtainable,🛒 Shop
+Roundabout,Special,Legendary,Chance,50%
+Roundabout,Special,Legendary,Max,No limit
+Roundabout,Special,Legendary,Resell,"$2,500"
+Roundabout,Special,Legendary,Type,Road
+Builder Control,Special,Mythic,Cost,"$25,000,000"
+Builder Control,Special,Mythic,Build Time,24h
+Builder Control,Special,Mythic,Obtainable,🛒 Shop
+Builder Control,Special,Mythic,Chance,100%
+Builder Control,Special,Mythic,Max,1
+Builder Control,Special,Mythic,Resell,"$2,500,000"
+Command Center,Special,Mythic,Cost,"$10,000,000"
+Command Center,Special,Mythic,Build Time,24h
+Command Center,Special,Mythic,Obtainable,🛒 Shop
+Command Center,Special,Mythic,Chance,100%
+Command Center,Special,Mythic,Max,1
+Command Center,Special,Mythic,Resell,"$1,000,000"
+Drone Research Station,Special,Secret,Cost,"$500,000,000"
+Drone Research Station,Special,Secret,Build Time,12h
+Drone Research Station,Special,Secret,Radius,25
+Drone Research Station,Special,Secret,Scan Interval,60s
+Drone Hub,Special,Mythic,Cost,Battlepass Only
+Drone Hub,Special,Mythic,Build Time,6h
+Drone Hub,Special,Mythic,Obtainable,🎟️ Battlepass
+Drone Hub,Special,Mythic,Max,—
+Drone Hub,Special,Mythic,Resell,—
+Drone Hub,Special,Mythic,Ticket Capacity,50
+Drone Hub,Special,Mythic,Ticket Interval,60s
+Drone Hub,Special,Mythic,Resource Capacity,"5,000"
+Drone Hub,Special,Mythic,Resource Interval,60s
+Drone Hub,Special,Mythic,Resource Percent,10%
+Colossus Workshop,Special,Secret,Cost,Void Crate Only
+Colossus Workshop,Special,Secret,Build Time,4h
+Colossus Workshop,Special,Secret,Civilian Slots,1
+Colossus Workshop,Special,Secret,Build Speed,6x
+Anomaly Laboratory,Special,Titan,Cost,"$1,000,000"
+Anomaly Laboratory,Special,Titan,Build Time,12h
+Anomaly Laboratory,Special,Titan,Radius,25
+Anomaly Laboratory,Special,Titan,Scan Interval,60s
+Anomaly Laboratory,Special,Titan,Supercharge Chance,+25%
+Titan Workshop,Special,Divine,Cost,Titan Crate Only
+Titan Workshop,Special,Divine,Build Time,4h
+Titan Workshop,Special,Divine,Civilian Slots,1
+Titan Workshop,Special,Divine,Build Speed,4x
+Anomaly Builder Workshop,Special,Divine,Cost,Null Chest Only
+Anomaly Builder Workshop,Special,Divine,Build Time,48h
+Anomaly Builder Workshop,Special,Divine,Civilian Slots,1
+Anomaly Builder Workshop,Special,Divine,Build Speed,7x
+UFO Research Lab,Special,Cosmic,Cost,"$15,000,000"
+UFO Research Lab,Special,Cosmic,Build Time,12h
+UFO Research Lab,Special,Cosmic,Radius,25
+UFO Research Lab,Special,Cosmic,Scan Interval,60s
+Halloween Statue,Special,Event,Cost,Pumpkin Hunt Reward
+Halloween Statue,Special,Event,Build Time,"7,200s (2h)"
+Halloween Statue,Special,Event,Radius,20
+Halloween Statue,Special,Event,Mutation Chance,+25%
+Silver Halloween Statue,Special,Event,Cost,Pumpkin Hunt Reward
+Silver Halloween Statue,Special,Event,Build Time,"14,400s (4h)"
+Silver Halloween Statue,Special,Event,Radius,20
+Silver Halloween Statue,Special,Event,Mutation Chance,+100%
+Golden Halloween Statue,Special,Event,Cost,Pumpkin Hunt Reward
+Golden Halloween Statue,Special,Event,Build Time,"28,800s (8h)"
+Golden Halloween Statue,Special,Event,Radius,20
+Golden Halloween Statue,Special,Event,Mutation Chance,+200%
+Silver Pumpkin Boss Statue,Special,Event,Cost,Event Reward
+Silver Pumpkin Boss Statue,Special,Event,Build Time,"14,400s (4h)"
+Silver Pumpkin Boss Statue,Special,Event,Radius,14
+Silver Pumpkin Boss Statue,Special,Event,Damage & HP Boost,+20% / +20%
+Golden Pumpkin Boss Statue,Special,Event,Cost,Event Reward
+Golden Pumpkin Boss Statue,Special,Event,Build Time,"28,800s (8h)"
+Golden Pumpkin Boss Statue,Special,Event,Radius,14
+Golden Pumpkin Boss Statue,Special,Event,Damage & HP Boost,+40% / +40%
+Alien Statue,Special,Event,Cost,250 Alien Cores
+Alien Statue,Special,Event,Build Time,"7,200s (2h)"
+Alien Statue,Special,Event,Radius,40
+Alien Statue,Special,Event,Mutation Chance,+50%
+Fireworks Barrel,BlackMarket,Rare,Cost,10 Gems
+Fireworks Barrel,BlackMarket,Rare,Build Time,Instant
+Fireworks Barrel,BlackMarket,Rare,Resell,"$30,000"
+Fireworks Barrel,BlackMarket,Rare,Effect,Fireworks
+Fireworks Barrel,BlackMarket,Rare,Obtainable,🕶️ Black Market
+Flag Pole,BlackMarket,Rare,Cost,25 Gems
+Flag Pole,BlackMarket,Rare,Build Time,Instant
+Flag Pole,BlackMarket,Rare,Resell,"$20,000"
+Flag Pole,BlackMarket,Rare,Effect,Displays Flag
+Flag Pole,BlackMarket,Rare,Obtainable,🕶️ Black Market
+Gem Mine,BlackMarket,Epic,Base Cost,220 Gems
+Gem Mine,BlackMarket,Epic,Build Time,8m
+Gem Mine,BlackMarket,Epic,Resell,"$10,000,000"
+Gem Mine,BlackMarket,Epic,Output,Gems
+Gem Mine,BlackMarket,Epic,Production,+4 / 30m
+Gem Mine,BlackMarket,Epic,Capacity,20
+Gem Mine,BlackMarket,Epic,Civilian Slots,4
+Gem Mine,BlackMarket,Epic,Price Limit,"5,000 Gems"
+Gem Mine,BlackMarket,Epic,Obtainable,🕶️ Black Market
+Big Magnet,BlackMarket,Epic,Cost,75 Gems
+Big Magnet,BlackMarket,Epic,Build Time,3h
+Big Magnet,BlackMarket,Epic,Resell,"$50,000"
+Big Magnet,BlackMarket,Epic,Radius,25
+Big Magnet,BlackMarket,Epic,Storage Limit,"10,000"
+Big Magnet,BlackMarket,Epic,Effect,2x Storage Capacity
+Big Magnet,BlackMarket,Epic,Obtainable,🕶️ Black Market
+Reflector,BlackMarket,Epic,Cost,35 Gems
+Reflector,BlackMarket,Epic,Build Time,Instant
+Reflector,BlackMarket,Epic,Resell,"$10,000"
+Reflector,BlackMarket,Epic,Effect,Searchlight
+Reflector,BlackMarket,Epic,Obtainable,🕶️ Black Market
+Billboard,BlackMarket,Epic,Cost,40 Gems
+Billboard,BlackMarket,Epic,Build Time,Instant
+Billboard,BlackMarket,Epic,Resell,"$10,000"
+Billboard,BlackMarket,Epic,Effect,Random Image
+Billboard,BlackMarket,Epic,Obtainable,🕶️ Black Market
+Ferris Wheel,BlackMarket,Epic,Cost,50 Gems
+Ferris Wheel,BlackMarket,Epic,Build Time,Instant
+Ferris Wheel,BlackMarket,Epic,Resell,"$30,000"
+Ferris Wheel,BlackMarket,Epic,Effect,Animated Decoration
+Ferris Wheel,BlackMarket,Epic,Obtainable,🕶️ Black Market
+Research Booster,BlackMarket,Legendary,Cost,125 Gems
+Research Booster,BlackMarket,Legendary,Build Time,6h
+Research Booster,BlackMarket,Legendary,Resell,"$10,000,000"
+Research Booster,BlackMarket,Legendary,Civilian Slots,4
+Research Booster,BlackMarket,Legendary,Boost,+4% per civilian
+Research Booster,BlackMarket,Legendary,Max Boost,36%
+Research Booster,BlackMarket,Legendary,Obtainable,🕶️ Black Market
+Transport Pad,BlackMarket,Legendary,Cost,180 Gems
+Transport Pad,BlackMarket,Legendary,Build Time,1h
+Transport Pad,BlackMarket,Legendary,Resell,"$1,000,000"
+Transport Pad,BlackMarket,Legendary,Transport Rate,24 Resources
+Transport Pad,BlackMarket,Legendary,Gem Chance,1% (Base)
+Transport Pad,BlackMarket,Legendary,Lucky Trader,1.25%
+Transport Pad,BlackMarket,Legendary,Cargo Fortune,1.75%
+Transport Pad,BlackMarket,Legendary,Requires,Alliance
+Transport Pad,BlackMarket,Legendary,Obtainable,🕶️ Black Market
+Player Statue,BlackMarket,Legendary,Cost,100 Gems
+Player Statue,BlackMarket,Legendary,Build Time,Instant
+Player Statue,BlackMarket,Legendary,Resell,N/A
+Player Statue,BlackMarket,Legendary,Effect,Custom Player Statue
+Player Statue,BlackMarket,Legendary,Obtainable,🕶️ Black Market
+Logistics Center,BlackMarket,Mythic,Cost,300 Gems
+Logistics Center,BlackMarket,Mythic,Build Time,12h
+Logistics Center,BlackMarket,Mythic,Resell,"$200,000"
+Logistics Center,BlackMarket,Mythic,Radius,30
+Logistics Center,BlackMarket,Mythic,Storage Limit,"20,000"
+Logistics Center,BlackMarket,Mythic,Effect,4x Storage Capacity
+Logistics Center,BlackMarket,Mythic,Obtainable,🕶️ Black Market
+Construction Yard,BlackMarket,Mythic,1st Cost,300 Gems
+Construction Yard,BlackMarket,Mythic,Build Time,12h
+Construction Yard,BlackMarket,Mythic,2nd Cost,"1,000 Gems"
+Construction Yard,BlackMarket,Mythic,3rd Cost,"2,500 Gems"
+Construction Yard,BlackMarket,Mythic,Resell,"$5,000,000"
+Construction Yard,BlackMarket,Mythic,Effect,Territory Defense
+Construction Yard,BlackMarket,Mythic,Obtainable,🕶️ Black Market
+Upgraded Workshop,BlackMarket,Secret,1st Cost,500 Gems
+Upgraded Workshop,BlackMarket,Secret,Build Time,4h
+Upgraded Workshop,BlackMarket,Secret,2nd Cost,"1,000 Gems"
+Upgraded Workshop,BlackMarket,Secret,3rd Cost,"2,500 Gems"
+Upgraded Workshop,BlackMarket,Secret,4th Cost,"4,000 Gems"
+Upgraded Workshop,BlackMarket,Secret,5th Cost,"5,000 Gems"
+Upgraded Workshop,BlackMarket,Secret,6th Cost,"10,000 Gems"
+Upgraded Workshop,BlackMarket,Secret,Resell,—
+Upgraded Workshop,BlackMarket,Secret,Civilian Slots,1
+Upgraded Workshop,BlackMarket,Secret,Builder Speed,2x Normal
+Upgraded Workshop,BlackMarket,Secret,Obtainable,🕶️ Black Market

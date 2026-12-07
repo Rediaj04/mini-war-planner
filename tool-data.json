@@ -1,0 +1,1213 @@
+{
+  "stats": [
+    {
+      "unit": "%",
+      "key": "income",
+      "label": "Income"
+    },
+    {
+      "unit": "",
+      "key": "civilians",
+      "label": "Civilians"
+    },
+    {
+      "unit": "%",
+      "key": "productionTime",
+      "label": "Production Speed"
+    },
+    {
+      "unit": "%",
+      "key": "troopHealth",
+      "label": "Troop Health"
+    },
+    {
+      "unit": "%",
+      "key": "troopDamage",
+      "label": "Troop Damage"
+    },
+    {
+      "unit": "%",
+      "key": "troopRange",
+      "label": "Troop Range"
+    },
+    {
+      "unit": "%",
+      "key": "vehicleHealth",
+      "label": "Vehicle Health"
+    },
+    {
+      "unit": "%",
+      "key": "vehicleDamage",
+      "label": "Vehicle Damage"
+    },
+    {
+      "unit": "%",
+      "key": "vehicleRange",
+      "label": "Vehicle Range"
+    },
+    {
+      "unit": "%",
+      "key": "vehicleSpeed",
+      "label": "Vehicle Speed"
+    },
+    {
+      "unit": "%",
+      "key": "airHealth",
+      "label": "Air Unit Health"
+    },
+    {
+      "unit": "%",
+      "key": "airDamage",
+      "label": "Air Unit Damage"
+    },
+    {
+      "unit": "%",
+      "key": "airSpeed",
+      "label": "Air Unit Speed"
+    },
+    {
+      "unit": "%",
+      "key": "allHealth",
+      "label": "All Health"
+    },
+    {
+      "unit": "%",
+      "key": "allDamage",
+      "label": "All Damage"
+    },
+    {
+      "unit": "%",
+      "key": "allSpeed",
+      "label": "All Speed"
+    },
+    {
+      "unit": "%",
+      "key": "lifesteal",
+      "label": "Lifesteal"
+    },
+    {
+      "unit": "%",
+      "key": "healBoost",
+      "label": "Med Heli Heal"
+    },
+    {
+      "unit": "%",
+      "key": "burnChance",
+      "label": "Burn Chance"
+    },
+    {
+      "unit": "%",
+      "key": "radioactiveChance",
+      "label": "Radioactive Mutation Chance"
+    },
+    {
+      "unit": "%",
+      "key": "superChargeChance",
+      "label": "Super Charge Chance"
+    },
+    {
+      "unit": "%",
+      "key": "alienMutationChance",
+      "label": "Alien Mutation"
+    },
+    {
+      "unit": "",
+      "key": "conquerLimit",
+      "label": "Conquer Limit"
+    },
+    {
+      "unit": "%",
+      "key": "conquerSpeed",
+      "label": "Conquer Speed"
+    },
+    {
+      "unit": "%",
+      "key": "buildSpeed",
+      "label": "Build Speed"
+    },
+    {
+      "unit": "",
+      "key": "builders",
+      "label": "Builders"
+    },
+    {
+      "unit": "s",
+      "key": "restockTime",
+      "label": "Restock Time"
+    },
+    {
+      "unit": "%",
+      "key": "researchSpeed",
+      "label": "Research Speed"
+    },
+    {
+      "unit": "%",
+      "key": "nuclearResearchSpeed",
+      "label": "Nuclear Research (Fallout)"
+    },
+    {
+      "unit": "",
+      "key": "scientistSlots",
+      "label": "Research Slots"
+    },
+    {
+      "unit": "s",
+      "key": "rocketCooldown",
+      "label": "Rocket Cooldown"
+    },
+    {
+      "unit": "s",
+      "key": "nuclearRocketCooldown",
+      "label": "Nuclear Rocket CD (Fallout)"
+    },
+    {
+      "unit": "",
+      "key": "rocketLimit",
+      "label": "Rocket Limit"
+    },
+    {
+      "unit": "",
+      "key": "questLimit",
+      "label": "Quest Limit"
+    },
+    {
+      "unit": "%",
+      "key": "fireRate",
+      "label": "Fire Rate"
+    }
+  ],
+  "plannerGenerals": [
+    [
+      "None",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "Empress",
+      10,
+      0,
+      25,
+      1,
+      0,
+      0
+    ],
+    [
+      "Rich Businessman",
+      10,
+      10,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      "President",
+      10,
+      0,
+      10,
+      0,
+      0,
+      0
+    ],
+    [
+      "Shark Queen",
+      10,
+      0,
+      30,
+      2,
+      0,
+      0
+    ],
+    [
+      "Emperor",
+      0,
+      5,
+      20,
+      1,
+      0,
+      0
+    ],
+    [
+      "Farmer General",
+      0,
+      5,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      "General of Doom",
+      0,
+      0,
+      10,
+      1,
+      0,
+      0
+    ],
+    [
+      "Toxic Overlord",
+      0,
+      0,
+      30,
+      1,
+      0,
+      2
+    ],
+    [
+      "Warlord",
+      0,
+      0,
+      30,
+      2,
+      0,
+      5
+    ],
+    [
+      "Death General",
+      0,
+      0,
+      0,
+      4,
+      2,
+      0
+    ],
+    [
+      "Alien General",
+      0,
+      0,
+      40,
+      3,
+      0,
+      0
+    ],
+    [
+      "Mech Elite General",
+      0,
+      0,
+      30,
+      5,
+      0,
+      0
+    ],
+    [
+      "Rage Elite General",
+      10,
+      0,
+      40,
+      3,
+      0,
+      0
+    ],
+    [
+      "Communication Elite General",
+      5,
+      0,
+      30,
+      3,
+      0,
+      0
+    ],
+    [
+      "Orbital Elite General",
+      5,
+      0,
+      30,
+      4,
+      0,
+      0
+    ],
+    [
+      "Builder Elite General",
+      10,
+      0,
+      50,
+      0,
+      3,
+      0
+    ],
+    [
+      "Airforce Elite General",
+      5,
+      0,
+      30,
+      3,
+      0,
+      0
+    ],
+    [
+      "Angel Elite General",
+      5,
+      0,
+      30,
+      0,
+      0,
+      0
+    ],
+    [
+      "Null General",
+      5,
+      5,
+      25,
+      4,
+      0,
+      0
+    ],
+    [
+      "Corrupted General",
+      5,
+      7.5,
+      30,
+      0,
+      0,
+      0
+    ],
+    [
+      "Necromancer General",
+      10,
+      5,
+      40,
+      0,
+      0,
+      3
+    ]
+  ],
+  "research": [
+    {
+      "id": "plot",
+      "note": "Grid becomes 160 × 128",
+      "name": "Bigger Plot"
+    },
+    {
+      "id": "pop",
+      "note": "+1 citizen per house",
+      "name": "Population"
+    },
+    {
+      "id": "auto1",
+      "note": "+1 output per worker slot",
+      "name": "Automation"
+    },
+    {
+      "id": "auto2",
+      "note": "+2 per worker slot",
+      "name": "Advanced Automation",
+      "needs": "auto1"
+    },
+    {
+      "id": "auto3",
+      "note": "+3 per worker slot",
+      "name": "Autonomous Automation",
+      "needs": "auto2"
+    },
+    {
+      "id": "smart",
+      "note": "-25% factory cycle time",
+      "name": "Smart Factories"
+    },
+    {
+      "id": "civ3",
+      "note": "+15 max citizens",
+      "name": "Civilians III"
+    },
+    {
+      "id": "civpass",
+      "note": "+50 max citizens",
+      "name": "x2 Civilians Pass"
+    },
+    {
+      "id": "money",
+      "note": "Doubles income",
+      "name": "x2 Money Pass"
+    },
+    {
+      "id": "radius",
+      "note": "+25% statue radius",
+      "name": "Statue Radius"
+    },
+    {
+      "id": "radius2",
+      "note": "+35% statue radius",
+      "name": "Better Statue Radius",
+      "needs": "radius"
+    },
+    {
+      "id": "sw",
+      "note": "+1 Super Worker per house",
+      "name": "+1 Max Super Workers"
+    }
+  ],
+  "conquered": [
+    [
+      "camps",
+      "Camps",
+      6,
+      5,
+      5
+    ],
+    [
+      "garrisons",
+      "Garrisons",
+      6,
+      15,
+      10
+    ],
+    [
+      "bases",
+      "Mil. Bases",
+      6,
+      20,
+      15
+    ],
+    [
+      "labs",
+      "Labs",
+      6,
+      20,
+      15
+    ],
+    [
+      "rigs",
+      "Oil Rigs",
+      6,
+      15,
+      20
+    ],
+    [
+      "city",
+      "City",
+      1,
+      25,
+      30
+    ]
+  ],
+  "rarities": [
+    "Common",
+    "Uncommon",
+    "Rare",
+    "Epic",
+    "Legendary",
+    "Mythic",
+    "Secret",
+    "Cosmic",
+    "Titan",
+    "Winter"
+  ],
+  "influence": {
+    "Manager Statue": {
+      "kind": "speed",
+      "val": 25,
+      "r": 15.5
+    },
+    "Worker Statue": {
+      "kind": "speed",
+      "val": 10,
+      "r": 10
+    },
+    "Tank Statue": {
+      "kind": "mil",
+      "veh": 10,
+      "r": 15.5
+    },
+    "Gold Beast Statue": {
+      "kind": "speed",
+      "val": 50,
+      "r": 20
+    },
+    "Soldier Statue": {
+      "dmg": 20,
+      "kind": "mil",
+      "r": 15.5
+    },
+    "Anomaly Laboratory": {
+      "kind": "lab",
+      "r": 25
+    },
+    "Helicopter Statue": {
+      "air": 10,
+      "kind": "mil",
+      "r": 15.5
+    },
+    "Worker Statue V2": {
+      "kind": "speed",
+      "val": 20,
+      "r": 20
+    },
+    "Silver Pumpkin Boss Statue": {
+      "dmg": 20,
+      "veh": 20,
+      "better": 19,
+      "r": 14.5,
+      "kind": "mil",
+      "inf": 20,
+      "air": 20
+    },
+    "Logistics Center": {
+      "kind": "visual",
+      "r": 30
+    },
+    "Minigun Statue": {
+      "dmg": 35,
+      "veh": 35,
+      "r": 15,
+      "kind": "mil",
+      "inf": 35,
+      "air": 35
+    },
+    "Drone Research Station": {
+      "kind": "lab",
+      "r": 25
+    },
+    "Silver Beast Statue": {
+      "kind": "speed",
+      "val": 30,
+      "r": 21
+    },
+    "Shield Generator": {
+      "kind": "visual",
+      "r": 30
+    },
+    "Golden Pumpkin Boss Statue": {
+      "dmg": 40,
+      "veh": 40,
+      "better": 19,
+      "r": 14.5,
+      "kind": "mil",
+      "inf": 40,
+      "air": 40
+    },
+    "Super Worker Statue": {
+      "kind": "visual",
+      "r": 20
+    },
+    "Storage Center": {
+      "kind": "visual",
+      "r": 10
+    },
+    "Alien Statue": {
+      "kind": "visual",
+      "r": 40
+    },
+    "Big Magnet": {
+      "kind": "visual",
+      "r": 25
+    },
+    "Anomaly Research Center": {
+      "fast": true,
+      "kind": "lab",
+      "better": 48,
+      "r": 36
+    },
+    "UFO Research Lab": {
+      "kind": "lab",
+      "r": 25
+    },
+    "Spider Mech Statue": {
+      "air": 20,
+      "kind": "mil",
+      "veh": 20,
+      "r": 14.5
+    }
+  },
+  "clan": [
+    {
+      "id": "conquer",
+      "note": "+2 cap",
+      "name": "Bigger Conquer"
+    },
+    {
+      "id": "cpop",
+      "note": "+20 civilians",
+      "name": "Population"
+    },
+    {
+      "id": "civil",
+      "note": "+30 civilians",
+      "name": "Civilization",
+      "needs": "cpop"
+    },
+    {
+      "id": "cbuild",
+      "note": "+2 builders",
+      "name": "Clan Builders"
+    },
+    {
+      "id": "carch",
+      "note": "+2 builders",
+      "name": "Clan Architects",
+      "needs": "cbuild"
+    }
+  ],
+  "cash": [
+    [
+      "None",
+      0
+    ],
+    [
+      "T1  +5%",
+      5
+    ],
+    [
+      "T2  +10%",
+      10
+    ],
+    [
+      "T3  +15%",
+      15
+    ],
+    [
+      "T4  +25%",
+      25
+    ],
+    [
+      "T5  +30%",
+      30
+    ],
+    [
+      "T6  +40%",
+      40
+    ]
+  ],
+  "effective": [
+    {
+      "keys": [
+        "troopDamage",
+        "allDamage"
+      ],
+      "label": "Troop Damage"
+    },
+    {
+      "keys": [
+        "troopHealth",
+        "allHealth"
+      ],
+      "label": "Troop Health"
+    },
+    {
+      "keys": [
+        "vehicleDamage",
+        "allDamage"
+      ],
+      "label": "Vehicle Damage"
+    },
+    {
+      "keys": [
+        "vehicleHealth",
+        "allHealth"
+      ],
+      "label": "Vehicle Health"
+    },
+    {
+      "keys": [
+        "vehicleSpeed",
+        "allSpeed"
+      ],
+      "label": "Vehicle Speed"
+    },
+    {
+      "keys": [
+        "airDamage",
+        "allDamage"
+      ],
+      "label": "Air Unit Damage"
+    },
+    {
+      "keys": [
+        "airHealth",
+        "allHealth"
+      ],
+      "label": "Air Unit Health"
+    },
+    {
+      "keys": [
+        "airSpeed",
+        "allSpeed"
+      ],
+      "label": "Air Unit Speed"
+    }
+  ],
+  "slotLabels": [
+    "Slot 1",
+    "Slot 2 (+1 General Slot research)",
+    "Slot 3 (Extra General gamepass)"
+  ],
+  "generals": [
+    {
+      "stats": {
+        "airDamage": 5,
+        "airSpeed": 5
+      },
+      "name": "Air General",
+      "chance": "19%",
+      "rarity": "Common",
+      "desc": "Commands the skies with precision."
+    },
+    {
+      "stats": {
+        "civilians": 5,
+        "productionTime": 5
+      },
+      "name": "Farmer General",
+      "chance": "15%",
+      "rarity": "Common",
+      "desc": "A general who knows the value of labor."
+    },
+    {
+      "stats": {
+        "troopDamage": 10,
+        "troopHealth": 10
+      },
+      "name": "Junior General",
+      "chance": "14.37%",
+      "rarity": "Common",
+      "desc": "A fresh officer who inspires basic troops."
+    },
+    {
+      "stats": {
+        "troopHealth": 20,
+        "vehicleHealth": 5
+      },
+      "name": "Armored General",
+      "chance": "9.5%",
+      "rarity": "Uncommon",
+      "desc": "Believes in heavy armor above all."
+    },
+    {
+      "stats": {
+        "troopRange": 10,
+        "vehicleRange": 10
+      },
+      "name": "Camo General",
+      "chance": "7.5%",
+      "rarity": "Uncommon",
+      "desc": "Master of stealth and long-range tactics."
+    },
+    {
+      "stats": {
+        "troopDamage": 15,
+        "troopHealth": 15
+      },
+      "name": "Infantry General",
+      "chance": "8.5%",
+      "rarity": "Uncommon",
+      "desc": "A hardened infantry commander."
+    },
+    {
+      "stats": {
+        "troopHealth": 20,
+        "vehicleSpeed": 10,
+        "troopDamage": 20
+      },
+      "name": "Senior General",
+      "chance": "6.5%",
+      "rarity": "Uncommon",
+      "desc": "Veteran leader who strengthens troops and speeds up vehicles."
+    },
+    {
+      "stats": {
+        "airHealth": 10,
+        "airDamage": 10,
+        "healBoost": 100
+      },
+      "name": "Air Commander",
+      "chance": "3%",
+      "rarity": "Rare",
+      "desc": "Ace pilot who commands all air units. Medical helicopters heal 2x more."
+    },
+    {
+      "stats": {
+        "nuclearResearchSpeed": 30,
+        "researchSpeed": 15,
+        "rocketCooldown": -5
+      },
+      "name": "Nuclear Researcher",
+      "chance": "3.5%",
+      "rarity": "Rare",
+      "desc": "Brilliant scientist obsessed with nuclear research. +30% Research Speed during Nuclear Fallout."
+    },
+    {
+      "stats": {
+        "questLimit": 1,
+        "income": 10,
+        "civilians": 10
+      },
+      "name": "President",
+      "chance": "4%",
+      "rarity": "Rare",
+      "desc": "The leader of the nation. More citizens, more income, more quests."
+    },
+    {
+      "stats": {
+        "scientistSlots": 1,
+        "researchSpeed": 20,
+        "vehicleSpeed": 10
+      },
+      "name": "Crazy Scientist",
+      "chance": "2%",
+      "rarity": "Epic",
+      "desc": "A mad genius who accelerates research and unlocks an extra scientist slot."
+    },
+    {
+      "stats": {
+        "vehicleDamage": 10,
+        "vehicleHealth": 20,
+        "conquerSpeed": 50
+      },
+      "name": "Dark Lord",
+      "chance": "2.4%",
+      "rarity": "Epic",
+      "desc": "A ruthless conqueror who strengthens vehicles and captures points faster."
+    },
+    {
+      "stats": {
+        "vehicleDamage": 20,
+        "vehicleHealth": 10,
+        "civilians": 10,
+        "conquerLimit": 1
+      },
+      "name": "General of Doom",
+      "chance": "1.5%",
+      "rarity": "Legendary",
+      "desc": "The ultimate military strategist. More civilians, more conquest, more destruction."
+    },
+    {
+      "stats": {
+        "troopHealth": 10,
+        "vehicleHealth": 10,
+        "rocketCooldown": -15,
+        "nuclearRocketCooldown": -30
+      },
+      "name": "Nuclear General",
+      "chance": "0.75%",
+      "rarity": "Legendary",
+      "desc": "Master of nuclear warfare. -30s Rocket Cooldown during Nuclear Fallout."
+    },
+    {
+      "stats": {
+        "productionTime": 10,
+        "income": 10,
+        "restockTime": -15
+      },
+      "name": "Rich Businessman",
+      "chance": "1%",
+      "rarity": "Legendary",
+      "desc": "Money makes the world go round. Faster production, more income, quicker restocks."
+    },
+    {
+      "stats": {
+        "airHealth": 30,
+        "civilians": 20,
+        "radioactiveChance": 15,
+        "productionTime": 5,
+        "conquerLimit": 1
+      },
+      "name": "Emperor",
+      "chance": "0.50%",
+      "rarity": "Mythic",
+      "desc": "The supreme ruler. 15% chance per minute for a factory to gain Radioactive boost."
+    },
+    {
+      "stats": {
+        "vehicleHealth": 25,
+        "income": 10,
+        "civilians": 25,
+        "superChargeChance": 15,
+        "conquerLimit": 1
+      },
+      "name": "Empress",
+      "chance": "0.25%",
+      "rarity": "Mythic",
+      "desc": "Her Majesty commands all. 15% chance for units to spawn Super Charged."
+    },
+    {
+      "stats": {
+        "burnChance": 20,
+        "vehicleHealth": 30,
+        "conquerLimit": 4,
+        "builders": 2
+      },
+      "name": "Death General",
+      "chance": "0.20%",
+      "rarity": "Secret",
+      "desc": "Death comes to all. Speeds up building, but sets fire to factories."
+    },
+    {
+      "stats": {
+        "vehicleHealth": 50,
+        "income": 10,
+        "civilians": 30,
+        "lifesteal": 10,
+        "conquerLimit": 2
+      },
+      "name": "Shark Queen",
+      "chance": "0.05%",
+      "rarity": "Secret",
+      "desc": "The terror of the seas. Grants lifesteal on unit kills."
+    },
+    {
+      "stats": {
+        "vehicleHealth": 20,
+        "civilians": 30,
+        "radioactiveChance": 10,
+        "conquerLimit": 1,
+        "rocketLimit": 2
+      },
+      "name": "Toxic Overlord",
+      "chance": "0.15%",
+      "rarity": "Secret",
+      "desc": "Spreads toxic radioactive mutation across factories."
+    },
+    {
+      "stats": {
+        "conquerLimit": 2,
+        "vehicleHealth": 30,
+        "civilians": 30,
+        "rocketLimit": 5
+      },
+      "name": "Warlord",
+      "chance": "0.15%",
+      "rarity": "Secret",
+      "desc": "A mysterious spider general that enhances vehicles and rocket limit."
+    },
+    {
+      "unobtainable": true,
+      "stats": {
+        "conquerLimit": 3,
+        "alienMutationChance": 20,
+        "vehicleHealth": 50,
+        "civilians": 40
+      },
+      "name": "Alien General",
+      "rarity": "Cosmic",
+      "desc": "Supreme alien commander from deep space. Enhances vehicle health, civilians, troop damage, and special abilities."
+    },
+    {
+      "stats": {
+        "airHealth": 40,
+        "income": 5,
+        "civilians": 30,
+        "airDamage": 40,
+        "conquerLimit": 3
+      },
+      "name": "Airforce Elite General",
+      "chance": "0.02%",
+      "ult": {
+        "name": "Call Airstrike Jets",
+        "desc": "Launches an overwhelming airstrike of 6 supersonic fighter jets on the 6 highest-HP enemies dealing 12K DMG/jet (72K total)! Cooldown: 180s. Keybind: R"
+      },
+      "rarity": "Titan",
+      "desc": "Commands the skies. Calls an overwhelming airstrike of 6 supersonic fighter jets (more than Aircraft Comm Center) targeting the 6 highest-HP enemies!"
+    },
+    {
+      "stats": {
+        "airHealth": 40,
+        "income": 5,
+        "civilians": 30,
+        "troopHealth": 40,
+        "vehicleHealth": 40
+      },
+      "name": "Angel Elite General",
+      "chance": "0.02%",
+      "ult": {
+        "name": "Healing Circle",
+        "desc": "Creates a divine healing circle that heals all friendly units by 10% every 2 seconds for 10 seconds in a 40-stud radius! Cooldown: 90s. Keybind: R"
+      },
+      "rarity": "Titan",
+      "desc": "Creates a divine healing circle for 10 seconds that heals all friendly units in a 40-stud radius by 10% every 2 seconds!"
+    },
+    {
+      "stats": {
+        "restockTime": -30,
+        "income": 10,
+        "builders": 3,
+        "buildSpeed": 10,
+        "researchSpeed": 15,
+        "civilians": 50
+      },
+      "name": "Builder Elite General",
+      "chance": "0.01%",
+      "ult": {
+        "name": "Deploy Max Turrets",
+        "desc": "Upgrades all bases to max-tier turrets + 0.1% chance to instantly finish your highest-tier building under construction! Cooldown: 180s. Keybind: R"
+      },
+      "rarity": "Titan",
+      "desc": "Upgrades all base turrets to Max Level. 0.1% chance on ULT to instantly finish your best building under construction!"
+    },
+    {
+      "stats": {
+        "troopRange": 10,
+        "civilians": 30,
+        "income": 5,
+        "vehicleSpeed": 20,
+        "conquerLimit": 3
+      },
+      "name": "Communication Elite General",
+      "chance": "0.025%",
+      "ult": {
+        "name": "Call Reinforcements",
+        "desc": "Airdrops 4 best units + 1 Helizwiad (range boost) + 1 Combat Healer Drone! Cooldown: 180s. Keybind: R"
+      },
+      "rarity": "Titan",
+      "desc": "Calls air-dropped reinforcements: 4 of your best combat units, 1 Recon Helicopter (range boost), and 1 Combat Healer Drone!"
+    },
+    {
+      "stats": {
+        "productionTime": 7.5,
+        "income": 5,
+        "civilians": 30,
+        "allDamage": 25,
+        "allHealth": 25
+      },
+      "name": "Corrupted General",
+      "chance": "War Pass Stage 50 (Premium)",
+      "ult": {
+        "name": "Corrupt",
+        "desc": "Corrupts 5 random buildings with a random mutation (3–5 min). The event mutation (Bloodmoon's ANOMALY) has the biggest chance! Cooldown: 120s. Keybind: Q"
+      },
+      "rarity": "Titan",
+      "desc": "Corruption spreads through every unit he commands: +25% damage and +25% health for your whole army, while his corrupted workforce brings +30 civilians, 7.5% faster production and +5% money. ULT: corrupts 5 buildings with random mutations!"
+    },
+    {
+      "stats": {
+        "vehicleDamage": 50,
+        "vehicleHealth": 30,
+        "vehicleRange": 10,
+        "conquerLimit": 5,
+        "civilians": 30,
+        "allSpeed": -10
+      },
+      "name": "Mech Elite General",
+      "chance": "0.005%",
+      "ult": {
+        "name": "Spawn Mech Beast",
+        "desc": "Spawns a Mech Beast (x8 HP, x5 DMG) at your army's position for 3 minutes. Cooldown: 600s. Duration: 180s. Keybind: R"
+      },
+      "rarity": "Titan",
+      "desc": "Summons a massive Mechanical Beast with 8x HP and 5x damage for 3 minutes at your army's position!"
+    },
+    {
+      "stats": {
+        "productionTime": 5,
+        "income": 10,
+        "civilians": 40,
+        "lifesteal": 5,
+        "rocketLimit": 3
+      },
+      "name": "Necromancer General",
+      "chance": "0% (Halloween Shop Only)",
+      "rarity": "Titan",
+      "desc": "A dark commander risen for Halloween. Raises the economy and steals life from every kill."
+    },
+    {
+      "stats": {
+        "productionTime": 5,
+        "income": 5,
+        "civilians": 25,
+        "allHealth": 30,
+        "conquerLimit": 4,
+        "allDamage": 30,
+        "allSpeed": 5
+      },
+      "name": "Null General",
+      "chance": "War Pass Stage 50 (Premium)",
+      "ult": {
+        "name": "Null Ability",
+        "desc": "Randomly triggers 1 of 3 Glitched abilities (Economic Farm Mutation, AoE Unit Overcharge, or Null General Boss Portal). Cannot repeat the same ability twice in a row! Cooldown: 180s. Keybind: Q"
+      },
+      "rarity": "Titan",
+      "desc": "A corrupted anomaly commander from the Premium Battlepass. Unleashes unpredictable, non-repeating NULL glitch abilities."
+    },
+    {
+      "stats": {
+        "vehicleDamage": 40,
+        "income": 5,
+        "civilians": 30,
+        "airDamage": 40,
+        "conquerLimit": 4
+      },
+      "name": "Orbital Elite General",
+      "chance": "0.025%",
+      "ult": {
+        "name": "Orbital Barrage",
+        "desc": "Fires 3 consecutive Orbital Strikes dealing 2.5K DMG each (7.5K total) scaled with rocket damage bonuses! Cooldown: 300s. Keybind: R"
+      },
+      "rarity": "Titan",
+      "desc": "Strikes from orbit 3 times consecutively with devastating laser strikes that inherit Orbital Strike damage and rocket bonuses!"
+    },
+    {
+      "stats": {
+        "income": 10,
+        "civilians": 40,
+        "allSpeed": 10,
+        "allDamage": 40,
+        "conquerLimit": 3
+      },
+      "name": "Rage Elite General",
+      "chance": "0.025%",
+      "ult": {
+        "name": "Trigger Rage",
+        "desc": "Grants RAGE (+30% Speed, +50% Damage) to all your units in a 40-stud radius for 20s. Cooldown: 180s. Keybind: R"
+      },
+      "rarity": "Titan",
+      "desc": "Activates RAGE in an area — all your units gain +30% Speed and +50% Damage for 20 seconds!"
+    },
+    {
+      "stats": {
+        "lifesteal": 15,
+        "income": 7.5,
+        "civilians": 55,
+        "productionTime": 5,
+        "conquerLimit": 4,
+        "allDamage": 30,
+        "allHealth": 30
+      },
+      "name": "Apocalypse Overlord",
+      "chance": "War Pass Stage 50 (Premium)",
+      "ult": {
+        "name": "Apocalypse Fury",
+        "desc": "Mutates 3–6 buildings with a random positive mutation, gives 5–15 random units RAGE and Supercharged, boosts 3 random market items by 15% for 10 minutes, and heals friendly units in a 40-stud circle by 10% every 2s for 6s. Cooldown: 150s. Keybind: Q"
+      },
+      "rarity": "Titan",
+      "desc": "The Apocalypse itself! Stronger units, a bigger workforce and an ultimate that mutates, enrages, trades and heals."
+    },
+    {
+      "stats": {
+        "productionTime": 5,
+        "income": 15,
+        "civilians": 50,
+        "lifesteal": 10,
+        "rocketLimit": 5
+      },
+      "name": "Arctic Commander",
+      "chance": "0% (Cold War Shop, 150,000 Snowflakes)",
+      "ult": {
+        "name": "Rapid Fire",
+        "desc": "All your units attack 50% faster for 10 seconds. Cooldown: 360s. Keybind: Q"
+      },
+      "rarity": "Winter",
+      "desc": "The commander of the frozen front. Raises the economy, adds rockets and steals life from every kill."
+    },
+    {
+      "stats": {
+        "vehicleHealth": 50,
+        "income": 25,
+        "civilians": 30,
+        "productionTime": 5,
+        "lifesteal": 10,
+        "fireRate": 10
+      },
+      "name": "Nuclear Mech General",
+      "chance": "0% (Snow Trader's Lucky Pick only)",
+      "ult": {
+        "name": "Frost Zone",
+        "desc": "Freezes the ground where Army 1 stands. Enemy units in the 40-stud circle move 50% slower for 15 seconds. Cooldown: 180s. Keybind: Q"
+      },
+      "rarity": "Winter",
+      "desc": "A frozen war machine from the Snow Trader's Lucky Pick."
+    }
+  ]
+}
