@@ -17,6 +17,7 @@ Si tu navegador bloquea el almacenamiento local (por ejemplo dentro de un previs
 - **209 edificios** en 5 grupos: Fábricas, Casas, Militar, Especial y Mercado Negro.
 - **21 auras** (estatuas y laboratorios) con su **radio real** y su efecto.
 - **Rangos dibujados** y resaltado de los edificios que cubre cada estatua. Los bonus no se acumulan: gana el más fuerte.
+- **Regla real de cobertura**: el buff aplica si al menos la **mitad** del edificio está dentro del círculo; los radios son los documentados por el juego (10–40 studs).
 - **Cuadrícula real**: 128 × 112, o 160 × 128 con *Bigger Plot*.
 - Editor: arrastrar, mover, girar, duplicar, copiar/pegar, selección múltiple y por caja, deshacer/rehacer, snap, minimapa.
 - **Sin bordes** en el mapa: los edificios se dibujan limpios; la selección es un halo y el solapamiento un tinte rojo.
@@ -100,6 +101,17 @@ node sync-dist.mjs
 5. Cloudflare detecta el push y **vuelve a desplegar solo**.
 
 Si el runner no puede bajar alguna imagen nueva, esa imagen usa el URL del wiki y el resto sigue funcionando.
+
+## Fuentes consultadas
+
+- **Fandom principal** (`mini-war-roblox.fandom.com`): `Module:Json`, `Module:ToolData`, `Module:Planner`, `Market`, `Base Layouts`.
+- **Fandom secundaria** (`miniwar-roblox.fandom.com`) y `roblox-mini-war.fandom.com`.
+- **MiniWars.art** (codex): da un “Footprint” 0–100, no celdas.
+- **MiniWarRoblox.wiki**: sus tamaños de casas no coinciden con el juego (5×5 donde el real es 8×6); no se usó para tamaños.
+- **Trello** del wiki (`Mini War Wiki – Dev Log`).
+- **Reddit** `r/MiniWar`.
+- **Guías**: AllThingsHow, TechWiser, Deltia, Sportskeeda, ProGameGuides, Fans First Booyah.
+- **GitHub**: no existe el planner de `miniwar.deezajo.com` ni una tabla pública de tamaños.
 
 ## Tamaños de la comunidad
 

@@ -113,8 +113,19 @@ function radiusOf(name) {
 const center = p => [p.x + p.w / 2, p.y + p.h / 2];
 function inRing(s, p, r) {
   r = r || radiusOf(s.name);
-  const a = center(s), b = center(p);
-  return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 <= r * r;
+  const [cx, cy] = center(s);
+  // El juego aplica el buff si al menos la MITAD del edificio cae dentro del círculo.
+  const N = 9;
+  let inside = 0, total = 0;
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < N; j++) {
+      const x = p.x + ((i + 0.5) / N) * p.w;
+      const y = p.y + ((j + 0.5) / N) * p.h;
+      if ((x - cx) ** 2 + (y - cy) ** 2 <= r * r) inside++;
+      total++;
+    }
+  }
+  return inside / total >= 0.5;
 }
 const overlap = (p, q) => p.x < q.x + q.w && p.x + p.w > q.x && p.y < q.y + q.h && p.y + p.h > q.y;
 function overlapsAny(p, list = S.pieces) {
@@ -907,7 +918,7 @@ function addPieceCentered(name, cx, cy) {
 function askSize(name, cb) {
   const b = BY.get(name) || {};
   const body = `
-    <div class="small">${L(`El wiki <b>no documenta</b> cuántas celdas ocupa <b>${esc(name)}</b>.<br>Define su cuadro (ancho × alto). Se recordará para las próximas copias y podrás cambiarlo después.`, `The wiki <b>does not document</b> how many cells <b>${esc(name)}</b> takes.<br>Set its box (width × height). It will be remembered for future copies and you can change it later.`)}</div>
+    <div class="small">${L(`El wiki <b>no documenta</b> cuántas celdas ocupa <b>${esc(name)}</b>.<br>Mídelo con el <b>martillo</b> en el juego y pon el ancho × alto. Se recordará para las próximas copias.`, `The wiki <b>does not document</b> how many cells <b>${esc(name)}</b> takes.<br>Measure it with the <b>hammer</b> in-game and set width × height. It will be remembered for future copies.`)}</div>
     <div class="sel-grid" style="margin-top:14px">
       <label class="field">${L('Ancho (celdas)', 'Width (cells)')}<input id="szW" type="number" min="1" step="1" value="1"></label>
       <label class="field">${L('Alto (celdas)', 'Height (cells)')}<input id="szH" type="number" min="1" step="1" value="1"></label>
@@ -1151,7 +1162,7 @@ function renderSelCard() {
       if (S.sizes[p.name]) return `<div class="small" style="margin-bottom:6px">${L('Tamaño definido por ti (puedes cambiarlo con W/H).', 'Size set by you (you can change it with W/H).')}</div>`;
       if (b.sizeKind === 'community') return `<div class="small" style="margin-bottom:6px">${L(`Tamaño aportado por la comunidad (${b.w}×${b.h}). Puedes cambiarlo con W/H.`, `Community-reported size (${b.w}×${b.h}). You can change it with W/H.`)}</div>`;
       if (b.sizeKind === 'tile') return `<div class="small" style="margin-bottom:6px">${L(`Loseta de decoración 1×1 según su tipo (${b.type || 'Path/Cosmetic'}). Editable con W/H.`, `1×1 decoration tile by its type (${b.type || 'Path/Cosmetic'}). Editable with W/H.`)}</div>`;
-      if (b.size === null || b.sizeKind === 'unknown') return `<div class="small" style="margin-bottom:6px;color:#ffc78a">${L('⚠ El wiki no documenta el tamaño de este edificio. Ajusta W/H y se guardará para las próximas copias.', '⚠ The wiki does not document this building size. Set W/H and it will be saved for future copies.')}</div>`;
+      if (b.size === null || b.sizeKind === 'unknown') return `<div class="small" style="margin-bottom:6px;color:#ffc78a">${L('⚠ El wiki no documenta el tamaño de este edificio. Mídelo con el martillo en el juego y ajusta W/H; se guardará para las próximas copias.', '⚠ The wiki does not document this building size. Measure it with the hammer in-game and set W/H; it will be saved for future copies.')}</div>`;
       return '';
     })()}
     <div class="sel-facts">${facts.map(f => `<span class="fact ${f[2] || ''}">${f[0]}: ${f[1]}</span>`).join('')}</div>

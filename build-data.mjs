@@ -203,7 +203,8 @@ console.log('imagenes locales:', localCount, '/', buildings.length);
 const influence = {};
 for (const [name, v] of Object.entries(tools.influence || {})) {
   const b = buildings.find((x) => x.name === name);
-  influence[name] = { ...v, radiusText: b?.radius ?? Math.round(v.r) };
+  const official = b?.radius && b.radius > 0 ? b.radius : null;
+  influence[name] = { ...v, r: official || v.r, radiusText: official ?? Math.round(v.r) };
 }
 // completar estatuas que el planner del wiki no modela
 const EXTRA_INFLUENCE = {
