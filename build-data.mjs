@@ -223,7 +223,7 @@ const resources = Object.entries(MARKET).map(([name, price]) => ({ name, price, 
 const out = {
   meta: {
     source: 'https://mini-war-roblox.fandom.com',
-    generated: new Date().toISOString(),
+    generated: raw.updated || '',
     buildings: buildings.length,
     statues: buildings.filter((b) => influence[b.name]).length,
     localImages: localCount,
