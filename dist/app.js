@@ -518,6 +518,8 @@ function draw() {
 
   ctx.restore();
   drawMini();
+  const zl = $('#zoomLabel');
+  if (zl) zl.textContent = Math.round(S.view.zoom * 100) + '%';
 }
 
 function drawRing(p, soft) {
