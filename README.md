@@ -83,6 +83,7 @@ Regenerar a mano:
 ```bash
 node scrape.mjs
 node build-data.mjs
+node test-data.mjs
 node sync-dist.mjs
 ```
 
@@ -115,9 +116,10 @@ Si el runner no puede bajar alguna imagen nueva, esa imagen usa el URL del wiki 
 
 ## Pendiente para que quede perfecta
 
-- [ ] **Tamaños sin documentar**: revisé `Module:BuildingData/Special`, `Module:BuildingData/BlackMarket`, `Module:ItemData/Decorations` y `Module:Planner`; **ninguno publica footprint**. Hay que medirlos en el juego. Usa la plantilla de issue “Reportar tamaño de edificio” para ir reuniéndolos y luego fijarlos en `data.js`.
+- [ ] **Tamaños sin documentar**: revisé los módulos del wiki (`BuildingData/Special`, `BuildingData/BlackMarket`, `ItemData/Decorations`, `Planner`), el codex `miniwars.art` (solo da un “Footprint” 0–100, no celdas), `miniwarroblox.wiki` (sus tamaños de casas no coinciden con el juego: 5×5 donde el wiki dice 8×6), el Trello del wiki y r/MiniWar. **Nadie publica el footprint**. Hay que medirlo en el juego y añadirlo a `custom-sizes.json` (o enviarlo con la plantilla de issue).
+- [x] **Modo día**: contraste revisado en catálogo y ayuda (teclas `kbd`, textos y cabeceras legibles sobre blanco).
 - [ ] **Idiomas**: añadir portugués (BR) y francés; revisar textos en inglés y plurales.
-- [ ] **Modo día**: revisar contraste en catálogo, ayuda y modales; probar en pantallas pequeñas.
+- [x] **Tests**: `test-data.mjs` valida edificios, tamaños, auras, imágenes y precios antes de publicar.
 - [x] **Publicar** el sitio en Cloudflare Pages y conectar el repo para auto-deploy.
 - [x] **Imágenes locales**: las 209 miniaturas viven en `app/img` y `dist/img`.
 - [x] **Actualización automática** semanal por GitHub Actions.
@@ -125,7 +127,6 @@ Si el runner no puede bajar alguna imagen nueva, esa imagen usa el URL del wiki 
 - [ ] **Presets de bases** (economía, turtling, rush) y exportar HTML autónomo.
 - [ ] **Móvil**: probar arrastre táctil y tamaños de panel.
 - [ ] **Accesibilidad**: foco visible, navegación por teclado en modales, `aria-label` en iconos.
-- [ ] **Tests**: validar que los 209 edificios tienen stats, y que los auras coinciden con la wiki.
 - [ ] **Datos en inglés/español**: los nombres de edificios se quedan en inglés porque así están en el juego; valorar traducción opcional.
 
 ## Estructura
@@ -143,6 +144,7 @@ mini-war-planner/
 ├─ .github/workflows/update-data.yml
 ├─ scrape.mjs
 ├─ build-data.mjs
+├─ test-data.mjs
 ├─ sync-dist.mjs
 ├─ buildings.json
 ├─ tool-data.json

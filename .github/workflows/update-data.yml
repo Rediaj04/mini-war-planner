@@ -25,6 +25,9 @@ jobs:
       - name: Build data + images
         run: node build-data.mjs
 
+      - name: Test data
+        run: node test-data.mjs
+
       - name: Sync dist
         run: node sync-dist.mjs
 
