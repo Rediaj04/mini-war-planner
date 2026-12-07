@@ -82,5 +82,5 @@ const escCsv = v => {
   return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
 };
 await fs.writeFile('PENDIENTES.md', md, 'utf8');
-await fs.writeFile('pendientes-tamanos.csv', '\uFEFF' + csv.map(r => r.map(escCsv).join(',')).join('\r\n'), 'utf8');
+await fs.writeFile('pendientes-tamanos.csv', '\uFEFF' + csv.map(r => r.map(escCsv).join(',')).join('\n'), 'utf8');
 console.log(`PENDIENTES.md · ${auras.length} auras + ${others.length} edificios = ${total} pendientes`);
