@@ -41,10 +41,12 @@ app/            fuente (index.html, styles.css, app.js, data.js, img/)
 dist/           lo que se publica
 custom-sizes.json   tamaños medidos por la comunidad
 PENDIENTES.md   lista de tamaños por medir
+FORMULARIO.md   formulario para que la comunidad los reporte
 .github/workflows/update-data.yml
 ```
 
 ## Pendiente
 
 - Tamaños de estatuas/hubs → [PENDIENTES.md](PENDIENTES.md).
+- Formulario para que la comunidad los reporte → [FORMULARIO.md](FORMULARIO.md).
 - Para compartir bases se usa **Exportar / Importar** (JSON).

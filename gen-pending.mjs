@@ -73,9 +73,9 @@ Cuando termines, vuelve a ejecutar \`node gen-pending.mjs\` (o espera al bot) pa
 `;
 
 const csv = [
-  ['Categoria', 'Nombre', 'Grupo', 'Rareza', 'Radio', 'Efecto actual', 'Ancho', 'Alto', 'Notas'],
-  ...auras.map(b => ['Aura', b.name, b.group, b.rarity, inf[b.name]?.r ?? b.radius ?? '', effect(b.name), '', '', '']),
-  ...others.map(b => ['Edificio', b.name, b.group, b.rarity, b.radius ?? '', effect(b.name), '', '', ''])
+  ['Categoria', 'Nombre', 'Grupo', 'Rareza', 'Radio', 'Efecto actual', 'Ancho', 'Alto', 'Metodo', 'Captura', 'Notas'],
+  ...auras.map(b => ['Aura', b.name, b.group, b.rarity, inf[b.name]?.r ?? b.radius ?? '', effect(b.name), '', '', '', '', '']),
+  ...others.map(b => ['Edificio', b.name, b.group, b.rarity, b.radius ?? '', effect(b.name), '', '', '', '', ''])
 ];
 const escCsv = v => {
   const s = String(v ?? '');
