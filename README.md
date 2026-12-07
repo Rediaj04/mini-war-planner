@@ -13,6 +13,7 @@ Planificador para **Mini War (Roblox)**: 209 edificios, estatuas con su radio re
 - Resumen, ingresos estimados y avisos de límites/solapamientos.
 - Catálogo completo, guardar/cargar planos, exportar JSON/PNG y enlace para compartir.
 - **Español/Inglés** con banderas y **modo día/noche**.
+- **Móvil**: toque para colocar, arrastre táctil y pinch zoom; teclado y ARIA para accesibilidad.
 - Imágenes locales en `app/img` (no depende de Fandom para verse).
 
 ## Tamaños
@@ -46,6 +47,4 @@ PENDIENTES.md   lista de tamaños por medir
 ## Pendiente
 
 - Tamaños de estatuas/hubs → [PENDIENTES.md](PENDIENTES.md).
-- Portugués y francés.
-- Arrastre táctil en móvil y accesibilidad.
-- Presets de bases (economía, turtling, rush).
+- Para compartir bases se usa **Exportar / Importar** (JSON).

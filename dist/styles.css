@@ -138,7 +138,7 @@ button,input,select{font:inherit;color:inherit}
 .pal-item{
   display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px;border-radius:11px;
   background:rgba(255,255,255,.035);border:1px solid var(--line);
-  cursor:grab;user-select:none;touch-action:none;min-width:0;
+  cursor:grab;user-select:none;touch-action:pan-y;min-width:0;
   transition:background .12s,border-color .12s,transform .12s;
 }
 .pal-item:hover{background:rgba(255,255,255,.06);border-color:var(--line2);transform:translateY(-1px)}
@@ -492,4 +492,17 @@ html[data-theme="light"] .pal-group{background:none}
 html[data-theme="light"] kbd{background:#eef3fb;border-color:#c2cfe3;color:#16233a}
 html[data-theme="light"] #welcome ol{color:#24344f}
 html[data-theme="light"] .block-title,html[data-theme="light"] .pal-group,html[data-theme="light"] .help-grid h4{color:#5b6b85}
+
+
+
+/* ============ tactil y accesibilidad ============ */
+#board{touch-action:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.pal-item:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important;scroll-behavior:auto !important}
+}
+
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 

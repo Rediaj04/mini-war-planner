@@ -334,7 +334,7 @@ function renderPalette() {
       const fallback = b.imgRemote
         ? `onerror="this.onerror=null;this.src='${esc(b.imgRemote)}'"`
         : `onerror="this.remove()"`;
-      html += `<div class="pal-item" data-name="${esc(b.name)}" title="${esc(b.name)} · ${sizeTxt}${statue ? ' · ' + L('radio', 'radius') + ' ' + radiusOf(b.name) : ''}${size ? '' : ' · ' + L('el wiki no documenta el tamaño', 'the wiki does not document the size')}">
+      html += `<div class="pal-item" data-name="${esc(b.name)}" role="button" tabindex="0" aria-label="${esc(b.name)} · ${sizeTxt}" title="${esc(b.name)} · ${sizeTxt}${statue ? ' · ' + L('radio', 'radius') + ' ' + radiusOf(b.name) : ''}${size ? '' : ' · ' + L('el wiki no documenta el tamaño', 'the wiki does not document the size')}">
         <div class="pal-thumb">
           ${b.img ? `<img loading="lazy" src="${esc(b.img)}" alt="" ${fallback}>` : `<span class="ph">${esc((b.name[0] || '?') + (b.name.split(' ')[1] || '')[0] || '')}</span>`}
           ${statue ? `<span class="pal-badge">◯</span>` : ''}
@@ -725,11 +725,32 @@ function drawMini() {
 /* ============================== INTERACCIÓN ============================== */
 let spaceDown = false;
 let drag = null;
+const ptrs = new Map();
+let pinch = null;
+const localPt = e => {
+  const r = board.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+};
 
 board.addEventListener('contextmenu', e => e.preventDefault());
 
 board.addEventListener('pointerdown', e => {
   try { board.setPointerCapture(e.pointerId); } catch {}
+  ptrs.set(e.pointerId, localPt(e));
+  if (ptrs.size === 2) {
+    // dos dedos: pinch zoom + pan
+    drag = null;
+    S.marquee = null;
+    const [a, b] = [...ptrs.values()];
+    pinch = {
+      d: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+      mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2,
+      zoom: S.view.zoom, vx: S.view.x, vy: S.view.y
+    };
+    draw();
+    return;
+  }
+  if (ptrs.size > 2) return;
   const w = toWorld(e.clientX, e.clientY);
   if (e.button === 1 || e.button === 2 || spaceDown || S.tool === 'pan') {
     drag = { kind: 'pan', sx: e.clientX, sy: e.clientY, vx: S.view.x, vy: S.view.y };
@@ -761,6 +782,20 @@ board.addEventListener('pointerdown', e => {
 });
 
 board.addEventListener('pointermove', e => {
+  if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, localPt(e));
+  if (pinch && ptrs.size >= 2) {
+    const [a, b] = [...ptrs.values()];
+    const d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+    const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+    const zoom = clamp(pinch.zoom * (d / pinch.d), 0.12, 3.5);
+    const wx = (pinch.mx - pinch.vx) / (CELL * pinch.zoom);
+    const wy = (pinch.my - pinch.vy) / (CELL * pinch.zoom);
+    S.view.zoom = zoom;
+    S.view.x = mx - wx * CELL * zoom;
+    S.view.y = my - wy * CELL * zoom;
+    draw();
+    return;
+  }
   const w = toWorld(e.clientX, e.clientY);
   const [pw, ph] = plotSize();
   const cx = clamp(Math.floor(w.x), 0, pw - 1), cy = clamp(Math.floor(w.y), 0, ph - 1);
@@ -804,6 +839,8 @@ board.addEventListener('pointermove', e => {
 
 board.addEventListener('pointerup', e => {
   board.classList.remove('panning');
+  ptrs.delete(e.pointerId);
+  if (pinch && ptrs.size < 2) pinch = null;
   if (S.paletteDrag) return; // lo maneja window
   if (!drag) return;
   if (drag.kind === 'move' && drag.moved) {
@@ -826,6 +863,14 @@ board.addEventListener('pointerup', e => {
 });
 
 board.addEventListener('pointerleave', () => { S.hover = null; hideTip(); if (!drag) draw(); });
+board.addEventListener('pointercancel', e => {
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinch = null;
+  drag = null;
+  S.marquee = null;
+  board.classList.remove('panning');
+  draw();
+});
 
 board.addEventListener('wheel', e => {
   e.preventDefault();
@@ -995,6 +1040,9 @@ paletteEl.addEventListener('pointerdown', e => {
   if (!item || e.button) return;
   e.preventDefault();
   S.paletteDrag = item.dataset.name;
+  S.paletteStart = { x: e.clientX, y: e.clientY };
+  S.paletteMoved = false;
+  S.paletteTouch = e.pointerType === 'touch';
   board.classList.add('place');
   loadImg(S.paletteDrag);
   const w = toWorld(e.clientX, e.clientY);
@@ -1003,13 +1051,25 @@ paletteEl.addEventListener('pointerdown', e => {
   draw();
 });
 paletteEl.addEventListener('dblclick', e => {
+  if (Date.now() - (S.touchTapAt || 0) < 600) return; // en táctil ya se colocó con el toque
   const item = e.target.closest('.pal-item');
   if (!item) return;
   const [pw, ph] = plotSize();
   addPieceCentered(item.dataset.name, pw / 2, ph / 2);
 });
+paletteEl.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const item = e.target.closest('.pal-item');
+  if (!item) return;
+  e.preventDefault();
+  const [pw, ph] = plotSize();
+  addPieceCentered(item.dataset.name, pw / 2, ph / 2);
+});
 window.addEventListener('pointermove', e => {
   if (!S.paletteDrag) return;
+  if (S.paletteStart && !S.paletteMoved && Math.hypot(e.clientX - S.paletteStart.x, e.clientY - S.paletteStart.y) > 8) {
+    S.paletteMoved = true;
+  }
   const r = board.getBoundingClientRect();
   const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
   if (!inside) { S.ghost = null; draw(); return; }
@@ -1026,12 +1086,25 @@ window.addEventListener('pointerup', e => {
   const r = board.getBoundingClientRect();
   const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
   const name = S.paletteDrag;
-  S.paletteDrag = null; S.ghost = null;
+  const moved = S.paletteMoved;
+  const touch = S.paletteTouch;
+  S.paletteDrag = null; S.ghost = null; S.paletteStart = null; S.paletteMoved = false; S.paletteTouch = false;
   board.classList.remove('place');
-  if (inside) {
+  if (inside && moved) {
     const w = toWorld(e.clientX, e.clientY);
     addPieceCentered(name, w.x, w.y);
+  } else if (!moved && touch) {
+    // toque en la paleta (móvil): lo coloca en el centro
+    S.touchTapAt = Date.now();
+    const [pw, ph] = plotSize();
+    addPieceCentered(name, pw / 2, ph / 2);
   } else draw();
+});
+window.addEventListener('pointercancel', () => {
+  if (!S.paletteDrag) return;
+  S.paletteDrag = null; S.ghost = null; S.paletteStart = null; S.paletteMoved = false; S.paletteTouch = false;
+  board.classList.remove('place');
+  draw();
 });
 
 /* ---------- teclado ---------- */
@@ -1485,19 +1558,40 @@ $('[data-pane="ajustes"]').addEventListener('click', e => {
 /* ============================== TABS / TOOLBAR ============================== */
 $('#tabs').addEventListener('click', e => {
   const b = e.target.closest('.tab'); if (!b) return;
-  $$('.tab').forEach(x => x.classList.toggle('on', x === b));
+  $$('.tab').forEach(x => {
+    const on = x === b;
+    x.classList.toggle('on', on);
+    x.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
   $$('.pane').forEach(p => p.classList.toggle('on', p.dataset.pane === b.dataset.tab));
+});
+$('#tabs').addEventListener('keydown', e => {
+  if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+  const tabs = [...$$('.tab')];
+  const i = tabs.indexOf(document.activeElement);
+  if (i < 0) return;
+  e.preventDefault();
+  const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+  next.focus();
+  next.click();
 });
 
 function setTool(t) {
   S.tool = t;
-  $$('[data-tool]').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
+  $$('[data-tool]').forEach(b => {
+    const on = b.dataset.tool === t;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
   board.classList.toggle('pan', t === 'pan');
 }
 function toggle(k) {
   S[k] = !S[k];
   const b = $(`[data-toggle="${k}"]`);
-  if (b) b.classList.toggle('on', S[k]);
+  if (b) {
+    b.classList.toggle('on', S[k]);
+    b.setAttribute('aria-pressed', S[k] ? 'true' : 'false');
+  }
   if (k === 'mini') mini.style.display = S.mini ? '' : 'none';
   draw();
 }
@@ -1529,17 +1623,23 @@ $('#planName').addEventListener('input', e => { S.name = e.target.value || 'Sin 
 
 /* cajones en pantallas estrechas */
 const appEl = $('#app');
+function syncDrawers() {
+  $('#drawerLeft').setAttribute('aria-expanded', appEl.classList.contains('left-open') ? 'true' : 'false');
+  $('#drawerRight').setAttribute('aria-expanded', appEl.classList.contains('right-open') ? 'true' : 'false');
+}
 $('#drawerLeft').addEventListener('click', e => {
   e.stopPropagation();
   appEl.classList.toggle('left-open');
   appEl.classList.remove('right-open');
+  syncDrawers();
 });
 $('#drawerRight').addEventListener('click', e => {
   e.stopPropagation();
   appEl.classList.toggle('right-open');
   appEl.classList.remove('left-open');
+  syncDrawers();
 });
-board.addEventListener('pointerdown', () => appEl.classList.remove('left-open', 'right-open'));
+board.addEventListener('pointerdown', () => { appEl.classList.remove('left-open', 'right-open'); syncDrawers(); });
 $('#left').addEventListener('pointerdown', e => e.stopPropagation());
 $('#right').addEventListener('pointerdown', e => e.stopPropagation());
 
@@ -1594,10 +1694,14 @@ function applyLang() {
   if (md) md.content = L('Planificador de base para Mini War (Roblox): 209 edificios, estatuas con su radio real, rangos en la cuadrícula y calculadora de ingresos.', 'Base planner for Mini War (Roblox): 209 buildings, statues with their real radius, grid ranges and income calculator.');
   $$('[data-es]').forEach(el => { el.textContent = el.dataset[LANG]; });
   $$('[data-es-ph]').forEach(el => { el.placeholder = el.dataset[LANG + 'Ph']; });
-  $$('[data-es-t]').forEach(el => { el.title = el.dataset[LANG + 'T']; });
+  $$('[data-es-t]').forEach(el => {
+    const t = el.dataset[LANG + 'T'];
+    el.title = t;
+    el.setAttribute('aria-label', t);
+  });
   const es = $('#langEs'), en = $('#langEn');
-  if (es) es.classList.toggle('on', LANG === 'es');
-  if (en) en.classList.toggle('on', LANG === 'en');
+  if (es) { es.classList.toggle('on', LANG === 'es'); es.setAttribute('aria-pressed', LANG === 'es' ? 'true' : 'false'); }
+  if (en) { en.classList.toggle('on', LANG === 'en'); en.setAttribute('aria-pressed', LANG === 'en' ? 'true' : 'false'); }
   renderChips();
   renderPalette();
   renderSelCard();
@@ -1642,17 +1746,37 @@ $('#topbar').addEventListener('click', e => {
 
 /* ============================== MODALES ============================== */
 const modalRoot = $('#modalRoot');
+let lastFocus = null;
+const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 function modal({ title, body, foot, small }) {
-  modalRoot.innerHTML = `<div class="modal ${small ? 'small' : ''}" role="dialog">
-    <div class="modal-head"><div class="modal-title">${esc(title)}</div><button class="close" data-close>✕</button></div>
+  lastFocus = document.activeElement;
+  modalRoot.innerHTML = `<div class="modal ${small ? 'small' : ''}" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><div class="modal-title" id="modalTitle">${esc(title)}</div><button class="close" data-close aria-label="Cerrar">✕</button></div>
     <div class="modal-body">${body}</div>
     ${foot ? `<div class="modal-foot">${foot}</div>` : ''}
   </div>`;
   modalRoot.classList.add('open');
   modalRoot.onclick = e => { if (e.target === modalRoot || e.target.closest('[data-close]')) closeModal(); };
+  modalRoot.onkeydown = e => {
+    if (e.key !== 'Tab') return;
+    const items = [...modalRoot.querySelectorAll(FOCUSABLE)].filter(el => el.offsetParent !== null);
+    if (!items.length) return;
+    const first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  };
+  setTimeout(() => {
+    const first = modalRoot.querySelector(FOCUSABLE);
+    (first || modalRoot.querySelector('.modal')).focus();
+  }, 30);
   return modalRoot;
 }
-function closeModal() { modalRoot.classList.remove('open'); modalRoot.innerHTML = ''; }
+function closeModal() {
+  modalRoot.classList.remove('open');
+  modalRoot.innerHTML = '';
+  if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch {} }
+  lastFocus = null;
+}
 
 function openHelp() {
   modal({
@@ -1948,6 +2072,7 @@ function boot() {
   applyLang();
   $('#zoomLabel').textContent = Math.round(S.view.zoom * 100) + '%';
   setTool('select');
+  $$('[data-toggle]').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false'));
   if (fromHash) toast(L('Plano compartido cargado', 'Shared layout loaded'));
 }
 
