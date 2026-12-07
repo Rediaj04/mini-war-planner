@@ -48,5 +48,5 @@ FORMULARIO.md   formulario para que la comunidad los reporte
 ## Pendiente
 
 - Tamaños de estatuas/hubs → [PENDIENTES.md](PENDIENTES.md).
-- Formulario para que la comunidad los reporte → [FORMULARIO.md](FORMULARIO.md) · **https://tinyurl.com/2dbfra4b**
+- Formulario para que la comunidad los reporte → [FORMULARIO.md](FORMULARIO.md) · **https://mini-war-planner.pages.dev/go/**
 - Para compartir bases se usa **Exportar / Importar** (JSON).

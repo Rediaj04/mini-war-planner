@@ -2,7 +2,7 @@
 
 ## ✅ Formulario creado
 
-- **Responder:** https://tinyurl.com/2dbfra4b
+- **Responder:** https://mini-war-planner.pages.dev/go/ (redirige al formulario)
 - Largo: https://docs.google.com/forms/d/e/1FAIpQLSe3o0-j7CDKCcakcUB2s3TIxaodmmlN4lPgOp3NjKVxjWrvDA/viewform
 - **Editar:** https://docs.google.com/forms/d/1FLUOiWnZWawVuJhiH-kzEK3AWvicb6MYdcGv0C5flYU/edit
 - **Respuestas:** https://docs.google.com/spreadsheets/d/1GUJ3O2I1q2KPoArDpYKkxAl4PdXXOzT4ZkzD8dypyXc/edit
