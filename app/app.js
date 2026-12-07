@@ -320,20 +320,17 @@ function renderPalette() {
       const statue = !!INF[b.name];
       const size = sizeOf(b.name);
       const sizeTxt = size ? `${size[0]}×${size[1]}` : L('tamaño ?', 'size ?');
+      const fallback = b.imgRemote
+        ? `onerror="this.onerror=null;this.src='${esc(b.imgRemote)}'"`
+        : `onerror="this.remove()"`;
       html += `<div class="pal-item" data-name="${esc(b.name)}" title="${esc(b.name)} · ${sizeTxt}${statue ? ' · ' + L('radio', 'radius') + ' ' + radiusOf(b.name) : ''}${size ? '' : ' · ' + L('el wiki no documenta el tamaño', 'the wiki does not document the size')}">
-        <div class="pal-thumb">${b.img ? `<img loading="lazy" src="${esc(b.img)}" alt="" onerror="this.remove()">` : `<span class="ph">${esc((b.name[0] || '?') + (b.name.split(' ')[1] || '')[0] || '')}</span>`}</div>
-        <div class="pal-info">
-          <div class="pal-name">${esc(b.name)}</div>
-          <div class="pal-meta">
-            <span class="dot" style="background:${col}"></span>
-            <span>${sizeTxt}</span>
-            ${statue ? `<span class="pill range">◯ ${radiusOf(b.name)}</span>` : ''}
-            ${b.civ ? `<span class="pill">👥 ${b.civ}</span>` : ''}
-            ${b.jobs ? `<span class="pill">👷 ${b.jobs}</span>` : ''}
-            ${b.slots ? `<span class="pill">🎖 ${b.slots}</span>` : ''}
-            ${!size ? `<span class="pill" title="${L('El wiki no lo documenta: lo defines al colocarlo', 'Not documented by the wiki: you define it when placing')}">?</span>` : ''}
-          </div>
+        <div class="pal-thumb">
+          ${b.img ? `<img loading="lazy" src="${esc(b.img)}" alt="" ${fallback}>` : `<span class="ph">${esc((b.name[0] || '?') + (b.name.split(' ')[1] || '')[0] || '')}</span>`}
+          ${statue ? `<span class="pal-badge">◯</span>` : ''}
+          ${!size ? `<span class="pal-badge q">?</span>` : ''}
         </div>
+        <div class="pal-name">${esc(b.name)}</div>
+        <div class="pal-size">${sizeTxt}</div>
       </div>`;
     }
   }
@@ -351,12 +348,18 @@ const imgs = new Map();
 
 function loadImg(name) {
   if (imgs.has(name)) return;
-  const b = BY.get(name); if (!b || !b.img) { imgs.set(name, null); return; }
+  const b = BY.get(name); if (!b) return;
+  const src = b.img || b.imgRemote;
+  if (!src) { imgs.set(name, null); return; }
   const im = new Image();
   im.crossOrigin = 'anonymous';
+  let triedRemote = false;
   im.onload = () => { imgs.set(name, im); draw(); };
-  im.onerror = () => { imgs.set(name, null); };
-  im.src = b.img;
+  im.onerror = () => {
+    if (!triedRemote && b.imgRemote && im.src !== b.imgRemote) { triedRemote = true; im.src = b.imgRemote; return; }
+    imgs.set(name, null);
+  };
+  im.src = src;
   imgs.set(name, null);
 }
 
@@ -1135,7 +1138,7 @@ function renderSelCard() {
   if (badges.mutation) boost.push(`${L('mutación', 'mutation')} ×${badges.mutation === 2 ? '2' : '1'}`);
 
   el.innerHTML = `<div class="sel-head">
-      ${b.img ? `<img class="sel-img" src="${esc(b.img)}" alt="">` : `<div class="sel-img"></div>`}
+      ${b.img ? `<img class="sel-img" src="${esc(b.img)}" alt="" ${b.imgRemote ? `onerror="this.onerror=null;this.src='${esc(b.imgRemote)}'"` : ''}>` : `<div class="sel-img"></div>`}
       <div style="min-width:0">
         <div class="sel-title">${esc(p.name)}</div>
         <div class="sel-sub">
@@ -1303,7 +1306,7 @@ function renderEstatuas() {
     const pct = Math.min(100, (cov.size / Math.max(1, S.pieces.length - 1)) * 100);
     return `<div class="statue ${S.sel.has(s.id) ? 'on' : ''}" data-statue="${s.id}">
       <div class="statue-head">
-        ${b.img ? `<img class="sel-img" style="width:30px;height:30px" src="${esc(b.img)}" alt="">` : ''}
+        ${b.img ? `<img class="sel-img" style="width:30px;height:30px" src="${esc(b.img)}" alt="" ${b.imgRemote ? `onerror="this.onerror=null;this.src='${esc(b.imgRemote)}'"` : ''}>` : ''}
         <div class="statue-name">${esc(s.name)}</div>
         <span class="tag">r ${r}</span>
       </div>
@@ -1359,7 +1362,7 @@ function renderEdificios() {
     <div class="rows">
       ${rows.map(r => `
         <div class="row" data-group="${esc(r.name)}" style="align-items:center;cursor:pointer;gap:8px">
-          ${r.b.img ? `<img src="${esc(r.b.img)}" style="width:26px;height:26px;border-radius:6px;object-fit:cover;flex:0 0 auto" alt="">` : ''}
+          ${r.b.img ? `<img src="${esc(r.b.img)}" style="width:26px;height:26px;border-radius:6px;object-fit:cover;flex:0 0 auto" alt="" ${r.b.imgRemote ? `onerror="this.onerror=null;this.src='${esc(r.b.imgRemote)}'"` : ''}>` : ''}
           <span style="flex:1;min-width:0">
             <b style="font-size:12.5px">${esc(r.name)}</b> <span class="muted">×${r.list.length}</span><br>
             <span class="small">${r.list[0].w}×${r.list[0].h} · ${money(r.cost)}${r.perMin ? ' · ' + money(r.perMin) + '/min' : ''}</span>
@@ -1709,7 +1712,7 @@ function openCatalog() {
     });
     $('#catCount').textContent = L(`${list.length} resultados`, `${list.length} results`);
     $('#catBody').innerHTML = list.map(b => `<tr data-add="${esc(b.name)}" style="cursor:pointer">
-      <td>${b.img ? `<img loading="lazy" decoding="async" src="${esc(b.img)}" alt="" onerror="this.remove()">` : ''}</td>
+      <td>${b.img ? `<img loading="lazy" decoding="async" src="${esc(b.img)}" alt="" ${b.imgRemote ? `onerror="this.onerror=null;this.src='${esc(b.imgRemote)}'"` : 'onerror="this.remove()"'}>` : ''}</td>
       <td class="nm">${esc(b.name)} ${INF[b.name] ? '<span class="pill range">◯</span>' : ''}</td>
       <td class="small">${gLabel(b.group)}</td>
       <td class="small"><span class="dot" style="display:inline-block;background:${(RCOL[b.rarity] || RCOL.Unsorted)[0]}"></span> ${esc(b.rarity)}</td>

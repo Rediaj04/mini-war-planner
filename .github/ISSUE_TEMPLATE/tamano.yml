@@ -1,0 +1,33 @@
+name: Reportar tamaño de edificio
+description: Ayuda a completar los tamaños que la wiki no documenta (estatuas, hubs, Mercado Negro).
+title: "[Tamaño] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        La wiki no publica el tamaño (footprint) de estatuas, hubs y parte del Mercado Negro.
+        Si lo has medido en el juego, déjalo aquí. El planificador lo usa para esas piezas.
+  - type: input
+    id: building
+    attributes:
+      label: Edificio
+      placeholder: "Soldier Statue"
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: Tamaño en celdas
+      placeholder: "4x4"
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: ¿Cómo lo mediste?
+      description: Captura, vídeo o explicación (cuántas celdas ocupa en el suelo).
+  - type: checkboxes
+    attributes:
+      label: Confirmación
+      options:
+        - label: Lo he comprobado en el juego (no es una suposición).
+          required: true

@@ -1,5 +1,6 @@
 // Genera app/data.js a partir de buildings.json + tool-data.json + precios del Market.
 import fs from 'node:fs/promises';
+import path from 'node:path';
 
 const API = 'https://mini-war-roblox.fandom.com/api.php';
 const UA = { 'User-Agent': 'Mozilla/5.0 (MiniWarPlanner personal tool)' };
@@ -164,6 +165,37 @@ const buildings = raw.buildings.map((b, idx) => {
   };
 });
 
+/* ---------- imagenes locales ---------- */
+const IMG_DIR = path.join('app', 'img');
+await fs.mkdir(IMG_DIR, { recursive: true });
+const slugOf = (file, name) => String(file || name).replace(/\.[^.]+$/, '').replace(/[^a-z0-9_-]+/gi, '_').toLowerCase();
+let localCount = 0;
+async function localImage(b) {
+  const remote = b.img;
+  if (!remote) return;
+  const slug = slugOf(b.image, b.name);
+  const rel = `img/${slug}.webp`;
+  const abs = path.join(IMG_DIR, `${slug}.webp`);
+  b.imgRemote = remote;
+  b.img = rel;
+  try { await fs.access(abs); localCount++; return; } catch {}
+  const src = remote.replace(/scale-to-width-down\/\d+/, 'scale-to-width-down/256');
+  try {
+    const res = await fetch(src, { headers: { ...UA, Referer: 'https://mini-war-roblox.fandom.com/', Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8' } });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    await fs.writeFile(abs, Buffer.from(await res.arrayBuffer()));
+    localCount++;
+  } catch (e) {
+    console.warn('imagen remota:', b.name, e.message);
+    b.img = remote;
+  }
+}
+for (let i = 0; i < buildings.length; i += 8) {
+  await Promise.all(buildings.slice(i, i + 8).map(localImage));
+  if (i % 40 === 0) console.log('imagenes', i, '/', buildings.length);
+}
+console.log('imagenes locales:', localCount, '/', buildings.length);
+
 /* ---------- influencia (estatuas / laboratorios) ---------- */
 const influence = {};
 for (const [name, v] of Object.entries(tools.influence || {})) {
@@ -194,6 +226,7 @@ const out = {
     generated: new Date().toISOString(),
     buildings: buildings.length,
     statues: buildings.filter((b) => influence[b.name]).length,
+    localImages: localCount,
     note: 'Stats tomadas de Module:Json del wiki. Tamaños sin documentar son estimados y se pueden editar en la app.'
   },
   plot: { base: [128, 112], big: [160, 128] },

@@ -76,23 +76,38 @@ Alternativas: Netlify Drop (más fácil, pero 300 créditos/mes en 2026 ≈ 15 G
 - `Module:ToolData` → auras/radios, investigaciones, clan, generales, conquistados, caja.
 - Página `Market` → precios base de los 26 recursos.
 
-Regenerar:
+Las **209 miniaturas** están descargadas en `app/img` (webp, ~2.6 MB) y se copian a `dist/img`. La app usa primero la imagen local y, si falta, cae al URL del wiki (`imgRemote`).
+
+Regenerar a mano:
 
 ```bash
 node scrape.mjs
 node build-data.mjs
-Copy-Item app\index.html,app\styles.css,app\app.js,app\data.js dist\ -Force
+node sync-dist.mjs
 ```
 
 `buildings.csv`, `buildings-long.csv` e `items.csv` son exportaciones de los mismos datos.
 
+## Actualización automática
+
+`.github/workflows/update-data.yml` corre **cada lunes a las 06:00 UTC** (y a mano desde *Actions → Update wiki data → Run workflow*):
+
+1. Descarga `Module:Json` y `Module:ToolData`.
+2. Genera `data.js` y baja las imágenes que falten.
+3. Copia todo a `dist/`.
+4. Si hay cambios, hace commit como `github-actions[bot]`.
+5. Cloudflare detecta el push y **vuelve a desplegar solo**.
+
+Si el runner no puede bajar alguna imagen nueva, esa imagen usa el URL del wiki y el resto sigue funcionando.
+
 ## Pendiente para que quede perfecta
 
-- [ ] **Tamaños sin documentar**: encontrar los reales de estatuas/hubs (Discord del juego, capturas, pruebas en partida) y fijarlos en `data.js`. Mientras tanto se definen al colocar.
+- [ ] **Tamaños sin documentar**: revisé `Module:BuildingData/Special`, `Module:BuildingData/BlackMarket`, `Module:ItemData/Decorations` y `Module:Planner`; **ninguno publica footprint**. Hay que medirlos en el juego. Usa la plantilla de issue “Reportar tamaño de edificio” para ir reuniéndolos y luego fijarlos en `data.js`.
 - [ ] **Idiomas**: añadir portugués (BR) y francés; revisar textos en inglés y plurales.
 - [ ] **Modo día**: revisar contraste en catálogo, ayuda y modales; probar en pantallas pequeñas.
-- [ ] **Publicar** el sitio en Cloudflare Pages y conectar el repo para auto-deploy.
-- [ ] **Imágenes locales**: descargar las 209 miniaturas a `dist/img` para no depender de Fandom.
+- [x] **Publicar** el sitio en Cloudflare Pages y conectar el repo para auto-deploy.
+- [x] **Imágenes locales**: las 209 miniaturas viven en `app/img` y `dist/img`.
+- [x] **Actualización automática** semanal por GitHub Actions.
 - [ ] **Enlace de compartir**: funciona al estar publicado; en local usar Exportar JSON.
 - [ ] **Presets de bases** (economía, turtling, rush) y exportar HTML autónomo.
 - [ ] **Móvil**: probar arrastre táctil y tamaños de panel.
@@ -108,10 +123,13 @@ mini-war-planner/
 │  ├─ index.html
 │  ├─ styles.css
 │  ├─ app.js
-│  └─ data.js        ← datos del wiki (209 edificios)
-├─ dist/             ← se sube al hosting
+│  ├─ data.js        ← datos del wiki (209 edificios)
+│  └─ img/           ← 209 miniaturas locales (webp)
+├─ dist/             ← se sube al hosting (incluye img/)
+├─ .github/workflows/update-data.yml
 ├─ scrape.mjs
 ├─ build-data.mjs
+├─ sync-dist.mjs
 ├─ buildings.json
 ├─ tool-data.json
 └─ *.csv
