@@ -1,5 +1,14 @@
 # Formulario para reportar tamaños
 
+## ✅ Formulario creado
+
+- **Responder:** https://tinyurl.com/2dbfra4b
+- Largo: https://docs.google.com/forms/d/e/1FAIpQLSe3o0-j7CDKCcakcUB2s3TIxaodmmlN4lPgOp3NjKVxjWrvDA/viewform
+- **Editar:** https://docs.google.com/forms/d/1FLUOiWnZWawVuJhiH-kzEK3AWvicb6MYdcGv0C5flYU/edit
+- **Respuestas:** https://docs.google.com/spreadsheets/d/1GUJ3O2I1q2KPoArDpYKkxAl4PdXXOzT4ZkzD8dypyXc/edit
+
+El formulario es público (“cualquier usuario de Internet con el enlace puede responder”) y las respuestas caen en la hoja de cálculo.
+
 Objetivo: que la gente del Discord reporte el **tamaño (ancho × alto en celdas)** de las 20 estatuas/auras y los 46 edificios que faltan, sin tener que explicar nada.
 
 Web para probar: **https://mini-war-planner.pages.dev**
